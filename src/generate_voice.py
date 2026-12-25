@@ -14,17 +14,21 @@ FPS = 30
 SR = 44100
 
 
-def try_gemini_puck_tts(text: str, out_wav: str) -> bool:
+def try_gemini_puck_tts(text: str, out_wav: str, scene_id: str = "hook") -> bool:
     """Use exact Gemini TTS 'Puck' voice whenever GEMINI_API_KEY is configured."""
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not key:
         return False
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key={key}"
-    prompt = (
-        "Read this Hinglish line warmly like a relatable young Indian male gamer (hi-IN). "
-        "Start vulnerable/soft on struggle lines and energetic/grateful on hopeful/CTA lines:\n"
-        + text
-    )
+    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent"
+    mood_map = {
+        "hook": "Speak softly, vulnerably, slightly sad and honest, like a young Indian male gamer (hi-IN).",
+        "struggle": "Start soft and emotional, then warm up with a tiny spark of hope like remembering your father's words.",
+        "turn": "Speak with determined, uplifting, motivating energy — proud comeback moment!",
+        "follow": "Speak gratefully and excitedly, inviting viewers like a close friend.",
+        "qr": "Speak warmly, sincerely, and gratefully with upbeat energy.",
+    }
+    direction = mood_map.get(scene_id, "Speak warmly like a relatable young Indian male gamer (hi-IN).")
+    prompt = f"{direction}\nSay only this exact line naturally with slight Hindi emotion:\n{text}"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
@@ -39,13 +43,12 @@ def try_gemini_puck_tts(text: str, out_wav: str) -> bool:
     try:
         req = urllib.request.Request(
             url, data=json.dumps(payload).encode("utf-8"),
-            headers={"Content-Type": "application/json"}, method="POST"
+            headers={"Content-Type": "application/json", "x-goog-api-key": key}, method="POST"
         )
-        with urllib.request.urlopen(req, timeout=30) as resp:
+        with urllib.request.urlopen(req, timeout=45) as resp:
             data = json.loads(resp.read().decode("utf-8"))
         b64 = data["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]
         raw_pcm = base64.b64decode(b64)
-        # Gemini returns 24kHz 16-bit mono PCM -> resample to 44.1kHz
         tmp_pcm = out_wav + ".pcm"
         with open(tmp_pcm, "wb") as f:
             f.write(raw_pcm)
@@ -54,13 +57,13 @@ def try_gemini_puck_tts(text: str, out_wav: str) -> bool:
             "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", tmp_pcm,
             "-af", "silenceremove=start_periods=1:start_threshold=-40dB:start_silence=0.04,"
                    "areverse,silenceremove=start_periods=1:start_threshold=-40dB:start_silence=0.06,areverse,"
-                   "loudnorm=I=-15:TP=-1.2:LRA=8",
+                   "loudnorm=I=-14.5:TP=-1.2:LRA=8",
             "-ar", str(SR), "-ac", "1", "-c:a", "pcm_s16le", out_wav
         ])
         os.remove(tmp_pcm)
         return True
     except Exception as e:
-        print(f"Gemini Puck TTS fallback triggered: {e}")
+        print(f"Gemini Puck TTS fallback triggered: {str(e).replace(key, '[REDACTED]')}")
         return False
 
 
@@ -333,7 +336,7 @@ async def main():
         mp3 = os.path.join(out_dir, f"day{day}_v4_{idx}_{sc['id']}.mp3")
         wav = os.path.join(out_dir, f"day{day}_v4_{idx}_{sc['id']}.wav")
         word_events = []
-        if try_gemini_puck_tts(sc["tts"], wav):
+        if try_gemini_puck_tts(sc["tts"], wav, sc["id"]):
             used_engine = "gemini-puck"
         else:
             word_events = await synth_edge_tts_with_words(sc["tts"], voice, rate, pitch, mp3)
