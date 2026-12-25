@@ -284,12 +284,43 @@ def draw_mascot_v2(d: ImageDraw.ImageDraw, cx, feet_y, scale=1.0, pose="point",
         d.polygon([p(-26, -262), p(0, -330), p(26, -262), p(0, -246)], fill=SKIN, outline=INK, width=lw)
         d.line([p(0, -326), p(0, -252)], fill=INK, width=max(2, lw - 2))
 
-    # --- Sleek Dark Gaming Headphones w/ Glowing Cyan RGB Rings ---
-    d.arc(r(-80, -402, 80, -328), start=10, end=170, fill=HP_DARK, width=max(4, int(13 * sc)))
-    for hx in (-70, 70):
-        d.ellipse(r(hx - 27, -376, hx + 27, -322), fill=HP_DARK, outline=INK, width=max(2, lw - 1))
-        d.ellipse(r(hx - 18, -367, hx + 18, -331), outline=CYAN, width=max(2, int(5 * sc)))
-        d.ellipse(r(hx - 8, -357, hx + 8, -341), fill=CYAN)
+    # --- Realistic Stylized Gaming Headset (🎧) Resting Around Neck ---
+    # 1) Thick padded curved headband arching around the neck collar
+    d.arc(r(-88, -412, 88, -322), start=8, end=172, fill=INK, width=max(6, int(22 * sc)))
+    d.arc(r(-88, -412, 88, -322), start=8, end=172, fill=HP_DARK, width=max(4, int(14 * sc)))
+    # Subtle top cushion highlight line along bottom curve of band
+    d.arc(r(-78, -400, 78, -330), start=22, end=158, fill=(58, 72, 98), width=max(2, int(4 * sc)))
+
+    # 2) Slider yokes (metal hinges connecting headband to angled oval earcups)
+    for side in (-1, 1):
+        d.line([p(side * 76, -346), p(side * 82, -372)], fill=INK, width=max(4, int(12 * sc)))
+        d.line([p(side * 76, -346), p(side * 82, -372)], fill=(148, 163, 184), width=max(2, int(6 * sc)))
+
+        # 3) Inner soft leatherette ear cushion facing inward (makes it unmistakably a headphone!)
+        cx_pad = side * 66
+        d.ellipse(r(cx_pad - 13, -378, cx_pad + 13, -312), fill=(36, 42, 54), outline=INK, width=max(2, lw - 1))
+        # Subtle cushion crease line
+        d.arc(r(cx_pad - 9, -370, cx_pad + 9, -320),
+              start=(280 if side == -1 else 100), end=(80 if side == -1 else 260),
+              fill=(72, 82, 102), width=max(1, int(3 * sc)))
+
+        # 4) Outer matte-dark oval earcup shell tilted slightly outward
+        cx_cup = side * 80
+        d.rounded_rectangle(r(cx_cup - 18, -384, cx_cup + 18, -306), radius=int(18 * sc),
+                            fill=HP_DARK, outline=INK, width=max(2, lw - 1))
+        # Glossy shell ridge
+        d.line([p(cx_cup + side * 6, -372), p(cx_cup + side * 6, -318)],
+               fill=(64, 78, 106), width=max(1, int(3 * sc)))
+        # Glowing cyan RGB oval accent strip on outer earcup
+        d.rounded_rectangle(r(cx_cup - 8, -366, cx_cup + 8, -324), radius=int(8 * sc),
+                            fill=HP_DARK, outline=CYAN, width=max(2, int(4.5 * sc)))
+        d.line([p(cx_cup, -356), p(cx_cup, -334)], fill=CYAN, width=max(2, int(4 * sc)))
+
+    # 5) Sleek tucked boom mic arm on left earcup
+    d.line([p(-82, -318), p(-54, -294), p(-34, -298)], fill=INK, width=max(3, int(7 * sc)), joint="curve")
+    d.line([p(-82, -318), p(-54, -294), p(-34, -298)], fill=(100, 116, 139), width=max(1, int(3 * sc)), joint="curve")
+    d.ellipse(r(-40, -304, -26, -290), fill=INK)
+    d.ellipse(r(-37, -301, -29, -293), fill=CYAN)
 
     # --- Head (with gentle RMS nod!) ---
     ny = head_nod * 10 * sc
@@ -367,17 +398,27 @@ def draw_mascot_v2(d: ImageDraw.ImageDraw, cx, feet_y, scale=1.0, pose="point",
             d.ellipse(r(tx - 5, ty - 7, tx + 1, ty - 1), fill=WHITE)
 
 
-def draw_top_ui(d, day, total_days, fund, goal, show_progress_pill=True):
+def draw_top_ui(img, d, day, total_days, fund, goal, show_progress_pill=True, pc_thumb=None):
     draw_smart_text(d, 540, 82, "#GamingPCIn100Days", 38, WHITE, primary="archivo", stroke_w=7, shadow=True)
     draw_smart_text(d, 540, 174, f"DAY {day}/{total_days}", 112, YELLOW, primary="archivo", stroke_w=11, shadow=True)
     if show_progress_pill:
-        bx0, by0, bx1, by1 = 96, 260, 984, 314
+        bx0, by0, bx1, by1 = 86, 260, 902, 314
+        # Outer white progress track
         d.rounded_rectangle((bx0, by0, bx1, by1), radius=27, fill=WHITE, outline=INK, width=6)
         frac = max(0.0, min(1.0, fund / goal if goal > 0 else 0.0))
         if frac > 0.01:
             fx = bx0 + max(42, (bx1 - bx0) * frac)
             d.rounded_rectangle((bx0 + 5, by0 + 5, fx - 5, by1 - 5), radius=22, fill=GREEN)
-        draw_smart_text(d, 540, 360, f"₹{fund:,} / ₹{goal:,}", 40, WHITE, primary="jakarta", stroke_w=7, shadow=True)
+        else:
+            # Tiny subtle starting dot so the bar feels alive even at ₹0
+            d.ellipse((bx0 + 10, by0 + 10, bx0 + 44, by1 - 10), fill=YELLOW, outline=INK, width=3)
+        # Mini Gaming PC picture staying at the goal end of the progress bar!
+        if pc_thumb is not None:
+            pcx, pcy, pr = 936, 287, 58
+            d.ellipse((pcx - pr - 6, pcy - pr - 6, pcx + pr + 6, pcy + pr + 6), fill=(34, 211, 238, 88))
+            d.ellipse((pcx - pr, pcy - pr, pcx + pr, pcy + pr), fill=CYAN, outline=INK, width=6)
+            img.paste(pc_thumb, (pcx - pc_thumb.width // 2, pcy - pc_thumb.height // 2), pc_thumb)
+        draw_smart_text(d, 494, 362, f"₹{fund:,} / ₹{goal:,}", 40, WHITE, primary="jakarta", stroke_w=7, shadow=True)
 
 
 def draw_top_bar(d, frac, after_turn):
@@ -499,6 +540,9 @@ def render_reel(script_path: str, timings_path: str, out_mp4: str):
     pc_w = 450
     pc_h = int(pc_raw.height * (pc_w / pc_raw.width))
     pc_img = pc_raw.resize((pc_w, pc_h), Image.LANCZOS)
+    pt_w = 98
+    pt_h = int(pc_raw.height * (pt_w / pc_raw.width))
+    pc_thumb = pc_raw.resize((pt_w, pt_h), Image.LANCZOS)
 
     # STRICT QR PRIVACY: tightly cropped QR matrix ONLY (zero real name!)
     qr_raw = Image.open(os.path.join(ROOT, "assets/upi_qr.png")).convert("RGB")
@@ -553,7 +597,7 @@ def render_reel(script_path: str, timings_path: str, out_mp4: str):
                 d.rectangle((0, 1210, W, H), fill=BROWN_GROUND)
                 d.rectangle((0, 1210, W, 1224), fill=(142, 92, 48))
 
-                draw_top_ui(d, day, total_days, fund, goal, show_progress_pill=True)
+                draw_top_ui(img, d, day, total_days, fund, goal, show_progress_pill=True, pc_thumb=pc_thumb)
 
                 draw_sticker(img, 240, 560 + math.sin(t * 3.2) * 8, "₹1 NAHI", RED, WHITE,
                              angle=-6, icon="broken", font_sz=38, scale=ease_out_back(st - 0.05, 0.34))
@@ -581,7 +625,7 @@ def render_reel(script_path: str, timings_path: str, out_mp4: str):
                     xx = (rx - t * rsp * 0.22) % W
                     d.line([(xx, yy), (xx - rlen * 0.22, yy + rlen)], fill=(228, 238, 252, 170), width=4)
 
-                draw_top_ui(d, day, total_days, fund, goal, show_progress_pill=True)
+                draw_top_ui(img, d, day, total_days, fund, goal, show_progress_pill=True, pc_thumb=pc_thumb)
                 draw_cloud(d, 315 + math.sin(t * 1.8) * 12, 565, sc=1.05)
 
                 # Thought bubble for Papa ki baat (NO fake phone/lag prop!)
@@ -649,23 +693,37 @@ def render_reel(script_path: str, timings_path: str, out_mp4: str):
                 draw_smart_text(d, 540, 145, "AGLA AMOUNT", 72, WHITE, primary="archivo", stroke_w=10, shadow=True)
                 draw_smart_text(d, 540, 245, "PAY KARO...", 76, YELLOW, primary="archivo", stroke_w=10, shadow=True)
 
-                # Gleaming Golden TOP 1 SUPPORTER Bio Crown Card!
+                # Subtle warm fairy-light garlands in top corners (inspired by ref2 throne scene)
+                for side in (-1, 1):
+                    for fi_i in range(5):
+                        fx = 540 + side * (160 + fi_i * 74)
+                        fy = 24 + fi_i * 38 + int(math.sin(t * 3.0 + fi_i) * 4)
+                        gr = 18 + int(4 * math.sin(t * 4.5 + fi_i * 1.3))
+                        d.ellipse((fx - gr, fy - gr, fx + gr, fy + gr), fill=(255, 226, 130, 68))
+                        d.ellipse((fx - 6, fy - 6, fx + 6, fy + 6), fill=(255, 246, 196))
+
+                # Gleaming Royal Crimson-Gold TOP 1 SUPPORTER Bio Throne Card!
                 c_sc = ease_out_back(st - 0.04, 0.36)
-                bw = int(760 * min(1.05, max(0.3, c_sc)))
-                bh = int(310 * min(1.05, max(0.3, c_sc)))
+                bw = int(780 * min(1.05, max(0.3, c_sc)))
+                bh = int(326 * min(1.05, max(0.3, c_sc)))
                 bx0, by0, bx1, by1 = 540 - bw // 2, 540 - bh // 2, 540 + bw // 2, 540 + bh // 2
-                gp = 18 + math.sin(t * 5.0) * 10
-                d.rounded_rectangle((bx0 - gp, by0 - gp, bx1 + gp, by1 + gp), radius=46, fill=(250, 204, 21, 75))
-                d.rounded_rectangle((bx0, by0, bx1, by1), radius=36, fill=(16, 48, 82), outline=YELLOW, width=10)
+                gp = 22 + math.sin(t * 5.0) * 12
+                d.rounded_rectangle((bx0 - gp, by0 - gp, bx1 + gp, by1 + gp), radius=50, fill=(250, 204, 21, 88))
+                d.rounded_rectangle((bx0, by0, bx1, by1), radius=38, fill=(136, 19, 55), outline=YELLOW, width=12)
+                d.rounded_rectangle((bx0 + 16, by0 + 16, bx1 - 16, by1 - 16), radius=26, outline=(255, 232, 130), width=3)
                 if c_sc > 0.7:
-                    # Drawn golden crown above text
-                    cwy = by0 + 78
-                    cr_pts = [(470, cwy + 34), (456, cwy - 18), (502, cwy + 12), (540, cwy - 30),
-                              (578, cwy + 12), (624, cwy - 18), (610, cwy + 34)]
+                    # Gem-studded golden crown above text
+                    cwy = by0 + 82
+                    cr_pts = [(466, cwy + 36), (450, cwy - 22), (500, cwy + 10), (540, cwy - 36),
+                              (580, cwy + 10), (630, cwy - 22), (614, cwy + 36)]
                     d.polygon(cr_pts, fill=YELLOW, outline=INK)
                     d.line(cr_pts + [cr_pts[0]], fill=INK, width=6)
-                    draw_smart_text(d, 540, by0 + 168, "TOP 1 SUPPORTER", 62, YELLOW, primary="archivo", stroke_w=7, shadow=True)
-                    draw_smart_text(d, 540, by0 + 242, "IN MY BIO!", 46, WHITE, primary="jakarta", anchor="mm")
+                    # Crown gems (ruby center + cyan sides)
+                    d.ellipse((531, cwy + 8, 549, cwy + 26), fill=RED, outline=INK, width=3)
+                    d.ellipse((488, cwy + 12, 502, cwy + 26), fill=CYAN, outline=INK, width=2)
+                    d.ellipse((578, cwy + 12, 592, cwy + 26), fill=CYAN, outline=INK, width=2)
+                    draw_smart_text(d, 540, by0 + 178, "TOP 1 SUPPORTER", 62, YELLOW, primary="archivo", stroke_w=7, shadow=True)
+                    draw_smart_text(d, 540, by0 + 252, "IN MY BIO!", 46, WHITE, primary="jakarta", anchor="mm")
 
                 draw_sticker(img, 215, 795 + math.sin(t * 3.2) * 6, "BIO SPOT", GREEN, WHITE,
                              angle=-6, icon="star", font_sz=30, scale=ease_out_back(st - 0.20, 0.34))
