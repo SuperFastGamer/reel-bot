@@ -1,0 +1,62 @@
+{
+  "day": 2,
+  "total_days": 100,
+  "fund_raised": 0,
+  "fund_goal": 80000,
+  "caption": "Day 2/100 — Kal 2 likes aaye, par PC fund abhi bhi ₹0 hai. Kya aaj ek rupaya bhi aayega? 🎮\n\nGhar se nahi maang sakta, par haar bhi nahi manunga. Roz shaam 6 baje har ek rupaye ka real hisaab yahin dalunga.\n\nAgar aap bhi apna dream setup chase kar rahe ho, toh comment karo: \"DAY 2\" ❤️\nEk rupaya bhi mere liye bohot bada hai — UPI: hasanskali09@axl\n\nMilte hain kal shaam 6 baje Day 3 pe!\n\n#GamingPCIn100Days #Day2 #IndianGamer #GamingPCBuild #ZeroToHero #HinglishReels #MiddleClassDreams #GamingIndia #DreamSetup #ReelsIndia",
+  "scenes": [
+    {
+      "id": "hook",
+      "tts": "डे टू आउट ऑफ हंड्रेड! अभी तक ज़ीरो रुपये जमा हुए हैं... क्या आज एक रुपया भी आएगा?",
+      "subtitle": [
+        {"text": "Day 2/100!", "hl": true},
+        {"text": "Abhi tak", "hl": false},
+        {"text": "Rs 0", "hl": true},
+        {"text": "jama hue...", "hl": false},
+        {"text": "\nkya aaj", "hl": false},
+        {"text": "1 rupaya", "hl": true},
+        {"text": "bhi aayega?", "hl": false}
+      ],
+      "pill": {"text": "2 LIKES", "bg": "#F54E3D", "icon": "heart"}
+    },
+    {
+      "id": "struggle",
+      "tts": "कल दो लाइक्स आए, पर फंड ज़ीरो है। घर से माँग नहीं सकता... पर हार भी नहीं मानूँगा!",
+      "subtitle": [
+        {"text": "Kal", "hl": false},
+        {"text": "2 likes", "hl": true},
+        {"text": "aaye, par fund", "hl": false},
+        {"text": "Rs 0", "hl": true},
+        {"text": "hai.", "hl": false},
+        {"text": "\nGhar se nahi maang sakta,", "hl": false},
+        {"text": "haar nahi manunga!", "hl": true}
+      ],
+      "pill": {"text": "Rs 0 FUND", "bg": "#F54E3D", "icon": "broken"}
+    },
+    {
+      "id": "hope",
+      "tts": "अगर आप भी अपना ड्रीम सेटअप चेज़ कर रहे हो, तो लाइक करो और कमेंट में लिखो — डे टू!",
+      "subtitle": [
+        {"text": "Agar aap bhi", "hl": false},
+        {"text": "dream setup", "hl": true},
+        {"text": "chase kar rahe ho,", "hl": false},
+        {"text": "\ntoh comment karo:", "hl": false},
+        {"text": "DAY 2!", "hl": true, "box": true}
+      ],
+      "pill": {"text": "DIL SE", "bg": "#F54E3D", "icon": "heart"}
+    },
+    {
+      "id": "cta",
+      "tts": "एक रुपया भी मेरे लिए बहुत बड़ा है। कल शाम छह बजे रियल हिसाब दूँगा — मिलते हैं डे थ्री पर!",
+      "subtitle": [
+        {"text": "Ek rupaya", "hl": true},
+        {"text": "bhi bohot bada hai!", "hl": false},
+        {"text": "\nKal", "hl": false},
+        {"text": "shaam 6 baje", "hl": true},
+        {"text": "real hisaab — Day 3 pe!", "hl": false}
+      ],
+      "pill_left": "Rs 1",
+      "pill_right": "Rs 10"
+    }
+  ]
+}
