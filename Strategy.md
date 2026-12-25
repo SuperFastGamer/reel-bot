@@ -7,9 +7,10 @@ Goal: Grow followers with strong hooks in the first 3 seconds
 
 # Reel Strategy — @zero_to_gamingpc
 
-Last updated: 2026-12-25 (Day 1 → Day 2 review)
-Target series: **100 Din, 1 Gaming PC (₹80,000 Goal)**
-Posting schedule: **Daily at 6:00 PM IST (`Asia/Kolkata`)**
+Last updated: 2026-12-25 (Day 2 v3 — emotional storytelling & visual upgrade)
+Series: **100 Din, 1 Gaming PC (₹80,000 Goal)**
+Schedule: **Daily at 6:00 PM IST (`Asia/Kolkata`)**
+Language: **Hinglish (Roman captions, natural Hindi voiceover)**
 UPI ID: `hasanskali09@axl`
 
 ## Performance Log
@@ -18,24 +19,37 @@ UPI ID: `hasanskali09@axl`
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1/100 | 2026-12-21T13:23Z | https://www.instagram.com/reel/DhNkj2xRdye/ | 54.8s | 2 | 1 (self) | N/A* | Rs 0 / Rs 80,000 |
 
-*\*Zapier's Instagram for Business connection does not include `instagram_manage_insights`, so automated tracking covers likes & comments until a Meta Graph API insights token is added.*
+*\*Zapier's Instagram for Business token does not include `instagram_manage_insights`; automated tracking covers likes & comments until a Meta Graph API insights token is added.*
 
-## What Worked (Day 1 Reference Analysis)
-- **Distinct visual brand identity:** Bold black-outlined flat 2D vector boy (royal-blue open hoodie, white tee, cyan headphones, dark trousers, blue/white sneakers) is immediately recognizable.
-- **Strong color-coded emotional beats:** Cream intro (`#F1DEC0`) → rainy slate struggle (`#6E7D90`) → golden sunburst hope (`#FFD449`) → dark-navy CTA (`#071D32`).
-- **Clear recurring series framing:** Top progress bar (`Rs X / Rs 80,000`), `DAY X/100` header, and daily 6 PM IST accountability promise.
-- **High-contrast outlined subtitles:** Centered lower-third Hinglish captions with golden-yellow keyword highlights stay readable on every scene.
+## Voice & Audio Baseline (Matched to Day 1 Reference)
+- **Day 1 reference audio measured:** `F0 median = 116.8 Hz` (warm conversational young male, strong `40–200 Hz` emotional bass bed).
+- **Selected TTS match:** `hi-IN-MadhurNeural` (`pitch="+6Hz"`, `rate="+6%"`) — brings median F0 right into Day 1's `~116–118 Hz` warm zone.
+- **Background music:** Warm emotional **sad-lofi Hindi-vibe piano + soft cello/bass pad** generated cleanly (copyright-safe). Supports dropping in any custom licensed/royalty-free sad Hindi MP3 via `state.json -> "custom_bgm"` or adding trending Reels audio directly in Instagram.
 
-## What to Improve (Action Items for Day 2+)
-1. **Cut duration in half (54.8s → 24–29s):** Keep tightly inside the 20–30s goal — 4 crisp scenes of ~5–7 seconds each.
-2. **Stronger first 3-second hook:** Open with curiosity (*"Day 2/100! Abhi tak Rs 0 jama hue... kya aaj 1 rupaya bhi aayega?"*) instead of a slow intro.
-3. **Fix visual bugs spotted in Day 1 frames:**
-   - Missing rupee glyph boxes (`Rs ☒ 1`, `Rs ☒ 10`) on coins → use clean ASCII `Rs 1` / `Rs 10`.
-   - Overlapping floating pill (`6 PM LIVE` covered `"KAL SHAAM"`) → dedicated non-overlapping margin lanes.
-   - Duplicate character at the end of Day 1 → single animated hero character with idle bounce, blinking, and lip-sync.
-4. **Fix hashtag formatting:** Day 1 dropped `#` on the last 6 hashtags → prefix every hashtag with `#` (~10 focused tags).
-5. **Frictionless comment CTA:** Short prompt (`Comment "DAY 2"`) tied to rooting for the challenge.
-6. **Transparent daily metrics:** Reference real prior-day numbers (*"Kal 2 likes aaye, par fund Rs 0 hai"*).
+## Day 1 → Day 100 Continuity & Story Arc
+Every episode MUST directly continue the previous day's real numbers, emotion, and promise:
+- **Days 1–7 (Zero to First Supporter):** Raw honesty, lagging phone/potato PC pain, asking *"kya koi ek rupaya bhi dega?"*, celebrating the very first like/comment/supporter like a huge milestone.
+- **Days 8–20 (Momentum & First Micro-Goal):** Thanking early supporters by name/comment, tracking **₹1 → ₹1,000 → ₹5,000**, relatable hostel/home/exam/recharge struggles, showing real progress bar movement.
+- **Days 21–50 (Component Milestones):** Turning fund milestones into real PC parts (**RAM → SSD → Cabinet → Power Supply**), showing price checks & dream desk upgrades visually.
+- **Days 51–80 (GPU Grind & Community Decisions):** Audience polls in comments (*"RTX vs RX?"*, *"White ya Black build?"*), emotional low days when growth dips + comeback energy.
+- **Days 81–100 (Final Countdown & PC Build Day):** Countdown energy, unboxing & assembly celebration, shouting out the Day 1–100 army!
+
+## 0–3 Second Hook Playbook (Rotate Daily)
+Never start with *"Aaj mera Day X hai"*. Always open inside tension, conflict, or a relatable question:
+1. **Brutal honesty hook:** *"Bhai, sach bataun? Kal sirf 2 likes aaye... aur sapna Rs 80,000 ka hai."*
+2. **Pain-point hook:** *"Game kholte hi phone heat hoke crash ho gaya... aur jeb mein Rs 0."*
+3. **Challenge/doubt hook:** *"Sab bol rahe hain 100 din mein Rs 80,000 impossible hai..."*
+4. **Milestone reaction hook:** *"Aaj pehli baar Rs X aaye... literally haath kaanp gaye!"*
+5. **Comment-reply hook:** *"Ek bhai ne comment mein likha — 'Ghar se kyun nahi maangta?'"*
+
+## What Worked & What to Improve
+- **Keep from Day 1:** Iconic blue-hoodie cartoon boy, warm cream → rainy slate → golden sunburst → dark-navy color arc, glowing cyan PC circle, real PhonePe QR card, high-contrast white/yellow outlined Hinglish captions, daily 6 PM IST accountability promise.
+- **Upgrades applied for Day 2 v3:**
+  - Tight **24–29s** runtime (vs 54.8s Day 1)
+  - Relatable middle-class gamer situation (**lagging old phone + can't ask parents for ₹80,000**)
+  - Emotional **sad-lofi piano + warm bass BGM** (no harsh synthetic beeps)
+  - Voice pitch tuned warmer (`+6Hz`) to match Day 1 (`116.8 Hz`)
+  - **Upgraded 2D animation:** smooth crossfade/pop scene transitions, camera push-in, animated waving/gesturing arms, lightning flash + puddle ripples in rain scene, lagging-phone prop + thought bubble, glowing golden aura pulsing around PhonePe QR card, twinkling starfield, spring-pop floating pills, fixed `#` hashtags, zero glyph boxes or text overlaps.
 
 ## Current Day Inputs
 - **Current Day:** `2`
@@ -43,5 +57,5 @@ UPI ID: `hasanskali09@axl`
 - **Fund Raised (Rs):** `0`
 - **Fund Goal (Rs):** `80000`
 - **Followers:** `0` (Goal: `1000`)
-- **Include UPI QR Card:** `true`
-- **Voiceover Voice:** `hi-IN-MadhurNeural` (`edge-tts`, rate `+8%`)
+- **Voiceover:** `hi-IN-MadhurNeural` (`pitch="+6Hz"`, `rate="+6%"`)
+- **Custom BGM MP3 (optional):** `null` (uses built-in emotional sad-lofi piano + bass pad)
