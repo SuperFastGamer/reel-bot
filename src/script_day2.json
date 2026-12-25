@@ -5,32 +5,32 @@
   "fund_goal": 80000,
   "followers": 0,
   "follower_goal": 1000,
-  "caption": "Day 2/100 — 2 likes aaye, par 1 ne bhi comment nahi kiya. Kya ₹80,000 ka sapna yahin khatam? 💔\n\nPurana phone atak jata hai... ghar se maang nahi sakta. Par roz shaam 6 baje 100% REAL update yahin dalunga!\n\nFollow karke comment karo: \"TEAM\" ❤️\nSupport (₹1 bhi chalega): UPI: hasanskali09@axl\n\nMilte hain kal shaam 6 baje Day 3 pe!\n\n#GamingPCIn100Days #Day2 #IndianGamer #GamingPCBuild #ZeroToHero #HinglishReels #MiddleClassDreams #GamingIndia #DreamSetup #ReelsIndia",
+  "caption": "Day 2/100 — Main bohot udaas tha kyunki ₹1 bhi nahi aaya... laga mera ₹80,000 Gaming PC ka sapna shayad sapna hi reh jayega. 💔\n\nLekin kal 2 likes aaye — aur mere Papa ki baat yaad aa gayi:\n\"Haar na maanne walon ki kabhi haar nahi hoti!\" ❤️\n\nBas, phir se series start kar di!\nAb jo bhi agla amount pay karega — woh seedha TOP 1 SUPPORTER banega mere bio mein! 🏆\n\nSupport (₹1 bhi chalega): UPI: hasanskali09@axl\nComment karo: \"NEVER GIVE UP\" 🙌\nMilte hain kal shaam 6 baje Day 3 pe!\n\n#GamingPCIn100Days #Day2 #NeverGiveUp #GamingPCBuild #ZeroToHero #IndianGamer #HinglishReels #DreamSetup #SupportSmallCreators #ReelsIndia",
   "scenes": [
     {
       "id": "hook",
-      "tts": "दो लाइक्स आए... पर एक ने भी कमेंट नहीं किया। क्या अस्सी हज़ार का सपना यहीं ख़त्म?",
-      "display_words": ["2", "likes", "aaye...", "par", "1", "ne", "bhi", "comment", "nahi", "kiya.", "Kya", "₹80,000", "yahin", "khatam?"]
+      "tts": "मैं बहुत उदास था क्योंकि एक रुपया भी नहीं आया... लगा गेमिंग पीसी का सपना अब सपना ही रह जाएगा।",
+      "display_words": ["Main", "bohot", "udaas", "tha,", "₹1", "bhi", "nahi", "aaya...", "sapna", "hi", "reh", "jayega?"]
     },
     {
       "id": "struggle",
-      "tts": "पुराना फ़ोन अटक जाता है... और घर से अस्सी हज़ार माँग नहीं सकता।",
-      "display_words": ["Purana", "phone", "atak", "jata", "hai...", "ghar", "se", "maang", "nahi", "sakta."]
+      "tts": "लेकिन कल दो लाइक्स आए... और मुझे मेरे पापा की बात याद आ गई।",
+      "display_words": ["Lekin", "kal", "2", "likes", "aaye...", "Papa", "ki", "baat", "yaad", "aa", "gayi!"]
     },
     {
       "id": "turn",
-      "tts": "पर हार नहीं मानी! रोज़ शाम छह बजे, हंड्रेड परसेंट रियल अपडेट दूँगा!",
-      "display_words": ["Par", "haar", "nahi", "maani!", "Roz", "shaam", "6", "baje", "100%", "REAL", "update!"]
+      "tts": "हार ना मानने वालों की कभी हार नहीं होती! और बस, मैंने फिर से सीरीज़ स्टार्ट कर दी!",
+      "display_words": ["Haar", "na", "maanne", "walon", "ki", "kabhi", "haar", "nahi", "hoti!", "Phir", "shuru!"]
     },
     {
       "id": "follow",
-      "tts": "बस फॉलो करके कमेंट करो — टीम! मिलते हैं कल डे थ्री पर।",
-      "display_words": ["Bas", "follow", "karke", "comment", "karo:", "TEAM!", "Kal", "Day", "3!"]
+      "tts": "अब जो भी अगला अमाउंट पे करेगा — वो टॉप वन सपोर्टर बनेगा मेरे बायो में!",
+      "display_words": ["Agla", "amount", "pay", "karo", "—", "TOP", "1", "SUPPORTER", "mere", "bio", "mein!"]
     },
     {
       "id": "qr",
-      "tts": "और दिल करे, तो एक रुपया भी मेरे लिए बहुत बड़ा है!",
-      "display_words": ["Aur", "dil", "kare,", "toh", "₹1", "bhi", "bohot", "bada", "hai!"]
+      "tts": "एक रुपया भी चलेगा! मिलते हैं कल शाम छह बजे डे थ्री पर।",
+      "display_words": ["₹1", "bhi", "chalega!", "Kal", "6", "PM", "—", "DAY", "3!"]
     }
   ]
 }
