@@ -44,19 +44,24 @@ Every episode MUST directly continue the previous day's real numbers, emotion, a
   4. **Milestone reaction hook:** *"Aaj pehli baar ₹X aaye... thank you dil se, naam bio mein daal diya!"*
 
 ## What Worked & What to Improve
-- **Keep from Day 1:** Iconic blue-hoodie Mascot v2, warm cream → rainy slate → golden sunburst → dark-navy color arc, glowing cyan PC circle, tightly-cropped matrix-only PhonePe QR card, `Archivo Black` + `Noto Sans Black` (`₹` fallback) + yellow `#FACC15` karaoke pills, daily 6 PM IST accountability promise.
-- **Upgrades applied for Day 2 v5:**
-  - Authentic user-approved script (zero fake phone/lag lines!)
-  - Top 1 Supporter bio reward scene with golden trophy/crown badge
-  - Full HD **`1080×1920`**, `30 fps`, CRF 17, `256k` stereo AAC
-  - Exact Gemini `Puck` TTS hook ready (fallback: `edge-tts` WordBoundary karaoke)
-  - Soft melancholic piano → uplifting swell + filtered rain + sparkle chime SFX
+- **Keep from Day 1 & 2:** Iconic blue-hoodie Mascot v2, warm cream → rainy slate → golden sunburst → dark-navy color arc, glowing cyan PC circle, **PC goal badge on progress bar**, tightly-cropped matrix-only PhonePe QR card, `Archivo Black` + `Noto Sans Black` (`₹` fallback) + yellow `#FACC15` karaoke pills, daily 6 PM IST accountability promise, royal crimson-gold `TOP 1 SUPPORTER` throne card.
+- **Mistakes Caught in Day 2 v6 → MUST FIX in Day 3+:**
+  1. **Voice changed between scenes/frames:** Calling Gemini `Puck` TTS separately per scene caused tone/pacing shifts at scene cuts. **FIX:** Synthesize the **ENTIRE Reel voiceover in ONE single Gemini `Puck` TTS call** so the voice is 100% consistent start-to-finish, then split scene timings cleanly.
+  2. **Headphones (`🎧`) polish:** Continue refining the angled over-ear headset proportions/look so it reads effortlessly at phone size.
+  3. **`2 LIKES` pill spacing in Scene 2:** Slightly nudged behind the boy's hair top-left — raise ~45px in Day 3+ so there is zero overlap.
+  4. **Check in with user BEFORE creating every new Reel (Day 3, 4, 5...):** Always ask:
+     - *Aaj kya hua?* (real story/events)
+     - *Kitna paisa mila / total fund kitna hua?* (`₹X / ₹80,000`)
+     - *Abhi **Top 1 Supporter** kaun hai?* (to feature/update in bio & Reel)
+  5. **Unique script & constant self-upgrade:** Never repeat yesterday's script structure blindly — analyze every posted Reel's Instagram performance, test sharper 0–3s hooks, and upgrade animation/editing every single episode.
 
 ## Current Day Inputs
-- **Current Day:** `2`
+- **Current Day:** `2` (Scheduled to post `2026-12-26` at `6:00 PM IST`)
+- **Next Episode:** `Day 3/100` (Check in with user first on `2026-12-27`!)
 - **Total Days:** `100`
 - **Fund Raised (Rs):** `0`
 - **Fund Goal (Rs):** `80000`
+- **Top 1 Supporter:** `Open spot (next supporter!)`
 - **Followers:** `0` (Goal: `1000`)
-- **Voiceover:** `hi-IN-MadhurNeural` (`pitch="+6Hz"`, `rate="+6%"`)
-- **Custom BGM MP3 (optional):** `null` (uses built-in emotional sad-lofi piano + bass pad)
+- **Voiceover:** Gemini TTS `Puck` (**single continuous call per Reel!**)
+- **Custom BGM MP3 (optional):** `null` (drop `.mp3` into `references/bgm/` anytime)
