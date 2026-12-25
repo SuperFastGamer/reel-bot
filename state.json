@@ -7,7 +7,9 @@
   "follower_goal": 1000,
   "upi_id": "hasanskali09@axl",
   "voice": "hi-IN-MadhurNeural",
-  "voice_rate": "+8%",
+  "voice_rate": "+6%",
+  "voice_pitch": "+6Hz",
+  "custom_bgm": null,
   "last_reel": {
     "id": "18038784011674311",
     "permalink": "https://www.instagram.com/reel/DhNkj2xRdye/",
