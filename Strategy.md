@@ -34,22 +34,23 @@ Every episode MUST directly continue the previous day's real numbers, emotion, a
 - **Days 51–80 (GPU Grind & Community Decisions):** Audience polls in comments (*"RTX vs RX?"*, *"White ya Black build?"*), emotional low days when growth dips + comeback energy.
 - **Days 81–100 (Final Countdown & PC Build Day):** Countdown energy, unboxing & assembly celebration, shouting out the Day 1–100 army!
 
-## 0–3 Second Hook Playbook (Rotate Daily)
-Never start with *"Aaj mera Day X hai"*. Always open inside tension, conflict, or a relatable question:
-1. **Brutal honesty hook:** *"Bhai, sach bataun? Kal sirf 2 likes aaye... aur sapna Rs 80,000 ka hai."*
-2. **Pain-point hook:** *"Game kholte hi phone heat hoke crash ho gaya... aur jeb mein Rs 0."*
-3. **Challenge/doubt hook:** *"Sab bol rahe hain 100 din mein Rs 80,000 impossible hai..."*
-4. **Milestone reaction hook:** *"Aaj pehli baar Rs X aaye... literally haath kaanp gaye!"*
-5. **Comment-reply hook:** *"Ek bhai ne comment mein likha — 'Ghar se kyun nahi maangta?'"*
+## 0–3 Second Hook Playbook & Storytelling Rules (STRICT)
+- **KABHI fake excuses mat banao** (jaise *"mera phone atak jata hai"* — bilkul mat likhna jab tak user khud na bole!).
+- **Real, dil se nikli storytelling:** Raw emotion (udaasi, ₹0 reality) → real day's small win (e.g., *2 likes / 1 comment*) → **motivation / Papa ki baat** → comeback energy → **TOP 1 SUPPORTER bio incentive**!
+- **Never start with** *"Aaj mera Day X hai"* — seedha emotional hook se shuru karo:
+  1. **Honest struggle hook:** *"Main bohot udaas tha kyunki ₹1 bhi nahi aaya... laga sapna hi reh jayega."*
+  2. **Small-win comeback hook:** *"Kal sirf 2 likes aaye... aur mujhe Papa ki baat yaad aa gayi!"*
+  3. **Top 1 Supporter reward:** *"Jo bhi agla amount pay karega — woh seedha TOP 1 SUPPORTER mere bio mein!"*
+  4. **Milestone reaction hook:** *"Aaj pehli baar ₹X aaye... thank you dil se, naam bio mein daal diya!"*
 
 ## What Worked & What to Improve
-- **Keep from Day 1:** Iconic blue-hoodie cartoon boy, warm cream → rainy slate → golden sunburst → dark-navy color arc, glowing cyan PC circle, real PhonePe QR card, high-contrast white/yellow outlined Hinglish captions, daily 6 PM IST accountability promise.
-- **Upgrades applied for Day 2 v3:**
-  - Tight **24–29s** runtime (vs 54.8s Day 1)
-  - Relatable middle-class gamer situation (**lagging old phone + can't ask parents for ₹80,000**)
-  - Emotional **sad-lofi piano + warm bass BGM** (no harsh synthetic beeps)
-  - Voice pitch tuned warmer (`+6Hz`) to match Day 1 (`116.8 Hz`)
-  - **Upgraded 2D animation:** smooth crossfade/pop scene transitions, camera push-in, animated waving/gesturing arms, lightning flash + puddle ripples in rain scene, lagging-phone prop + thought bubble, glowing golden aura pulsing around PhonePe QR card, twinkling starfield, spring-pop floating pills, fixed `#` hashtags, zero glyph boxes or text overlaps.
+- **Keep from Day 1:** Iconic blue-hoodie Mascot v2, warm cream → rainy slate → golden sunburst → dark-navy color arc, glowing cyan PC circle, tightly-cropped matrix-only PhonePe QR card, `Archivo Black` + `Noto Sans Black` (`₹` fallback) + yellow `#FACC15` karaoke pills, daily 6 PM IST accountability promise.
+- **Upgrades applied for Day 2 v5:**
+  - Authentic user-approved script (zero fake phone/lag lines!)
+  - Top 1 Supporter bio reward scene with golden trophy/crown badge
+  - Full HD **`1080×1920`**, `30 fps`, CRF 17, `256k` stereo AAC
+  - Exact Gemini `Puck` TTS hook ready (fallback: `edge-tts` WordBoundary karaoke)
+  - Soft melancholic piano → uplifting swell + filtered rain + sparkle chime SFX
 
 ## Current Day Inputs
 - **Current Day:** `2`
