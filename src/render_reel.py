@@ -555,13 +555,11 @@ def render_reel(script_path: str, timings_path: str, out_mp4: str):
 
                 draw_top_ui(d, day, total_days, fund, goal, show_progress_pill=True)
 
-                # Conflict hook die-cut stickers popping in with easeOutBack
-                draw_sticker(img, 240, 560 + math.sin(t * 3.2) * 8, "2 LIKES", RED, WHITE,
-                             angle=-6, icon="heart", font_sz=38, scale=ease_out_back(st - 0.05, 0.34))
+                draw_sticker(img, 240, 560 + math.sin(t * 3.2) * 8, "₹1 NAHI", RED, WHITE,
+                             angle=-6, icon="broken", font_sz=38, scale=ease_out_back(st - 0.05, 0.34))
                 draw_sticker(img, 815, 555 + math.cos(t * 3.0) * 8, "₹80,000", YELLOW, INK,
-                             angle=6, font_sz=38, scale=ease_out_back(st - 0.25, 0.34))
+                             angle=6, font_sz=38, scale=ease_out_back(st - 0.22, 0.34))
 
-                # Cyan halo + floating RGB Gaming PC
                 ccx, ccy, cr = 770, 1120, 245
                 halo = 24 + math.sin(t * 4.5) * 14
                 d.ellipse((ccx - cr - halo, ccy - cr - halo, ccx + cr + halo, ccy + cr + halo), fill=(34, 211, 238, 72))
@@ -571,8 +569,9 @@ def render_reel(script_path: str, timings_path: str, out_mp4: str):
                 draw_sparkle(d, ccx + 170, ccy + 175, 22 + 6 * math.sin(t * 5.2), WHITE)
                 draw_sparkle(d, ccx - 175, ccy - 170, 18 + 5 * math.cos(t * 4.6), YELLOW)
 
-                draw_mascot_v2(d, 300, 1465, scale=1.08, pose="point", mouth_open=mouth,
-                               blink=blink, blush=False, bounce=abs(math.sin(t * 3.4)) * 10, t=t, head_nod=nod)
+                draw_mascot_v2(d, 300, 1465, scale=1.08, pose="sad", mouth_open=mouth,
+                               blink=blink, blush=False, tear_phase=t * 1.1,
+                               bounce=math.sin(t * 2.4) * 5, t=t, head_nod=nod)
 
             elif sid == "struggle":
                 d.rectangle((0, 0, W, H), fill=RAIN_SKY)
@@ -580,46 +579,47 @@ def render_reel(script_path: str, timings_path: str, out_mp4: str):
                 for rx, ry, rlen, rsp in rain:
                     yy = (ry + t * rsp) % (H + 80) - 40
                     xx = (rx - t * rsp * 0.22) % W
-                    d.line([(xx, yy), (xx - rlen * 0.22, yy + rlen)], fill=(228, 238, 252, 185), width=4)
+                    d.line([(xx, yy), (xx - rlen * 0.22, yy + rlen)], fill=(228, 238, 252, 170), width=4)
 
                 draw_top_ui(d, day, total_days, fund, goal, show_progress_pill=True)
-                draw_cloud(d, 315 + math.sin(t * 1.8) * 12, 575, sc=1.08)
+                draw_cloud(d, 315 + math.sin(t * 1.8) * 12, 565, sc=1.05)
 
-                draw_sticker(img, 815, 620 + math.sin(t * 3.0) * 8, "₹0 FUND", RED, WHITE,
-                             angle=-5, icon="broken", font_sz=38, scale=ease_out_back(st - 0.08, 0.34))
+                # Thought bubble for Papa ki baat (NO fake phone/lag prop!)
+                tb_y = 655 + math.sin(t * 2.5) * 8
+                d.ellipse((460, tb_y + 135, 488, tb_y + 163), fill=WHITE, outline=INK, width=5)
+                d.ellipse((502, tb_y + 88, 546, tb_y + 132), fill=WHITE, outline=INK, width=5)
+                d.ellipse((535, tb_y - 68, 995, tb_y + 78), fill=WHITE, outline=INK, width=6)
+                draw_smart_text(d, 765, tb_y - 16, "Papa ki baat...", 36, INK, primary="jakarta", anchor="mm")
+                draw_smart_text(d, 765, tb_y + 28, "yaad aa gayi!", 34, HOODIE, primary="archivo", anchor="mm")
 
-                # Shaking PC FUND: ₹0 jar!
-                jar_shake = math.sin(t * 32.0) * 6.0
+                draw_sticker(img, 240, 760 + math.cos(t * 3.0) * 6, "2 LIKES", RED, WHITE,
+                             angle=-6, icon="heart", font_sz=34, scale=ease_out_back(st - 0.08, 0.34))
+
+                jar_shake = math.sin(t * 28.0) * 5.0
                 draw_pc_jar(d, 825, 1455, fund, shake_x=jar_shake)
 
-                # Lagging phone prop next to hero
-                draw_lag_phone(d, 505, 1140 + math.sin(t * 4.0) * 6, t)
-
-                draw_mascot_v2(d, 305, 1465, scale=1.06, pose="sad", mouth_open=mouth,
-                               blink=blink, blush=False, tear_phase=t * 1.25,
-                               bounce=math.sin(t * 2.2) * 4, t=t, head_nod=nod)
+                draw_mascot_v2(d, 305, 1465, scale=1.06, pose="point", mouth_open=mouth,
+                               blink=blink, blush=True, bounce=abs(math.sin(t * 2.8)) * 7, t=t, head_nod=nod)
 
             elif sid == "turn":
                 draw_sunburst(d, 540, 880, SUN_A, SUN_B, 24, t * 18.0)
                 d.ellipse((540 - 380, 960 - 380, 540 + 380, 960 + 380), fill=(255, 250, 210, 120))
                 d.rectangle((0, 1225, W, H), fill=BROWN_GROUND)
 
-                draw_smart_text(d, 540, 155, "PAR HAAR", 92, WHITE, primary="archivo", stroke_w=11, shadow=True)
-                draw_smart_text(d, 540, 265, "NAHI MAANI!", 92, GREEN, primary="archivo", stroke_w=11, shadow=True)
+                draw_smart_text(d, 540, 155, "KABHI HAAR", 92, WHITE, primary="archivo", stroke_w=11, shadow=True)
+                draw_smart_text(d, 540, 265, "NAHI HOTI!", 96, GREEN, primary="archivo", stroke_w=11, shadow=True)
 
-                draw_sticker(img, 235, 505 + math.sin(t * 3.4) * 8, "100% REAL", RED, WHITE,
+                draw_sticker(img, 235, 505 + math.sin(t * 3.4) * 8, "PHIR SHURU!", RED, WHITE,
                              angle=-6, icon="heart", font_sz=34, scale=ease_out_back(st - 0.1, 0.34))
                 draw_sticker(img, 835, 500 + math.cos(t * 3.2) * 8, "6 PM LIVE", (249, 115, 22), WHITE,
                              angle=6, icon="clock", font_sz=34, scale=ease_out_back(st - 0.25, 0.34))
 
-                # Floating RGB Gaming PC mini behind hero right
                 pc_mini = pc_img.resize((310, int(pc_h * 310 / pc_w)), Image.LANCZOS)
                 img.paste(pc_mini, (720, int(860 + math.sin(t * 3.2) * 14)), pc_mini)
 
                 draw_mascot_v2(d, 430, 1465, scale=1.10, pose="cheer", mouth_open=mouth,
                                blink=blink, blush=True, bounce=abs(math.sin(t * 5.2)) * 26, t=t, head_nod=nod)
 
-                # Tumbling confetti
                 for cx0, cy0, sz, sp, col, ang0 in confetti:
                     yy = (cy0 + t * sp) % (H + 80) - 40
                     xx = cx0 + math.sin(t * 2.8 + ang0) * 26
@@ -633,7 +633,6 @@ def render_reel(script_path: str, timings_path: str, out_mp4: str):
                         (xx + (-hw * ca - hh * sa), yy + (-hw * sa + hh * ca)),
                     ], fill=col)
 
-                # 0.2s white flash right on the emotional turn!
                 if st < 0.22:
                     alpha = int(255 * (1.0 - st / 0.22))
                     flash = Image.new("RGBA", (W, H), (255, 255, 255, alpha))
@@ -647,16 +646,34 @@ def render_reel(script_path: str, timings_path: str, out_mp4: str):
                     yy = 120 + ((hy0 - t * 65) % 1400)
                     draw_heart(d, hx0 + math.sin(t * 2.2 + ph) * 8, yy, hr, PINK)
 
-                draw_smart_text(d, 540, 175, "COMMENT KARO:", 72, WHITE, primary="archivo", stroke_w=10, shadow=True)
-                draw_smart_text(d, 540, 290, "\"TEAM\"", 118, YELLOW, primary="archivo", stroke_w=12, shadow=True)
+                draw_smart_text(d, 540, 145, "AGLA AMOUNT", 72, WHITE, primary="archivo", stroke_w=10, shadow=True)
+                draw_smart_text(d, 540, 245, "PAY KARO...", 76, YELLOW, primary="archivo", stroke_w=10, shadow=True)
 
-                draw_sticker(img, 240, 520 + math.sin(t * 3.4) * 8, "FOLLOW +", GREEN, WHITE,
-                             angle=-6, icon="star", font_sz=36, scale=ease_out_back(st - 0.06, 0.32))
-                draw_sticker(img, 835, 520 + math.cos(t * 3.3) * 8, f"DAY {day + 1}!", HOODIE, WHITE,
-                             angle=6, icon="star", font_sz=36, scale=ease_out_back(st - 0.20, 0.32))
+                # Gleaming Golden TOP 1 SUPPORTER Bio Crown Card!
+                c_sc = ease_out_back(st - 0.04, 0.36)
+                bw = int(760 * min(1.05, max(0.3, c_sc)))
+                bh = int(310 * min(1.05, max(0.3, c_sc)))
+                bx0, by0, bx1, by1 = 540 - bw // 2, 540 - bh // 2, 540 + bw // 2, 540 + bh // 2
+                gp = 18 + math.sin(t * 5.0) * 10
+                d.rounded_rectangle((bx0 - gp, by0 - gp, bx1 + gp, by1 + gp), radius=46, fill=(250, 204, 21, 75))
+                d.rounded_rectangle((bx0, by0, bx1, by1), radius=36, fill=(16, 48, 82), outline=YELLOW, width=10)
+                if c_sc > 0.7:
+                    # Drawn golden crown above text
+                    cwy = by0 + 78
+                    cr_pts = [(470, cwy + 34), (456, cwy - 18), (502, cwy + 12), (540, cwy - 30),
+                              (578, cwy + 12), (624, cwy - 18), (610, cwy + 34)]
+                    d.polygon(cr_pts, fill=YELLOW, outline=INK)
+                    d.line(cr_pts + [cr_pts[0]], fill=INK, width=6)
+                    draw_smart_text(d, 540, by0 + 168, "TOP 1 SUPPORTER", 62, YELLOW, primary="archivo", stroke_w=7, shadow=True)
+                    draw_smart_text(d, 540, by0 + 242, "IN MY BIO!", 46, WHITE, primary="jakarta", anchor="mm")
 
-                draw_mascot_v2(d, 540, 1465, scale=1.12, pose="namaste", mouth_open=mouth,
-                               blink=blink, blush=True, bounce=abs(math.sin(t * 3.8)) * 12, t=t, head_nod=nod)
+                draw_sticker(img, 215, 795 + math.sin(t * 3.2) * 6, "BIO SPOT", GREEN, WHITE,
+                             angle=-6, icon="star", font_sz=30, scale=ease_out_back(st - 0.20, 0.34))
+                draw_sticker(img, 865, 795 + math.cos(t * 3.2) * 6, "100% REAL", RED, WHITE,
+                             angle=6, icon="heart", font_sz=30, scale=ease_out_back(st - 0.28, 0.34))
+
+                draw_mascot_v2(d, 540, 1485, scale=0.98, pose="namaste", mouth_open=mouth,
+                               blink=blink, blush=True, bounce=abs(math.sin(t * 3.8)) * 10, t=t, head_nod=nod)
 
             elif sid == "qr":
                 draw_sunburst(d, 540, 780, NAVY_A, NAVY_B, 28, t * 13.0)
@@ -670,10 +687,9 @@ def render_reel(script_path: str, timings_path: str, out_mp4: str):
                     yy = 120 + ((hy0 - t * 58) % 1360)
                     draw_heart(d, hx0 + math.sin(t * 2 + ph) * 8, yy, hr, PINK)
 
-                draw_smart_text(d, 540, 145, "DIL SE SUPPORT", 76, WHITE, primary="archivo", stroke_w=10, shadow=True)
+                draw_smart_text(d, 540, 145, "TOP 1 BIO SPOT", 74, WHITE, primary="archivo", stroke_w=10, shadow=True)
                 draw_smart_text(d, 540, 240, "₹1 BHI CHALEGA!", 72, YELLOW, primary="archivo", stroke_w=9, shadow=True)
 
-                # Compact PhonePe QR card (secondary CTA, STRICTLY matrix only — zero real name!)
                 c_sc = ease_out_back(st, 0.34)
                 cw, ch = int(500 * min(1.06, max(0.3, c_sc))), int(580 * min(1.06, max(0.3, c_sc)))
                 x0, y0, x1, y1 = 540 - cw // 2, 625 - ch // 2, 540 + cw // 2, 625 + ch // 2
