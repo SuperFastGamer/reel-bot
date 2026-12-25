@@ -5,59 +5,32 @@
   "fund_goal": 80000,
   "followers": 0,
   "follower_goal": 1000,
-  "caption": "Day 2/100 — Bhai sach bataun? Kal sirf 2 likes aaye, aur PC fund abhi bhi ₹0 hai. 💔\n\nPurana phone game kholte hi atak jata hai... par ghar walon se ₹80,000 maangne ki himmat nahi hoti. Isiliye roz shaam 6 baje real hisaab yahin dalunga.\n\nAgar aap bhi middle-class dreamer ho, toh comment karo: \"MAIN SAATH HOON\" ❤️\nEk rupaya bhi mere liye bohot bada hai — UPI: hasanskali09@axl\n\nMilte hain kal shaam 6 baje Day 3 pe!\n\n#GamingPCIn100Days #Day2 #MiddleClassDreams #IndianGamer #GamingPCBuild #ZeroToHero #HinglishReels #GamingIndia #DreamSetup #ReelsIndia",
+  "caption": "Day 2/100 — 2 likes aaye, par 1 ne bhi comment nahi kiya. Kya ₹80,000 ka sapna yahin khatam? 💔\n\nPurana phone atak jata hai... ghar se maang nahi sakta. Par roz shaam 6 baje 100% REAL update yahin dalunga!\n\nFollow karke comment karo: \"TEAM\" ❤️\nSupport (₹1 bhi chalega): UPI: hasanskali09@axl\n\nMilte hain kal shaam 6 baje Day 3 pe!\n\n#GamingPCIn100Days #Day2 #IndianGamer #GamingPCBuild #ZeroToHero #HinglishReels #MiddleClassDreams #GamingIndia #DreamSetup #ReelsIndia",
   "scenes": [
     {
       "id": "hook",
-      "tts": "भाई, सच बताऊँ? कल पहला वीडियो डाला... सिर्फ़ दो लाइक्स आए, और फंड अब भी ज़ीरो है!",
-      "subtitle": [
-        {"text": "Bhai, sach bataun?", "hl": true},
-        {"text": "Kal", "hl": false},
-        {"text": "2 likes", "hl": true},
-        {"text": "aaye...", "hl": false},
-        {"text": "\naur PC fund abhi bhi", "hl": false},
-        {"text": "Rs 0 hai!", "hl": true, "box": true}
-      ],
-      "pill": {"text": "DAY 2 REALITY", "bg": "#F54E3D", "icon": "heart"}
+      "tts": "दो लाइक्स आए... पर एक ने भी कमेंट नहीं किया। क्या अस्सी हज़ार का सपना यहीं ख़त्म?",
+      "display_words": ["2", "likes", "aaye...", "par", "1", "ne", "bhi", "comment", "nahi", "kiya.", "Kya", "₹80,000", "yahin", "khatam?"]
     },
     {
       "id": "struggle",
-      "tts": "पुराना फ़ोन गेम खोलते ही अटक जाता है... पर घर वालों से अस्सी हज़ार कैसे माँगूँ?",
-      "subtitle": [
-        {"text": "Purana phone", "hl": true},
-        {"text": "game mein atak jata hai...", "hl": false},
-        {"text": "\nGhar walon se", "hl": false},
-        {"text": "Rs 80,000", "hl": true},
-        {"text": "kaise maangun?", "hl": false}
-      ],
-      "pill": {"text": "LAG + Rs 0", "bg": "#F54E3D", "icon": "broken"},
-      "thought": "Papa se nahi..."
+      "tts": "पुराना फ़ोन अटक जाता है... और घर से अस्सी हज़ार माँग नहीं सकता।",
+      "display_words": ["Purana", "phone", "atak", "jata", "hai...", "ghar", "se", "maang", "nahi", "sakta."]
     },
     {
-      "id": "hope",
-      "tts": "अगर आप भी मेरी तरह मिडिल-क्लास ड्रीमर हो, तो बस कमेंट में लिखो — मैं साथ हूँ!",
-      "subtitle": [
-        {"text": "Agar aap bhi", "hl": false},
-        {"text": "middle-class dreamer", "hl": true},
-        {"text": "ho,", "hl": false},
-        {"text": "\ntoh comment karo:", "hl": false},
-        {"text": "MAIN SAATH HOON!", "hl": true, "box": true}
-      ],
-      "pill_left": "DIL SE",
-      "pill_right": "DAY 2 ARMY"
+      "id": "turn",
+      "tts": "पर हार नहीं मानी! रोज़ शाम छह बजे, हंड्रेड परसेंट रियल अपडेट दूँगा!",
+      "display_words": ["Par", "haar", "nahi", "maani!", "Roz", "shaam", "6", "baje", "100%", "REAL", "update!"]
     },
     {
-      "id": "cta",
-      "tts": "एक रुपया भी मेरे लिए बहुत बड़ा है। कल शाम छह बजे रियल हिसाब दूँगा — मिलते हैं डे थ्री पर!",
-      "subtitle": [
-        {"text": "Ek rupaya", "hl": true},
-        {"text": "bhi bohot bada hai!", "hl": false},
-        {"text": "\nKal", "hl": false},
-        {"text": "shaam 6 baje", "hl": true},
-        {"text": "real hisaab — Day 3 pe!", "hl": false}
-      ],
-      "pill_left": "Rs 1",
-      "pill_right": "Rs 10"
+      "id": "follow",
+      "tts": "बस फॉलो करके कमेंट करो — टीम! मिलते हैं कल डे थ्री पर।",
+      "display_words": ["Bas", "follow", "karke", "comment", "karo:", "TEAM!", "Kal", "Day", "3!"]
+    },
+    {
+      "id": "qr",
+      "tts": "और दिल करे, तो एक रुपया भी मेरे लिए बहुत बड़ा है!",
+      "display_words": ["Aur", "dil", "kare,", "toh", "₹1", "bhi", "bohot", "bada", "hai!"]
     }
   ]
 }
