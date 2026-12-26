@@ -101,10 +101,10 @@ def render_savage_reply(script_path: str, timings_path: str, out_mp4: str):
     confetti_cols = [rr.RED, rr.HOODIE, rr.YELLOW, rr.GREEN, rr.PINK, rr.WHITE, rr.CYAN]
     confetti = [(rng.uniform(30, W - 30), rng.uniform(-H, H), rng.uniform(14, 26),
                  rng.uniform(220, 440), rng.choice(confetti_cols), rng.uniform(0, 360)) for _ in range(62)]
-    coins = [(rng.choice([rng.uniform(55, 130), rng.uniform(950, 1025)]),
-              rng.uniform(120, 1480), rng.uniform(26, 36), rng.uniform(0, 6.28)) for _ in range(12)]
-    hearts = [(rng.choice([rng.uniform(50, 135), rng.uniform(945, 1030)]),
-               rng.uniform(150, 1480), rng.uniform(14, 21), rng.uniform(0, 6.28)) for _ in range(14)]
+    coins = [(rng.choice([rng.uniform(42, 86), rng.uniform(994, 1038)]),
+              rng.uniform(220, 1450), rng.uniform(24, 32), rng.uniform(0, 6.28)) for _ in range(10)]
+    hearts = [(rng.choice([rng.uniform(38, 88), rng.uniform(992, 1042)]),
+               rng.uniform(260, 1450), rng.uniform(13, 19), rng.uniform(0, 6.28)) for _ in range(10)]
     stars = [(rng.uniform(30, W - 30), rng.uniform(60, 1540), rng.uniform(8, 16), rng.uniform(0, 6.28)) for _ in range(28)]
 
     cmd = [
@@ -174,23 +174,9 @@ def render_savage_reply(script_path: str, timings_path: str, out_mp4: str):
                 rr.draw_sunburst(d, 540, 880, rr.SUN_A, rr.SUN_B, 24, t * 18.0)
                 d.ellipse((540 - 390, 960 - 390, 540 + 390, 960 + 390), fill=(255, 250, 210, 120))
                 d.rectangle((0, 1225, W, H), fill=rr.BROWN_GROUND)
+                d.rectangle((0, 1225, W, 1239), fill=(140, 90, 46))
 
-                rr.draw_smart_text(d, 540, 145, "REACH BADH", 88, rr.WHITE, primary="archivo", stroke_w=11, shadow=True)
-                rr.draw_smart_text(d, 540, 250, "GAYI BHAI!", 94, rr.GREEN, primary="archivo", stroke_w=11, shadow=True)
-
-                rr.draw_sticker(img, 260, 495 + math.sin(t * 3.6) * 8, "2 → 10 LIKES", rr.RED, rr.WHITE,
-                                angle=-5, icon="heart", font_sz=34, scale=rr.ease_out_back(st - 0.1, 0.34))
-                rr.draw_sticker(img, 815, 495 + math.cos(t * 3.5) * 8, "5 COMMENTS", rr.HOODIE, rr.WHITE,
-                                angle=6, icon="star", font_sz=32, scale=rr.ease_out_back(st - 0.25, 0.34))
-
-                pc_bob = math.sin(t * 3.2) * 14
-                img.paste(pc_img, (680, int(810 + pc_bob)), pc_img)
-
-                bounce = abs(math.sin(t * 5.2)) * 24
-                rr.draw_mascot_v2(d, 395, 1465, scale=1.08, pose="cheer", mouth_open=mouth,
-                                  blink=False, blush=True, bounce=bounce, t=t, head_nod=nod)
-                draw_shades(d, 395, 1465, scale=1.08, bounce=bounce, head_nod=nod)
-
+                # Fix #2: Draw confetti in BACKGROUND LAYER behind headings, badges & character!
                 for cx0, cy0, sz, sp, col, ang0 in confetti:
                     yy = (cy0 + t * sp) % (H + 80) - 40
                     xx = cx0 + math.sin(t * 2.8 + ang0) * 26
@@ -203,6 +189,35 @@ def render_savage_reply(script_path: str, timings_path: str, out_mp4: str):
                         (xx + (hw * ca - hh * sa), yy + (hw * sa + hh * ca)),
                         (xx + (-hw * ca - hh * sa), yy + (-hw * sa + hh * ca)),
                     ], fill=col)
+
+                # Headings cleanly on top of confetti
+                rr.draw_smart_text(d, 540, 145, "REACH BADH", 88, rr.WHITE, primary="archivo", stroke_w=11, shadow=True)
+                rr.draw_smart_text(d, 540, 250, "GAYI BHAI!", 94, rr.GREEN, primary="archivo", stroke_w=11, shadow=True)
+
+                rr.draw_sticker(img, 260, 495 + math.sin(t * 3.6) * 8, "2 → 10 LIKES", rr.RED, rr.WHITE,
+                                angle=-5, icon="heart", font_sz=33, scale=rr.ease_out_back(st - 0.1, 0.34))
+                rr.draw_sticker(img, 800, 495 + math.cos(t * 3.5) * 8, "5 COMMENTS", rr.HOODIE, rr.WHITE,
+                                angle=5, icon="star", font_sz=31, scale=rr.ease_out_back(st - 0.25, 0.34))
+
+                # Fix #4: Grounded flat wooden desk + soft drop shadow under Gaming PC setup!
+                dx0, dy0, dx1, dy1 = 625, 1140, 1045, 1178
+                # Desk legs down to floor
+                d.rectangle((dx0 + 26, dy1, dx0 + 54, 1460), fill=(107, 68, 35), outline=rr.INK, width=5)
+                d.rectangle((dx1 - 54, dy1, dx1 - 26, 1460), fill=(107, 68, 35), outline=rr.INK, width=5)
+                # Leg ground shadows
+                d.ellipse((dx0 + 10, 1448, dx0 + 70, 1472), fill=(0, 0, 0, 62))
+                d.ellipse((dx1 - 70, 1448, dx1 - 10, 1472), fill=(0, 0, 0, 62))
+                # Desk surface top & front edge
+                d.rounded_rectangle((dx0, dy0, dx1, dy1), radius=10, fill=(139, 94, 60), outline=rr.INK, width=6)
+                d.line([(dx0 + 12, dy0 + 10), (dx1 - 12, dy0 + 10)], fill=(176, 128, 86), width=4)
+                # Soft drop shadow resting on desk directly beneath PC tower & monitor
+                d.ellipse((662, dy0 - 10, 1012, dy0 + 18), fill=(0, 0, 0, 82))
+                img.paste(pc_img, (648, dy0 - pc_h + 14), pc_img)
+
+                bounce = abs(math.sin(t * 5.2)) * 24
+                rr.draw_mascot_v2(d, 355, 1465, scale=1.06, pose="cheer", mouth_open=mouth,
+                                  blink=False, blush=True, bounce=bounce, t=t, head_nod=nod)
+                draw_shades(d, 355, 1465, scale=1.06, bounce=bounce, head_nod=nod)
 
                 # 0.2s white flash on beat drop
                 if st < 0.22:
@@ -249,50 +264,58 @@ def render_savage_reply(script_path: str, timings_path: str, out_mp4: str):
                     rr.draw_smart_text(d, 540, by0 + 178, "TOP 1 SUPPORTER", 62, rr.YELLOW, primary="archivo", stroke_w=7, shadow=True)
                     rr.draw_smart_text(d, 540, by0 + 252, "IN MY BIO!", 46, rr.WHITE, primary="jakarta", anchor="mm")
 
-                rr.draw_sticker(img, 215, 795 + math.sin(t * 3.2) * 6, "₹1 CHALEGA", rr.GREEN, rr.WHITE,
-                                angle=-6, icon="star", font_sz=28, scale=rr.ease_out_back(st - 0.18, 0.34))
-                rr.draw_sticker(img, 865, 795 + math.cos(t * 3.2) * 6, "100% REAL", rr.RED, rr.WHITE,
-                                angle=6, icon="heart", font_sz=30, scale=rr.ease_out_back(st - 0.28, 0.34))
+                rr.draw_sticker(img, 225, 795 + math.sin(t * 3.2) * 6, "₹1 CHALEGA", rr.GREEN, rr.WHITE,
+                                angle=-5, icon="star", font_sz=28, scale=rr.ease_out_back(st - 0.18, 0.34))
+                rr.draw_sticker(img, 855, 795 + math.cos(t * 3.2) * 6, "100% REAL", rr.RED, rr.WHITE,
+                                angle=5, icon="heart", font_sz=30, scale=rr.ease_out_back(st - 0.28, 0.34))
 
-                rr.draw_mascot_v2(d, 540, 1485, scale=0.98, pose="namaste", mouth_open=mouth,
+                rr.draw_mascot_v2(d, 540, 1485, scale=0.96, pose="namaste", mouth_open=mouth,
                                   blink=blink, blush=True, bounce=abs(math.sin(t * 3.8)) * 10, t=t, head_nod=nod)
 
             elif sid == "cta":
+                # Fix #7: Spacious, ultra-clean Outro with zero overlap on QR border or title!
                 rr.draw_sunburst(d, 540, 780, rr.NAVY_A, rr.NAVY_B, 28, t * 13.0)
                 for sx0, sy0, sr0, sph in stars:
+                    # Skip stars inside title & QR card zones
+                    if 160 < sx0 < 920 and 80 < sy0 < 960:
+                        continue
                     rr.draw_sparkle(d, sx0, sy0, sr0 * (0.45 + 0.55 * math.sin(t * 4.5 + sph)), rr.WHITE)
                 for cx0, cy0, cr, ph in coins:
-                    yy = 120 + ((cy0 - t * 48) % 1360)
+                    yy = 290 + ((cy0 - t * 44) % 1160)
                     d.ellipse((cx0 - cr, yy - cr, cx0 + cr, yy + cr), fill=rr.YELLOW, outline=rr.INK, width=4)
                     rr.draw_smart_text(d, cx0, yy, "₹", int(cr * 1.15), rr.INK, primary="noto_black", anchor="mm")
                 for hx0, hy0, hr, ph in hearts:
-                    yy = 120 + ((hy0 - t * 58) % 1360)
-                    rr.draw_heart(d, hx0 + math.sin(t * 2 + ph) * 8, yy, hr, rr.PINK)
+                    yy = 290 + ((hy0 - t * 52) % 1160)
+                    rr.draw_heart(d, hx0 + math.sin(t * 2 + ph) * 6, yy, hr, rr.PINK)
 
-                rr.draw_smart_text(d, 540, 140, "COMMENT KARO:", 72, rr.WHITE, primary="archivo", stroke_w=10, shadow=True)
-                rr.draw_smart_text(d, 540, 240, "\"HUSTLE\"", 96, rr.YELLOW, primary="archivo", stroke_w=11, shadow=True)
+                rr.draw_smart_text(d, 540, 132, "COMMENT KARO:", 70, rr.WHITE, primary="archivo", stroke_w=10, shadow=True)
+                rr.draw_smart_text(d, 540, 230, "\"HUSTLE\"", 94, rr.YELLOW, primary="archivo", stroke_w=11, shadow=True)
 
+                # Compact centered QR card with generous outer breathing room
                 c_sc = rr.ease_out_back(st, 0.34)
-                cw, ch = int(500 * min(1.06, max(0.3, c_sc))), int(580 * min(1.06, max(0.3, c_sc)))
-                x0, y0, x1, y1 = 540 - cw // 2, 625 - ch // 2, 540 + cw // 2, 625 + ch // 2
-                gp = 16 + math.sin(t * 5.0) * 8
-                d.rounded_rectangle((x0 - gp, y0 - gp, x1 + gp, y1 + gp), radius=48, fill=(250, 204, 21, 68))
-                d.rounded_rectangle((x0, y0, x1, y1), radius=36, fill=rr.WHITE, outline=rr.YELLOW, width=10)
+                cw, ch = int(456 * min(1.04, max(0.3, c_sc))), int(536 * min(1.04, max(0.3, c_sc)))
+                x0, y0, x1, y1 = 540 - cw // 2, 640 - ch // 2, 540 + cw // 2, 640 + ch // 2
+                gp = 14 + math.sin(t * 4.8) * 6
+                d.rounded_rectangle((x0 - gp, y0 - gp, x1 + gp, y1 + gp), radius=46, fill=(250, 204, 21, 58))
+                d.rounded_rectangle((x0, y0, x1, y1), radius=34, fill=rr.WHITE, outline=rr.YELLOW, width=9)
                 if c_sc > 0.72:
-                    q_fit = qr_img.resize((int(qr_sz * min(1.0, c_sc)), int(qr_sz * min(1.0, c_sc))), Image.LANCZOS)
-                    img.paste(q_fit, (540 - q_fit.width // 2, y0 + 52))
-                    rr.draw_smart_text(d, 540, y1 - 110, "Scan via any UPI app", 28, (40, 44, 54), primary="jakarta", anchor="mm")
-                    d.rounded_rectangle((x0 + 48, y1 - 80, x1 - 48, y1 - 24), radius=28, fill=rr.YELLOW, outline=rr.INK, width=4)
-                    rr.draw_smart_text(d, 540, y1 - 52, "₹1 YA ₹10", 28, rr.INK, primary="archivo", anchor="mm")
+                    q_sz_fit = int(332 * min(1.0, c_sc))
+                    q_fit = qr_img.resize((q_sz_fit, q_sz_fit), Image.LANCZOS)
+                    img.paste(q_fit, (540 - q_fit.width // 2, y0 + 44))
+                    rr.draw_smart_text(d, 540, y1 - 106, "Scan via any UPI app", 26, (40, 44, 54), primary="jakarta", anchor="mm")
+                    d.rounded_rectangle((x0 + 44, y1 - 76, x1 - 44, y1 - 22), radius=27, fill=rr.YELLOW, outline=rr.INK, width=4)
+                    rr.draw_smart_text(d, 540, y1 - 49, "₹1 YA ₹10", 26, rr.INK, primary="archivo", anchor="mm")
 
-                rr.draw_sticker(img, 200, 415 + math.sin(t * 3.0) * 7, "₹1", rr.YELLOW, rr.INK,
-                                angle=-10, font_sz=38, scale=rr.ease_out_back(st - 0.1, 0.32))
-                rr.draw_sticker(img, 880, 415 + math.cos(t * 3.0) * 7, "₹10", rr.YELLOW, rr.INK,
-                                angle=10, font_sz=38, scale=rr.ease_out_back(st - 0.16, 0.32))
-                rr.draw_sticker(img, 225, 1265, "6 PM LIVE", (249, 115, 22), rr.WHITE,
-                                angle=-5, icon="clock", font_sz=28, scale=rr.ease_out_back(st - 0.22, 0.32))
-                rr.draw_sticker(img, 855, 1265, "DAY 3!", rr.HOODIE, rr.WHITE,
-                                angle=5, icon="star", font_sz=28, scale=rr.ease_out_back(st - 0.28, 0.32))
+                # Pills shifted cleanly OUTSIDE the QR box border!
+                rr.draw_sticker(img, 185, 640 + math.sin(t * 2.8) * 7, "₹1", rr.YELLOW, rr.INK,
+                                angle=-8, font_sz=34, scale=rr.ease_out_back(st - 0.1, 0.32))
+                rr.draw_sticker(img, 895, 640 + math.cos(t * 2.8) * 7, "₹10", rr.YELLOW, rr.INK,
+                                angle=8, font_sz=34, scale=rr.ease_out_back(st - 0.16, 0.32))
+                # Fix #3: Consistent DAY 2/100 counter across entire video!
+                rr.draw_sticker(img, 205, 1265, "6 PM LIVE", (249, 115, 22), rr.WHITE,
+                                angle=-4, icon="clock", font_sz=26, scale=rr.ease_out_back(st - 0.22, 0.32))
+                rr.draw_sticker(img, 875, 1265, f"DAY {day}/{total_days}", rr.HOODIE, rr.WHITE,
+                                angle=4, icon="star", font_sz=26, scale=rr.ease_out_back(st - 0.28, 0.32))
 
                 bounce = abs(math.sin(t * 4.0)) * 10
                 rr.draw_mascot_v2(d, 540, 1520, scale=0.72, pose="wave_up", mouth_open=mouth,
