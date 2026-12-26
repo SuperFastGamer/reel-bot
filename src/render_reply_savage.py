@@ -291,8 +291,11 @@ def render_savage_reply(script_path: str, timings_path: str, out_mp4: str):
                     yy = 290 + ((hy0 - t * 52) % 720)
                     rr.draw_heart(d, hx0 + math.sin(t * 2 + ph) * 6, yy, hr, rr.PINK)
 
-                # Smooth scale + fade entrance for "COMMENT KARO:" and "\"HUSTLE\""
-                top_p = min(1.0, max(0.0, st / 0.35))
+                # Smooth scale + fade synced to EXACT spoken "comment kar HUSTLE!" audio cues
+                comment_t = next((w["start"] for w in sm.get("words", []) if "comment" in w["word"].lower()), sm["start"] + 0.05)
+                hustle_t = next((w["start"] for w in sm.get("words", []) if "hustle" in w["word"].lower()), sm["start"] + 0.25)
+
+                top_p = min(1.0, max(0.0, (t - (comment_t - 0.14)) / 0.28))
                 top_alpha = int(255 * (1.0 - (1.0 - top_p) ** 2))
                 if top_alpha > 4:
                     txt_layer = Image.new("RGBA", (W, 330), (0, 0, 0, 0))
@@ -304,10 +307,10 @@ def render_savage_reply(script_path: str, timings_path: str, out_mp4: str):
                         txt_layer = Image.merge("RGBA", (r, g, b, a))
                     img.paste(txt_layer, (0, 0), txt_layer)
 
-                hu_t = max(0.0, st - 0.12)
-                hu_fade = min(1.0, hu_t / 0.43)
+                hu_t = max(0.0, t - (hustle_t - 0.12))
+                hu_fade = min(1.0, hu_t / 0.26)
                 hu_ease = 1.0 - (1.0 - hu_fade) ** 3
-                hu_scale = 0.72 + 0.28 * hu_ease + 0.04 * math.sin(hu_fade * math.pi)
+                hu_scale = 0.72 + 0.28 * hu_ease + 0.07 * math.sin(hu_fade * math.pi)
                 hu_alpha = int(255 * hu_ease)
                 if hu_alpha > 4:
                     hu_layer = Image.new("RGBA", (780, 160), (0, 0, 0, 0))
