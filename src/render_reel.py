@@ -242,30 +242,54 @@ def draw_mascot_v2(d: ImageDraw.ImageDraw, cx, feet_y, scale=1.0, pose="point",
         # Shoe lace bar
         d.line([p(lx - 18, -32), p(lx + 18, -32)], fill=INK, width=max(2, lw - 1))
 
-    # --- Articulated 2-Segment Arms (natural dual-arm motion synced to speech energy!) ---
+    # --- Articulated 2-Segment Arms (natural dual-arm motion + pose variation!) ---
     aw = int(round(44 * sc))
     speak_swing = (math.sin(t * 6.4) * (10 + 18 * mouth_open)) * sc
-    idle_l = math.sin(t * 2.8) * 14 * sc
     if pose == "point":
-        # Left arm swings/gestures softly too instead of freezing!
-        draw_arm_2seg(d, p(-90, -325), p(-144, -256 + idle_l * 0.4), p(-128 - idle_l * 0.6, -182 + idle_l * 0.5), HOODIE, aw, lw)
-        # Right arm makes expressive talking-up/down gestures toward the target
-        gest_y = math.sin(t * 5.0) * 18 + speak_swing * 0.5
-        gest_x = math.cos(t * 3.6) * 10
-        draw_arm_2seg(d, p(90, -325), p(172 + gest_x * 0.4, -308 + gest_y * 0.4), p(236 + gest_x, -348 + gest_y), HOODIE, aw, lw)
+        # Left arm alternates naturally between open-palm emphasis & hip sway (never frozen!)
+        l_phase = (t * 0.65) % 2.0
+        l_lift = max(0.0, math.sin(l_phase * math.pi)) * 74
+        l_sw = math.sin(t * 3.8) * 18
+        draw_arm_2seg(d, p(-90, -325),
+                      p(-148 - l_sw * 0.3, -252 - l_lift * 0.45),
+                      p(-136 - l_sw * 0.7 - l_lift * 0.25, -184 - l_lift + math.sin(t * 5.2) * 12),
+                      HOODIE, aw, lw)
+        # Right arm gestures expressively in rhythm with speech
+        gest_y = math.sin(t * 4.8) * 24 + speak_swing * 0.6
+        gest_x = math.cos(t * 3.4) * 16
+        draw_arm_2seg(d, p(90, -325),
+                      p(172 + gest_x * 0.4, -308 + gest_y * 0.45),
+                      p(236 + gest_x, -348 + gest_y), HOODIE, aw, lw)
     elif pose == "sad":
-        sh = math.sin(t * 2.2) * 8
+        sh = math.sin(t * 2.2) * 10
         draw_arm_2seg(d, p(-90, -325), p(-136, -246 + sh * 0.4), p(-128, -172 + sh), HOODIE, aw, lw)
         draw_arm_2seg(d, p(90, -325), p(136, -246 + sh * 0.4), p(128, -172 + sh), HOODIE, aw, lw)
     elif pose == "cheer":
-        wg = math.sin(t * 8.0) * 20
-        draw_arm_2seg(d, p(-90, -325), p(-162, -372 + wg * 0.3), p(-182 + wg * 0.3, -490), HOODIE, aw, lw)
-        draw_arm_2seg(d, p(90, -325), p(162, -372 - wg * 0.3), p(182 - wg * 0.3, -490), HOODIE, aw, lw)
+        # Fix #5: Cycle through natural pose variations instead of holding both arms straight up!
+        sub_p = t % 6.0
+        if sub_p < 1.9:
+            # Phase A: Alternating energetic fist pumps
+            lp = math.sin(t * 8.5) * 38
+            rp = math.sin(t * 8.5 + math.pi) * 38
+            draw_arm_2seg(d, p(-90, -325), p(-164, -365 + lp * 0.35), p(-178, -468 + lp), HOODIE, aw, lw)
+            draw_arm_2seg(d, p(90, -325), p(164, -365 + rp * 0.35), p(178, -468 + rp), HOODIE, aw, lw)
+        elif sub_p < 3.9:
+            # Phase B: Confident left hand on hip + right arm gesturing toward PC desk!
+            hl = math.sin(t * 4.5) * 10
+            draw_arm_2seg(d, p(-90, -325), p(-156, -264 + hl * 0.3), p(-112, -198 + hl), HOODIE, aw, lw)
+            rp = math.sin(t * 5.8) * 20
+            draw_arm_2seg(d, p(90, -325), p(176, -310 + rp * 0.4), p(246, -356 + rp), HOODIE, aw, lw)
+        else:
+            # Phase C: Lower happy open-arms bounce
+            wb = math.sin(t * 7.2) * 26
+            draw_arm_2seg(d, p(-90, -325), p(-166, -328 + wb * 0.4), p(-196, -396 + wb), HOODIE, aw, lw)
+            draw_arm_2seg(d, p(90, -325), p(166, -328 - wb * 0.4), p(196, -396 - wb), HOODIE, aw, lw)
     elif pose == "namaste":
         pass  # Drawn in front of torso below so clasped hands sit cleanly over chest
     elif pose == "wave_up":
-        draw_arm_2seg(d, p(-90, -325), p(-138, -248 + idle_l * 0.3), p(-136 - idle_l * 0.5, -184 + idle_l * 0.4), HOODIE, aw, lw)
-        wg = math.sin(t * 7.2) * 20
+        idle_l = math.sin(t * 3.4) * 20
+        draw_arm_2seg(d, p(-90, -325), p(-144, -252 + idle_l * 0.35), p(-138 - idle_l * 0.6, -186 + idle_l * 0.5), HOODIE, aw, lw)
+        wg = math.sin(t * 7.2) * 22
         draw_arm_2seg(d, p(90, -325), p(158, -365), p(182 + wg, -456), HOODIE, aw, lw)
 
     # --- Torso: Royal-Blue Open Zip Hoodie (#2563EB) + Darker Trim (#1D4ED8) ---
@@ -308,33 +332,32 @@ def draw_mascot_v2(d: ImageDraw.ImageDraw, cx, feet_y, scale=1.0, pose="point",
     d.line(hair_pts + [hair_pts[0]], fill=INK, width=lw)
     d.arc(r(-64, -614 + ny / sc, 46, -560 + ny / sc), start=200, end=330, fill=HAIR_HI, width=max(3, int(10 * sc)))
 
-    # --- Straight, Symmetric Over-Ear Gaming Headphones (🎧) Properly Aligned Over Both Ears! ---
-    hy = ny / sc
-    # Padded curved top headband arching cleanly above hair
-    d.arc(r(-120, -658 + hy, 120, -478 + hy), start=184, end=356, fill=INK, width=max(7, int(24 * sc)))
-    d.arc(r(-120, -658 + hy, 120, -478 + hy), start=184, end=356, fill=HP_DARK, width=max(4, int(15 * sc)))
-    d.arc(r(-82, -650 + hy, 82, -560 + hy), start=198, end=342, fill=(72, 86, 112), width=max(2, int(6 * sc)))
-    # Symmetric vertical earcups centered straight on ears (y ≈ -480)
+    # --- Fix #3: Symmetric Gaming Headphones (🎧) Resting Naturally Around the NECK ---
+    # 1) Curved padded dark headband resting smoothly across front collar of neck
+    d.arc(r(-78, -396, 78, -318), start=12, end=168, fill=INK, width=max(6, int(20 * sc)))
+    d.arc(r(-78, -396, 78, -318), start=12, end=168, fill=HP_DARK, width=max(4, int(12 * sc)))
+    d.arc(r(-64, -384, 64, -326), start=24, end=156, fill=(72, 86, 112), width=max(2, int(4 * sc)))
+    # 2) Symmetric left & right earcups resting cleanly on collarbones
     for side in (-1, 1):
-        # Straight metal slider hinge joining headband to cup
-        d.line([p(side * 116, -572 + hy), p(side * 116, -522 + hy)], fill=INK, width=max(5, int(12 * sc)))
-        d.line([p(side * 116, -572 + hy), p(side * 116, -522 + hy)], fill=(148, 163, 184), width=max(2, int(6 * sc)))
-        # Inner soft leatherette cushion hugging the ear symmetrically
-        pad_x = side * 102
-        d.rounded_rectangle(r(pad_x - 10, -526 + hy, pad_x + 10, -438 + hy), radius=int(10 * sc),
+        # Short straight silver hinge arm into earcup
+        d.line([p(side * 68, -342), p(side * 72, -362)], fill=INK, width=max(4, int(10 * sc)))
+        d.line([p(side * 68, -342), p(side * 72, -362)], fill=(148, 163, 184), width=max(2, int(5 * sc)))
+        # Inner soft dark cushion facing neck
+        px_in = side * 56
+        d.rounded_rectangle(r(px_in - 10, -372, px_in + 10, -312), radius=int(10 * sc),
                             fill=(36, 42, 54), outline=INK, width=max(2, lw - 1))
-        # Straight symmetric outer oval earcup shell with glowing cyan RGB strip
-        cup_x = side * 118
-        d.rounded_rectangle(r(cup_x - 16, -530 + hy, cup_x + 16, -434 + hy), radius=int(15 * sc),
+        # Outer matte-dark oval earcup shell with glowing cyan RGB strip
+        cx_cup = side * 72
+        d.rounded_rectangle(r(cx_cup - 16, -376, cx_cup + 16, -308), radius=int(15 * sc),
                             fill=HP_DARK, outline=INK, width=max(2, lw - 1))
-        d.rounded_rectangle(r(cup_x - 7, -510 + hy, cup_x + 7, -454 + hy), radius=int(7 * sc),
-                            fill=HP_DARK, outline=CYAN, width=max(2, int(4.5 * sc)))
-        d.line([p(cup_x, -498 + hy), p(cup_x, -466 + hy)], fill=CYAN, width=max(2, int(4 * sc)))
-    # Clean slim mic boom curving subtly from left earcup toward lower cheek
-    d.line([p(-116, -448 + hy), p(-86, -424 + hy), p(-58, -426 + hy)], fill=INK, width=max(3, int(7 * sc)), joint="curve")
-    d.line([p(-116, -448 + hy), p(-86, -424 + hy), p(-58, -426 + hy)], fill=(100, 116, 139), width=max(1, int(3 * sc)), joint="curve")
-    d.ellipse(r(-64, -432 + hy, -50, -418 + hy), fill=INK)
-    d.ellipse(r(-60, -428 + hy, -54, -422 + hy), fill=CYAN)
+        d.rounded_rectangle(r(cx_cup - 7, -360, cx_cup + 7, -324), radius=int(7 * sc),
+                            fill=HP_DARK, outline=CYAN, width=max(2, int(4 * sc)))
+        d.line([p(cx_cup, -352), p(cx_cup, -332)], fill=CYAN, width=max(2, int(3.5 * sc)))
+    # Subtle tucked boom mic arm on left earcup
+    d.line([p(-72, -316), p(-48, -296), p(-28, -300)], fill=INK, width=max(3, int(6 * sc)), joint="curve")
+    d.line([p(-72, -316), p(-48, -296), p(-28, -300)], fill=(100, 116, 139), width=max(1, int(2.5 * sc)), joint="curve")
+    d.ellipse(r(-33, -305, -21, -293), fill=INK)
+    d.ellipse(r(-30, -302, -24, -296), fill=CYAN)
 
     # Rosy cheek blush
     if blush:
@@ -427,10 +450,10 @@ def draw_top_bar(d, frac, after_turn):
 
 
 def draw_karaoke_caption(d: ImageDraw.ImageDraw, words_timed: list, t: float):
-    """Centered lower safe zone (y=1660-1740), bold white text + active word in #FACC15 rounded pill."""
+    """Hormozi-Style Pop Captions: 1-3 words at a time, bold white w/ thick black outline + shadow,
+    active spoken word pops up in yellow (#FACC15) or bright green (#22C55E) with bounce!"""
     if not words_timed:
         return
-    # Group words into short readable 2-line chunks (max ~4 words per line)
     active_i = len(words_timed) - 1
     for i, w in enumerate(words_timed):
         if w["start"] <= t <= w["end"]:
@@ -440,44 +463,50 @@ def draw_karaoke_caption(d: ImageDraw.ImageDraw, words_timed: list, t: float):
             active_i = max(0, i - 1)
             break
 
-    # Split into pages of up to 6 words around active_i
-    page_size = 6
+    # Show 1 to 3 words at a time (page_size = 3)
+    page_size = 3
     p0 = (active_i // page_size) * page_size
     page = words_timed[p0:p0 + page_size]
-    if len(page) <= 3:
-        lines = [page]
-    else:
-        mid = (len(page) + 1) // 2
-        lines = [page[:mid], page[mid:]]
 
-    fsize = 56
-    space_w = smart_measure(d, " ", fsize, "archivo")
-    # Ensure lines fit safely inside 940px width
-    widest = max(sum(smart_measure(d, it["word"], fsize, "archivo") for it in ln) + space_w * (len(ln) - 1)
-                 for ln in lines)
-    if widest > 940:
-        fsize = max(36, int(fsize * (940 / widest)))
-        space_w = smart_measure(d, " ", fsize, "archivo")
+    base_sz = 72
+    space_w = smart_measure(d, " ", base_sz, "archivo")
+    # Ensure 3 words fit cleanly inside safe zone width (930px)
+    tot_w = sum(smart_measure(d, it["word"], base_sz, "archivo") for it in page) + space_w * max(0, len(page) - 1)
+    if tot_w > 930:
+        base_sz = max(46, int(base_sz * (930 / tot_w)))
+        space_w = smart_measure(d, " ", base_sz, "archivo")
 
-    line_h = int(fsize * 1.42)
-    base_y = 1665 if len(lines) == 2 else 1705
+    # Compute exact horizontal slots so pop-up bounce feels crisp and centered
+    widths = [smart_measure(d, it["word"], base_sz, "archivo") for it in page]
+    row_w = sum(widths) + space_w * max(0, len(page) - 1)
+    x = 540 - row_w / 2
+    base_y = 1650  # Lower-center safe zone
 
-    for li, ln in enumerate(lines):
-        widths = [smart_measure(d, it["word"], fsize, "archivo") for it in ln]
-        lw = sum(widths) + space_w * (len(ln) - 1)
-        x = 540 - lw / 2
-        y = base_y + li * line_h
-        for it, ww in zip(ln, widths):
-            is_active = (words_timed.index(it) == active_i) if it in words_timed else False
-            if is_active:
-                px, py = 14, 7
-                d.rounded_rectangle((x - px, y - fsize * 0.62 - py, x + ww + px, y + fsize * 0.62 + py),
-                                    radius=16, fill=YELLOW, outline=INK, width=5)
-                draw_smart_text(d, x + ww / 2, y, it["word"], fsize, BLACK, primary="archivo", anchor="mm")
+    green_words = {"reach", "likes", "likes!", "likes,", "comments", "10", "top", "1", "supporter",
+                   "hustle!", "hustle", "₹1", "dreamers", "team", "real", "cool"}
+
+    for offset_i, (it, ww) in enumerate(zip(page, widths)):
+        global_i = p0 + offset_i
+        is_active = (global_i == active_i)
+        if is_active:
+            wt = max(0.0, t - it["start"])
+            # Subtle pop-up scale bounce: 1.0 -> 1.18 -> 1.04
+            if wt < 0.14:
+                bp = ease_out_back(wt, 0.14)
+                pop_scale = 1.0 + 0.16 * bp
+                lift_y = -12 * bp
             else:
-                draw_smart_text(d, x + ww / 2, y, it["word"], fsize, WHITE,
-                                primary="archivo", stroke_w=9, stroke_fill=BLACK, shadow=True, anchor="mm")
-            x += ww + space_w
+                pop_scale = 1.06
+                lift_y = -5
+            fsz = int(round(base_sz * pop_scale))
+            clean_w = it["word"].strip(".,!?—…\"'").lower()
+            hl_col = (34, 217, 108) if (clean_w in green_words or (global_i % 4 == 2)) else YELLOW
+            draw_smart_text(d, x + ww / 2, base_y + lift_y, it["word"], fsz, hl_col,
+                            primary="archivo", stroke_w=12, stroke_fill=BLACK, shadow=True, anchor="mm")
+        else:
+            draw_smart_text(d, x + ww / 2, base_y, it["word"], base_sz, WHITE,
+                            primary="archivo", stroke_w=11, stroke_fill=BLACK, shadow=True, anchor="mm")
+        x += ww + space_w
 
 
 def draw_cloud(d, cx, cy, sc=1.0):
