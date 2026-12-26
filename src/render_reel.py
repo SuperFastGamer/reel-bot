@@ -315,6 +315,20 @@ def draw_mascot_v2(d: ImageDraw.ImageDraw, cx, feet_y, scale=1.0, pose="point",
 
     # --- Head (with gentle RMS nod!) ---
     ny = head_nod * 10 * sc
+
+    # --- Headphone Back Band (drawn BEHIND neck so it wraps naturally around back of neck) ---
+    d.arc(r(-64, -380, 64, -310), start=188, end=352, fill=INK, width=max(7, int(22 * sc)))
+    d.arc(r(-64, -380, 64, -310), start=188, end=352, fill=HP_DARK, width=max(5, int(14 * sc)))
+    d.arc(r(-58, -375, 58, -316), start=205, end=335, fill=(72, 86, 112), width=max(2, int(4 * sc)))
+    # Side curving neck-wrap bands connecting back band down into the front yokes seamlessly
+    for side in (-1, 1):
+        d.line([p(side * 61, -348), p(side * 64, -330), p(side * 54, -318)],
+               fill=INK, width=max(7, int(20 * sc)), joint="curve")
+        d.line([p(side * 61, -348), p(side * 64, -330), p(side * 54, -318)],
+               fill=HP_DARK, width=max(5, int(12 * sc)), joint="curve")
+        d.line([p(side * 61, -348), p(side * 64, -330), p(side * 54, -318)],
+               fill=(72, 86, 112), width=max(2, int(4 * sc)), joint="curve")
+
     d.rectangle(r(-24, -396, 24, -346), fill=SKIN, outline=INK, width=lw)
     for ex in (-108, 108):
         d.ellipse(r(ex - 22, -504 + ny / sc, ex + 22, -456 + ny / sc), fill=SKIN, outline=INK, width=lw)
@@ -332,32 +346,34 @@ def draw_mascot_v2(d: ImageDraw.ImageDraw, cx, feet_y, scale=1.0, pose="point",
     d.line(hair_pts + [hair_pts[0]], fill=INK, width=lw)
     d.arc(r(-64, -614 + ny / sc, 46, -560 + ny / sc), start=200, end=330, fill=HAIR_HI, width=max(3, int(10 * sc)))
 
-    # --- Fix #3: Symmetric Gaming Headphones (🎧) Resting Naturally Around the NECK ---
-    # 1) Curved padded dark headband resting smoothly across front collar of neck
-    d.arc(r(-78, -396, 78, -318), start=12, end=168, fill=INK, width=max(6, int(20 * sc)))
-    d.arc(r(-78, -396, 78, -318), start=12, end=168, fill=HP_DARK, width=max(4, int(12 * sc)))
-    d.arc(r(-64, -384, 64, -326), start=24, end=156, fill=(72, 86, 112), width=max(2, int(4 * sc)))
-    # 2) Symmetric left & right earcups resting cleanly on collarbones
+    # --- Connected Front Collar Headphones (One Single Piece wrapping from behind neck onto chest) ---
+    # 1) Lower continuous curved front yoke joining left & right sides right under the chin/neck edge
+    d.arc(r(-64, -372, 64, -310), start=14, end=166, fill=INK, width=max(6, int(15 * sc)))
+    d.arc(r(-64, -372, 64, -310), start=14, end=166, fill=HP_DARK, width=max(4, int(9 * sc)))
+    d.arc(r(-54, -365, 54, -316), start=24, end=156, fill=(72, 86, 112), width=max(2, int(3 * sc)))
+    # 2) Symmetric left & right earcups connected via thick yoke arms, resting naturally on collar/chest
     for side in (-1, 1):
-        # Short straight silver hinge arm into earcup
-        d.line([p(side * 68, -342), p(side * 72, -362)], fill=INK, width=max(4, int(10 * sc)))
-        d.line([p(side * 68, -342), p(side * 72, -362)], fill=(148, 163, 184), width=max(2, int(5 * sc)))
-        # Inner soft dark cushion facing neck
-        px_in = side * 56
-        d.rounded_rectangle(r(px_in - 10, -372, px_in + 10, -312), radius=int(10 * sc),
+        # Connected curved silver/dark slider arm from behind-neck band into earcup top
+        d.line([p(side * 60, -352), p(side * 58, -334), p(side * 50, -316)],
+               fill=INK, width=max(5, int(13 * sc)), joint="curve")
+        d.line([p(side * 60, -352), p(side * 58, -334), p(side * 50, -316)],
+               fill=(148, 163, 184), width=max(2, int(6 * sc)), joint="curve")
+        # Inner soft dark cushion facing center of chest/collar
+        cx_cup = side * 46
+        px_in = side * 34
+        d.rounded_rectangle(r(px_in - 9, -346, px_in + 9, -290), radius=int(9 * sc),
                             fill=(36, 42, 54), outline=INK, width=max(2, lw - 1))
         # Outer matte-dark oval earcup shell with glowing cyan RGB strip
-        cx_cup = side * 72
-        d.rounded_rectangle(r(cx_cup - 16, -376, cx_cup + 16, -308), radius=int(15 * sc),
+        d.rounded_rectangle(r(cx_cup - 15, -350, cx_cup + 15, -286), radius=int(14 * sc),
                             fill=HP_DARK, outline=INK, width=max(2, lw - 1))
-        d.rounded_rectangle(r(cx_cup - 7, -360, cx_cup + 7, -324), radius=int(7 * sc),
+        d.rounded_rectangle(r(cx_cup - 7, -335, cx_cup + 7, -301), radius=int(7 * sc),
                             fill=HP_DARK, outline=CYAN, width=max(2, int(4 * sc)))
-        d.line([p(cx_cup, -352), p(cx_cup, -332)], fill=CYAN, width=max(2, int(3.5 * sc)))
-    # Subtle tucked boom mic arm on left earcup
-    d.line([p(-72, -316), p(-48, -296), p(-28, -300)], fill=INK, width=max(3, int(6 * sc)), joint="curve")
-    d.line([p(-72, -316), p(-48, -296), p(-28, -300)], fill=(100, 116, 139), width=max(1, int(2.5 * sc)), joint="curve")
-    d.ellipse(r(-33, -305, -21, -293), fill=INK)
-    d.ellipse(r(-30, -302, -24, -296), fill=CYAN)
+        d.line([p(cx_cup, -327), p(cx_cup, -309)], fill=CYAN, width=max(2, int(3.5 * sc)))
+    # Subtle tucked boom mic arm connected cleanly to left earcup
+    d.line([p(-46, -292), p(-28, -278), p(-12, -282)], fill=INK, width=max(3, int(6 * sc)), joint="curve")
+    d.line([p(-46, -292), p(-28, -278), p(-12, -282)], fill=(100, 116, 139), width=max(1, int(2.5 * sc)), joint="curve")
+    d.ellipse(r(-17, -287, -5, -275), fill=INK)
+    d.ellipse(r(-14, -284, -8, -278), fill=CYAN)
 
     # Rosy cheek blush
     if blush:
@@ -468,13 +484,13 @@ def draw_karaoke_caption(d: ImageDraw.ImageDraw, words_timed: list, t: float):
     p0 = (active_i // page_size) * page_size
     page = words_timed[p0:p0 + page_size]
 
-    base_sz = 72
-    space_w = smart_measure(d, " ", base_sz, "archivo")
+    base_sz = 70
+    space_w = smart_measure(d, " ", base_sz, "archivo") * 1.75
     # Ensure 3 words fit cleanly inside safe zone width (930px)
     tot_w = sum(smart_measure(d, it["word"], base_sz, "archivo") for it in page) + space_w * max(0, len(page) - 1)
     if tot_w > 930:
-        base_sz = max(46, int(base_sz * (930 / tot_w)))
-        space_w = smart_measure(d, " ", base_sz, "archivo")
+        base_sz = max(44, int(base_sz * (930 / tot_w)))
+        space_w = smart_measure(d, " ", base_sz, "archivo") * 1.75
 
     # Compute exact horizontal slots so pop-up bounce feels crisp and centered
     widths = [smart_measure(d, it["word"], base_sz, "archivo") for it in page]
