@@ -194,9 +194,9 @@ def render_savage_reply(script_path: str, timings_path: str, out_mp4: str):
                 rr.draw_smart_text(d, 540, 145, "REACH BADH", 88, rr.WHITE, primary="archivo", stroke_w=11, shadow=True)
                 rr.draw_smart_text(d, 540, 250, "GAYI BHAI!", 94, rr.GREEN, primary="archivo", stroke_w=11, shadow=True)
 
-                rr.draw_sticker(img, 260, 495 + math.sin(t * 3.6) * 8, "2 → 10 LIKES", rr.RED, rr.WHITE,
+                rr.draw_sticker(img, 260, 495 + math.sin(t * 3.6) * 8, "2 → 41 LIKES", rr.RED, rr.WHITE,
                                 angle=-5, icon="heart", font_sz=33, scale=rr.ease_out_back(st - 0.1, 0.34))
-                rr.draw_sticker(img, 800, 495 + math.cos(t * 3.5) * 8, "5 COMMENTS", rr.HOODIE, rr.WHITE,
+                rr.draw_sticker(img, 800, 495 + math.cos(t * 3.5) * 8, "6 COMMENTS", rr.HOODIE, rr.WHITE,
                                 angle=5, icon="star", font_sz=31, scale=rr.ease_out_back(st - 0.25, 0.34))
 
                 # Fix #4: Grounded flat wooden desk + soft drop shadow under Gaming PC setup!
