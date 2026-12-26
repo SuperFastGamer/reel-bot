@@ -273,23 +273,53 @@ def render_savage_reply(script_path: str, timings_path: str, out_mp4: str):
                                   blink=blink, blush=True, bounce=abs(math.sin(t * 3.8)) * 10, t=t, head_nod=nod)
 
             elif sid == "cta":
-                # Fix #7: Spacious, ultra-clean Outro with zero overlap on QR border or title!
+                # Spacious, ultra-clean Outro with zero clutter around QR border or bottom pills
                 rr.draw_sunburst(d, 540, 780, rr.NAVY_A, rr.NAVY_B, 28, t * 13.0)
                 for sx0, sy0, sr0, sph in stars:
-                    # Skip stars inside title & QR card zones
+                    # Skip stars inside title, QR card, and bottom pill zones
                     if 160 < sx0 < 920 and 80 < sy0 < 960:
                         continue
+                    if (sx0 < 380 or sx0 > 700) and 1160 < sy0 < 1375:
+                        continue
                     rr.draw_sparkle(d, sx0, sy0, sr0 * (0.45 + 0.55 * math.sin(t * 4.5 + sph)), rr.WHITE)
+                # Keep coins & hearts strictly above bottom "6 PM LIVE" / "DAY 2/100" pills (y in [290, 1010])
                 for cx0, cy0, cr, ph in coins:
-                    yy = 290 + ((cy0 - t * 44) % 1160)
+                    yy = 290 + ((cy0 - t * 44) % 720)
                     d.ellipse((cx0 - cr, yy - cr, cx0 + cr, yy + cr), fill=rr.YELLOW, outline=rr.INK, width=4)
                     rr.draw_smart_text(d, cx0, yy, "₹", int(cr * 1.15), rr.INK, primary="noto_black", anchor="mm")
                 for hx0, hy0, hr, ph in hearts:
-                    yy = 290 + ((hy0 - t * 52) % 1160)
+                    yy = 290 + ((hy0 - t * 52) % 720)
                     rr.draw_heart(d, hx0 + math.sin(t * 2 + ph) * 6, yy, hr, rr.PINK)
 
-                rr.draw_smart_text(d, 540, 132, "COMMENT KARO:", 70, rr.WHITE, primary="archivo", stroke_w=10, shadow=True)
-                rr.draw_smart_text(d, 540, 230, "\"HUSTLE\"", 94, rr.YELLOW, primary="archivo", stroke_w=11, shadow=True)
+                # Smooth scale + fade entrance for "COMMENT KARO:" and "\"HUSTLE\""
+                top_p = min(1.0, max(0.0, st / 0.35))
+                top_alpha = int(255 * (1.0 - (1.0 - top_p) ** 2))
+                if top_alpha > 4:
+                    txt_layer = Image.new("RGBA", (W, 330), (0, 0, 0, 0))
+                    td = ImageDraw.Draw(txt_layer, "RGBA")
+                    rr.draw_smart_text(td, 540, 132, "COMMENT KARO:", 70, rr.WHITE, primary="archivo", stroke_w=10, shadow=True)
+                    if top_alpha < 255:
+                        r, g, b, a = txt_layer.split()
+                        a = a.point(lambda px: int(px * (top_alpha / 255.0)))
+                        txt_layer = Image.merge("RGBA", (r, g, b, a))
+                    img.paste(txt_layer, (0, 0), txt_layer)
+
+                hu_t = max(0.0, st - 0.12)
+                hu_fade = min(1.0, hu_t / 0.43)
+                hu_ease = 1.0 - (1.0 - hu_fade) ** 3
+                hu_scale = 0.72 + 0.28 * hu_ease + 0.04 * math.sin(hu_fade * math.pi)
+                hu_alpha = int(255 * hu_ease)
+                if hu_alpha > 4:
+                    hu_layer = Image.new("RGBA", (780, 160), (0, 0, 0, 0))
+                    hd = ImageDraw.Draw(hu_layer, "RGBA")
+                    rr.draw_smart_text(hd, 390, 80, "\"HUSTLE\"", 94, rr.YELLOW, primary="archivo", stroke_w=11, shadow=True)
+                    nhw, nhh = max(1, int(780 * hu_scale)), max(1, int(160 * hu_scale))
+                    hu_scaled = hu_layer.resize((nhw, nhh), Image.LANCZOS)
+                    if hu_alpha < 255:
+                        r, g, b, a = hu_scaled.split()
+                        a = a.point(lambda px: int(px * (hu_alpha / 255.0)))
+                        hu_scaled = Image.merge("RGBA", (r, g, b, a))
+                    img.paste(hu_scaled, (540 - nhw // 2, 230 - nhh // 2), hu_scaled)
 
                 # Compact centered QR card with generous outer breathing room
                 c_sc = rr.ease_out_back(st, 0.34)
