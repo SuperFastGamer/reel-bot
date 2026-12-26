@@ -12,23 +12,23 @@
   "scenes": [
     {
       "id": "hook",
-      "display_words": ["Ek", "comment", "aaya:", "Online", "bhikhari", "****", "short", "form", "gaali!"]
+      "display_words": ["Ek", "comment", "aaya", "—", "online", "bhikhari...", "aur", "aage", "short", "form", "mein", "gaali."]
     },
     {
       "id": "roast",
-      "display_words": ["Itna", "dum", "tha", "toh", "poori", "likh", "deta!", "Mummy", "ne", "phone", "check", "kiya?"]
+      "display_words": ["Bhai,", "itna", "hi", "dum", "tha", "toh", "gaali", "poori", "likh", "deta...", "shayad", "mummy", "ne", "phone", "check", "kar", "liya!"]
     },
     {
       "id": "pride",
-      "display_words": ["Gaali", "se", "cool", "nahi,", "meri", "REACH", "badh", "gayi!", "2", "se", "10", "likes!"]
+      "display_words": ["Aur", "sun", "—", "gaali", "deke", "tu", "cool", "nahi", "bana,", "bas", "meri", "reach", "badha", "di!", "Kal", "2", "likes", "the,", "aaj", "10", "likes", "aur", "5", "comments", "ho", "gaye!"]
     },
     {
       "id": "top1",
-      "display_words": ["Koi", "zabardasti", "nahi!", "₹1", "bhi", "doge,", "TOP", "1", "SUPPORTER", "in", "bio!"]
+      "display_words": ["Yahan", "koi", "zabardasti", "nahi", "hai", "—", "jo", "dil", "se", "₹1", "se", "bhi", "saath", "dega,", "woh", "seedha", "TOP", "1", "SUPPORTER", "banega", "mere", "bio", "mein!"]
     },
     {
       "id": "cta",
-      "display_words": ["Haters", "nahi,", "dreamers", "ki", "team!", "Comment", "karo:", "HUSTLE!"]
+      "display_words": ["Agar", "tu", "haters", "nahi,", "dreamers", "ki", "team", "mein", "hai...", "toh", "comment", "kar", "HUSTLE!"]
     }
   ]
 }
