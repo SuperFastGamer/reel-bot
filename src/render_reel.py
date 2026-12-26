@@ -164,9 +164,12 @@ def draw_sticker(base: Image.Image, cx, cy, text, bg, fg=WHITE, angle=0, icon=No
         return
     tmp = ImageDraw.Draw(base)
     tw = smart_measure(tmp, text, font_sz, "archivo")
-    icon_w = 42 if icon else 0
-    pw = int(tw + icon_w + 68)
-    ph = int(font_sz + 38)
+    icon_slot = 54 if icon else 0
+    pad_l = 36
+    pad_r = 36
+    gap = 12 if icon else 0
+    pw = int(pad_l + icon_slot + gap + tw + pad_r)
+    ph = int(font_sz + 40)
     pad = 22
     st = Image.new("RGBA", (pw + pad * 2, ph + pad * 2), (0, 0, 0, 0))
     d = ImageDraw.Draw(st)
@@ -176,18 +179,20 @@ def draw_sticker(base: Image.Image, cx, cy, text, bg, fg=WHITE, angle=0, icon=No
     d.rounded_rectangle((pad - 7, pad - 7, pad + pw + 7, pad + ph + 7), radius=(ph + 14) // 2, fill=WHITE)
     d.rounded_rectangle((pad, pad, pad + pw, pad + ph), radius=ph // 2, fill=bg, outline=INK, width=5)
     ty = pad + ph / 2
+    icx = pad + pad_l + 18
     if icon == "heart":
-        draw_heart(d, pad + 38, ty + 2, 13, WHITE)
+        draw_heart(d, icx, ty + 2, 13, WHITE)
     elif icon == "broken":
-        draw_heart(d, pad + 38, ty + 2, 13, YELLOW)
-        d.line([(pad + 38, ty - 11), (pad + 33, ty), (pad + 41, ty + 5), (pad + 36, ty + 16)], fill=INK, width=4)
+        draw_heart(d, icx, ty + 2, 13, YELLOW)
+        d.line([(icx, ty - 11), (icx - 5, ty), (icx + 3, ty + 5), (icx - 2, ty + 16)], fill=INK, width=4)
     elif icon == "star":
-        draw_star(d, pad + 38, ty, 15, YELLOW)
+        draw_star(d, icx, ty, 15, YELLOW)
     elif icon == "clock":
-        d.ellipse((pad + 24, ty - 14, pad + 52, ty + 14), fill=WHITE, outline=INK, width=3)
-        d.line([(pad + 38, ty), (pad + 38, ty - 8)], fill=INK, width=3)
-        d.line([(pad + 38, ty), (pad + 44, ty + 3)], fill=RED, width=3)
-    draw_smart_text(d, pad + pw / 2 + icon_w / 2, ty, text, font_sz, fg, primary="archivo", anchor="mm")
+        d.ellipse((icx - 14, ty - 14, icx + 14, ty + 14), fill=WHITE, outline=INK, width=3)
+        d.line([(icx, ty), (icx, ty - 8)], fill=INK, width=3)
+        d.line([(icx, ty), (icx + 6, ty + 3)], fill=RED, width=3)
+    text_cx = pad + pad_l + icon_slot + gap + tw / 2
+    draw_smart_text(d, text_cx, ty, text, font_sz, fg, primary="archivo", anchor="mm")
     rot = st.rotate(angle, resample=Image.BICUBIC, expand=True)
     if abs(scale - 1.0) > 0.02:
         rot = rot.resize((max(2, int(rot.width * scale)), max(2, int(rot.height * scale))), Image.BILINEAR)
@@ -237,15 +242,21 @@ def draw_mascot_v2(d: ImageDraw.ImageDraw, cx, feet_y, scale=1.0, pose="point",
         # Shoe lace bar
         d.line([p(lx - 18, -32), p(lx + 18, -32)], fill=INK, width=max(2, lw - 1))
 
-    # --- Articulated 2-Segment Arms (behind shoulders/torso side) ---
+    # --- Articulated 2-Segment Arms (natural dual-arm motion synced to speech energy!) ---
     aw = int(round(44 * sc))
-    gest = math.sin(t * 5.2 + mouth_open * 1.4) * 14 * sc
+    speak_swing = (math.sin(t * 6.4) * (10 + 18 * mouth_open)) * sc
+    idle_l = math.sin(t * 2.8) * 14 * sc
     if pose == "point":
-        draw_arm_2seg(d, p(-90, -325), p(-138, -252), p(-112, -186), HOODIE, aw, lw)
-        draw_arm_2seg(d, p(90, -325), p(172, -310 + gest * 0.4), p(240, -342 + gest), HOODIE, aw, lw)
+        # Left arm swings/gestures softly too instead of freezing!
+        draw_arm_2seg(d, p(-90, -325), p(-144, -256 + idle_l * 0.4), p(-128 - idle_l * 0.6, -182 + idle_l * 0.5), HOODIE, aw, lw)
+        # Right arm makes expressive talking-up/down gestures toward the target
+        gest_y = math.sin(t * 5.0) * 18 + speak_swing * 0.5
+        gest_x = math.cos(t * 3.6) * 10
+        draw_arm_2seg(d, p(90, -325), p(172 + gest_x * 0.4, -308 + gest_y * 0.4), p(236 + gest_x, -348 + gest_y), HOODIE, aw, lw)
     elif pose == "sad":
-        draw_arm_2seg(d, p(-90, -325), p(-136, -246), p(-128, -172), HOODIE, aw, lw)
-        draw_arm_2seg(d, p(90, -325), p(136, -246), p(128, -172), HOODIE, aw, lw)
+        sh = math.sin(t * 2.2) * 8
+        draw_arm_2seg(d, p(-90, -325), p(-136, -246 + sh * 0.4), p(-128, -172 + sh), HOODIE, aw, lw)
+        draw_arm_2seg(d, p(90, -325), p(136, -246 + sh * 0.4), p(128, -172 + sh), HOODIE, aw, lw)
     elif pose == "cheer":
         wg = math.sin(t * 8.0) * 20
         draw_arm_2seg(d, p(-90, -325), p(-162, -372 + wg * 0.3), p(-182 + wg * 0.3, -490), HOODIE, aw, lw)
@@ -253,74 +264,30 @@ def draw_mascot_v2(d: ImageDraw.ImageDraw, cx, feet_y, scale=1.0, pose="point",
     elif pose == "namaste":
         pass  # Drawn in front of torso below so clasped hands sit cleanly over chest
     elif pose == "wave_up":
-        draw_arm_2seg(d, p(-90, -325), p(-132, -248), p(-134, -184), HOODIE, aw, lw)
-        wg = math.sin(t * 7.0) * 18
+        draw_arm_2seg(d, p(-90, -325), p(-138, -248 + idle_l * 0.3), p(-136 - idle_l * 0.5, -184 + idle_l * 0.4), HOODIE, aw, lw)
+        wg = math.sin(t * 7.2) * 20
         draw_arm_2seg(d, p(90, -325), p(158, -365), p(182 + wg, -456), HOODIE, aw, lw)
 
     # --- Torso: Royal-Blue Open Zip Hoodie (#2563EB) + Darker Trim (#1D4ED8) ---
     d.rounded_rectangle(r(-102, -362, 102, -168), radius=int(36 * sc),
                         fill=HOODIE, outline=INK, width=lw)
-    # Trim edges along zipper opening
     d.rectangle(r(-48, -356, -34, -172), fill=HOODIE_TRIM)
     d.rectangle(r(34, -356, 48, -172), fill=HOODIE_TRIM)
-    # Crisp white crew-neck inner tee
     d.rectangle(r(-36, -358, 36, -172), fill=WHITE, outline=INK, width=max(2, lw - 1))
-    # Small cyan chest crest on hoodie left chest!
     d.polygon([p(56, -310), p(74, -296), p(56, -282), p(38, -296)], fill=CYAN, outline=INK, width=max(1, lw - 2))
-    # Pockets
     for px in (-78, 48):
         d.rounded_rectangle(r(px, -252, px + 30, -192), radius=int(8 * sc),
                             fill=HOODIE_TRIM, outline=INK, width=max(2, lw - 1))
-    # Swinging white drawstrings
     sw = math.sin(t * 4.0) * 8
     for dx in (-32, 32):
         d.line([p(dx, -354), p(dx + sw, -286)], fill=WHITE, width=max(2, int(5 * sc)))
         d.ellipse(r(dx + sw - 6, -288, dx + sw + 6, -276), fill=WHITE, outline=INK, width=max(1, lw - 2))
 
     if pose == "namaste":
-        # Foreground articulated arms + clasped namaste hands cleanly in front of chest!
         draw_arm_2seg(d, p(-88, -318), p(-128, -238), p(-22, -268), HOODIE, aw, lw)
         draw_arm_2seg(d, p(88, -318), p(128, -238), p(22, -268), HOODIE, aw, lw)
         d.polygon([p(-26, -262), p(0, -330), p(26, -262), p(0, -246)], fill=SKIN, outline=INK, width=lw)
         d.line([p(0, -326), p(0, -252)], fill=INK, width=max(2, lw - 2))
-
-    # --- Realistic Stylized Gaming Headset (🎧) Resting Around Neck ---
-    # 1) Thick padded curved headband arching around the neck collar
-    d.arc(r(-88, -412, 88, -322), start=8, end=172, fill=INK, width=max(6, int(22 * sc)))
-    d.arc(r(-88, -412, 88, -322), start=8, end=172, fill=HP_DARK, width=max(4, int(14 * sc)))
-    # Subtle top cushion highlight line along bottom curve of band
-    d.arc(r(-78, -400, 78, -330), start=22, end=158, fill=(58, 72, 98), width=max(2, int(4 * sc)))
-
-    # 2) Slider yokes (metal hinges connecting headband to angled oval earcups)
-    for side in (-1, 1):
-        d.line([p(side * 76, -346), p(side * 82, -372)], fill=INK, width=max(4, int(12 * sc)))
-        d.line([p(side * 76, -346), p(side * 82, -372)], fill=(148, 163, 184), width=max(2, int(6 * sc)))
-
-        # 3) Inner soft leatherette ear cushion facing inward (makes it unmistakably a headphone!)
-        cx_pad = side * 66
-        d.ellipse(r(cx_pad - 13, -378, cx_pad + 13, -312), fill=(36, 42, 54), outline=INK, width=max(2, lw - 1))
-        # Subtle cushion crease line
-        d.arc(r(cx_pad - 9, -370, cx_pad + 9, -320),
-              start=(280 if side == -1 else 100), end=(80 if side == -1 else 260),
-              fill=(72, 82, 102), width=max(1, int(3 * sc)))
-
-        # 4) Outer matte-dark oval earcup shell tilted slightly outward
-        cx_cup = side * 80
-        d.rounded_rectangle(r(cx_cup - 18, -384, cx_cup + 18, -306), radius=int(18 * sc),
-                            fill=HP_DARK, outline=INK, width=max(2, lw - 1))
-        # Glossy shell ridge
-        d.line([p(cx_cup + side * 6, -372), p(cx_cup + side * 6, -318)],
-               fill=(64, 78, 106), width=max(1, int(3 * sc)))
-        # Glowing cyan RGB oval accent strip on outer earcup
-        d.rounded_rectangle(r(cx_cup - 8, -366, cx_cup + 8, -324), radius=int(8 * sc),
-                            fill=HP_DARK, outline=CYAN, width=max(2, int(4.5 * sc)))
-        d.line([p(cx_cup, -356), p(cx_cup, -334)], fill=CYAN, width=max(2, int(4 * sc)))
-
-    # 5) Sleek tucked boom mic arm on left earcup
-    d.line([p(-82, -318), p(-54, -294), p(-34, -298)], fill=INK, width=max(3, int(7 * sc)), joint="curve")
-    d.line([p(-82, -318), p(-54, -294), p(-34, -298)], fill=(100, 116, 139), width=max(1, int(3 * sc)), joint="curve")
-    d.ellipse(r(-40, -304, -26, -290), fill=INK)
-    d.ellipse(r(-37, -301, -29, -293), fill=CYAN)
 
     # --- Head (with gentle RMS nod!) ---
     ny = head_nod * 10 * sc
@@ -340,6 +307,34 @@ def draw_mascot_v2(d: ImageDraw.ImageDraw, cx, feet_y, scale=1.0, pose="point",
     d.polygon(hair_pts, fill=HAIR, outline=INK)
     d.line(hair_pts + [hair_pts[0]], fill=INK, width=lw)
     d.arc(r(-64, -614 + ny / sc, 46, -560 + ny / sc), start=200, end=330, fill=HAIR_HI, width=max(3, int(10 * sc)))
+
+    # --- Straight, Symmetric Over-Ear Gaming Headphones (🎧) Properly Aligned Over Both Ears! ---
+    hy = ny / sc
+    # Padded curved top headband arching cleanly above hair
+    d.arc(r(-120, -658 + hy, 120, -478 + hy), start=184, end=356, fill=INK, width=max(7, int(24 * sc)))
+    d.arc(r(-120, -658 + hy, 120, -478 + hy), start=184, end=356, fill=HP_DARK, width=max(4, int(15 * sc)))
+    d.arc(r(-82, -650 + hy, 82, -560 + hy), start=198, end=342, fill=(72, 86, 112), width=max(2, int(6 * sc)))
+    # Symmetric vertical earcups centered straight on ears (y ≈ -480)
+    for side in (-1, 1):
+        # Straight metal slider hinge joining headband to cup
+        d.line([p(side * 116, -572 + hy), p(side * 116, -522 + hy)], fill=INK, width=max(5, int(12 * sc)))
+        d.line([p(side * 116, -572 + hy), p(side * 116, -522 + hy)], fill=(148, 163, 184), width=max(2, int(6 * sc)))
+        # Inner soft leatherette cushion hugging the ear symmetrically
+        pad_x = side * 102
+        d.rounded_rectangle(r(pad_x - 10, -526 + hy, pad_x + 10, -438 + hy), radius=int(10 * sc),
+                            fill=(36, 42, 54), outline=INK, width=max(2, lw - 1))
+        # Straight symmetric outer oval earcup shell with glowing cyan RGB strip
+        cup_x = side * 118
+        d.rounded_rectangle(r(cup_x - 16, -530 + hy, cup_x + 16, -434 + hy), radius=int(15 * sc),
+                            fill=HP_DARK, outline=INK, width=max(2, lw - 1))
+        d.rounded_rectangle(r(cup_x - 7, -510 + hy, cup_x + 7, -454 + hy), radius=int(7 * sc),
+                            fill=HP_DARK, outline=CYAN, width=max(2, int(4.5 * sc)))
+        d.line([p(cup_x, -498 + hy), p(cup_x, -466 + hy)], fill=CYAN, width=max(2, int(4 * sc)))
+    # Clean slim mic boom curving subtly from left earcup toward lower cheek
+    d.line([p(-116, -448 + hy), p(-86, -424 + hy), p(-58, -426 + hy)], fill=INK, width=max(3, int(7 * sc)), joint="curve")
+    d.line([p(-116, -448 + hy), p(-86, -424 + hy), p(-58, -426 + hy)], fill=(100, 116, 139), width=max(1, int(3 * sc)), joint="curve")
+    d.ellipse(r(-64, -432 + hy, -50, -418 + hy), fill=INK)
+    d.ellipse(r(-60, -428 + hy, -54, -422 + hy), fill=CYAN)
 
     # Rosy cheek blush
     if blush:
