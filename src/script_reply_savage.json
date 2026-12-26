@@ -1,0 +1,34 @@
+{
+  "id": "reply_savage",
+  "day": 2,
+  "label": "SAVAGE REPLY",
+  "total_days": 100,
+  "fund_raised": 0,
+  "fund_goal": 80000,
+  "followers": 0,
+  "follower_goal": 1000,
+  "caption": "Ek comment aaya: \"Online bhikhari ****\" 😂\n\nBhai, agar bolne ka dum hai toh seedha bolo — short form mein gaali deke kya mila? Bas meri Reel ki reach badha di!\nKal 2 likes the… aaj 10 likes aur 5 comments ho gaye! 🔥\n\nYahan koi zabardasti nahi hai. Jo dil se ₹1 se bhi saath dega, woh seedha TOP 1 SUPPORTER banega mere bio mein! 🏆\n\nAgar mere saath ho toh comment karo: \"HUSTLE\" ❤️\nSupport (₹1 bhi chalega): UPI: hasanskali09@axl\n\n#GamingPCIn100Days #Hustle #SavageReply #IndianGamer #ZeroToHero #GamingPCBuild #HinglishReels #SupportSmallCreators #DreamSetup #ReelsIndia",
+  "full_tts": "एक कमेंट आया — ऑनलाइन भिखारी... और आगे शॉर्ट फ़ॉर्म में गाली। भाई, इतना ही दम था तो गाली पूरी लिख देता... शायद मम्मी ने फ़ोन चेक कर लिया! और सुन — गाली देके तू कूल नहीं बना, बस मेरी रीच बढ़ा दी! कल दो लाइक्स थे, आज दस लाइक्स और पाँच कमेंट्स हो गए! यहाँ कोई ज़बरदस्ती नहीं है — जो दिल से एक रुपये से भी साथ देगा, वो सीधा टॉप वन सपोर्टर बनेगा मेरे बायो में! अगर तू हेटर्स नहीं, ड्रीमर्स की टीम में है... तो कमेंट कर हसल!",
+  "scenes": [
+    {
+      "id": "hook",
+      "display_words": ["Ek", "comment", "aaya:", "Online", "bhikhari", "****", "short", "form", "gaali!"]
+    },
+    {
+      "id": "roast",
+      "display_words": ["Itna", "dum", "tha", "toh", "poori", "likh", "deta!", "Mummy", "ne", "phone", "check", "kiya?"]
+    },
+    {
+      "id": "pride",
+      "display_words": ["Gaali", "se", "cool", "nahi,", "meri", "REACH", "badh", "gayi!", "2", "se", "10", "likes!"]
+    },
+    {
+      "id": "top1",
+      "display_words": ["Koi", "zabardasti", "nahi!", "₹1", "bhi", "doge,", "TOP", "1", "SUPPORTER", "in", "bio!"]
+    },
+    {
+      "id": "cta",
+      "display_words": ["Haters", "nahi,", "dreamers", "ki", "team!", "Comment", "karo:", "HUSTLE!"]
+    }
+  ]
+}
