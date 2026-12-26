@@ -12,6 +12,11 @@ Series: **100 Din, 1 Gaming PC (₹80,000 Goal)**
 Schedule: **Daily at 6:00 PM IST (`Asia/Kolkata`)**
 Language: **Hinglish (Roman captions, natural Hindi voiceover)**
 UPI ID: `hasanskali09@axl`
+Instagram Bio (`@zero_to_gamingpc`):
+> 🎮 Zero se ₹80K Gaming PC in 100 Days 🔥
+> No shortcuts. Pure hustle. Roz 6 PM real update!
+> 🏆 Top 1 Supporter = Bio mein shoutout!
+> Support (₹1 bhi dil se): `hasanskali09@axl`
 
 ## Performance Log
 
