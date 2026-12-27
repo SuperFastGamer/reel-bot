@@ -61,6 +61,7 @@ Every episode MUST directly continue the previous day's real numbers, emotion, a
      - *Kitna paisa mila / total fund kitna hua?* (`₹X / ₹80,000`)
      - *Abhi **Top 1 Supporter** kaun hai?* (to feature/update in bio & Reel)
   5. **Unique script & constant self-upgrade:** Never repeat yesterday's script structure blindly — analyze every posted Reel's Instagram performance, test sharper 0–3s hooks, and upgrade animation/editing every single episode.
+  6. **STRICT APPROVAL RULE:** Video banane ya audio generate karne se PEHLE hamesha poori **script + scene breakdown** user ko dikhao. Jab tak user explicitly **"OK"** na bole, bilkul video/audio mat banana!
 
 ## Current Day Inputs
 - **Current Day:** `2` (Scheduled to post `2026-12-26` at `6:00 PM IST`)
