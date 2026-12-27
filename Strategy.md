@@ -7,7 +7,7 @@ Goal: Grow followers with strong hooks in the first 3 seconds
 
 # Reel Strategy — @zero_to_gamingpc
 
-Last updated: 2026-12-25 (Day 2 v3 — emotional storytelling & visual upgrade)
+Last updated: 2026-12-27 (Day 3 check-in — live metrics logged)
 Series: **100 Din, 1 Gaming PC (₹80,000 Goal)**
 Schedule: **Daily at 6:00 PM IST (`Asia/Kolkata`)**
 Language: **Hinglish (Roman captions, natural Hindi voiceover)**
@@ -23,6 +23,8 @@ Instagram Bio (`@zero_to_gamingpc`):
 | Day | Posted (UTC) | Reel Link | Duration | Likes | Comments | Views | Fund Total |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1/100 | 2026-12-21T13:23Z | https://www.instagram.com/reel/DhNkj2xRdye/ | 54.8s | 2 | 1 (self) | N/A* | Rs 0 / Rs 80,000 |
+| 2/100 | 2026-12-26T13:23Z | https://www.instagram.com/reel/DhacoIgs6op/ | 24.9s | 44 | 7 | N/A* | Rs 0 / Rs 80,000 |
+| Reply (Day 2) | 2026-12-27T07:35Z | https://www.instagram.com/reel/DhcZcGDuVp8/ | 25.4s | 121 | 21 | N/A* | Pending Day 3 check-in |
 
 *\*Zapier's Instagram for Business token does not include `instagram_manage_insights`; automated tracking covers likes & comments until a Meta Graph API insights token is added.*
 
