@@ -1,0 +1,112 @@
+{
+  "id": "day4",
+  "day": 4,
+  "label": "DAY 4/100",
+  "total_days": 100,
+  "fund_raised": 0,
+  "fund_goal": 80000,
+  "supporters_top1": "OPEN SPOT",
+  "caption": "Day 4/100 — Aaj poore ₹5,000 aaye the... phir achanak aankh khuli aur pata chala woh sirf sapna tha! 😅\n\nReality mein abhi bhi ₹0 / ₹80,000 hai. Log kehte hain creators ko sab support karte hain? JHOOTH!\n\nPar main haar nahi maan raha! 💪 Target hai ₹80,000 Gaming PC — 100 din mein.\n\nAgar meri koshish achhi lagi toh sirf ₹1 se support kar do ❤️ QR video mein hai, scan karo!\nUPI: hasanskali09@axl\n\nPaise nahi de sakte? Koi baat nahi! Ek like, comment aur share hi mere liye bohot hai 🙏\nMilte hain kal Day 5 pe!\n\n#GamingPCIn100Days #Day4 #NeverGiveUp #GamingPCBuild #ZeroToHero #IndianGamer #HinglishReels #SupportSmallCreators #ReelsIndia #DreamSetup",
+  "beats": [
+    {
+      "scene": "dream",
+      "tag": "dream_1",
+      "cue": "excited",
+      "tts": "Bhai! Aaj poore paanch hazaar rupaye aa gaye!",
+      "display_words": ["Bhai!", "Aaj", "poore", "₹5,000", "aa", "gaye!"],
+      "rate": "+10%",
+      "pitch": "+5Hz",
+      "pause_after_s": 0.08
+    },
+    {
+      "scene": "dream",
+      "tag": "dream_2",
+      "cue": "excited",
+      "tts": "Notification dekh ke main toh khushi se pagal ho gaya!",
+      "display_words": ["Notification", "dekh", "ke", "khushi", "se", "pagal", "ho", "gaya!"],
+      "rate": "+11%",
+      "pitch": "+6Hz",
+      "pause_after_s": 0.07
+    },
+    {
+      "scene": "dream",
+      "tag": "dream_3",
+      "cue": "chuckle",
+      "tts": "Laga, bas! Gaming PC ka scene ab set hai!",
+      "display_words": ["Laga,", "bas!", "Gaming", "PC", "ka", "scene", "set", "hai!"],
+      "rate": "+8%",
+      "pitch": "+4Hz",
+      "pause_after_s": 0.14
+    },
+    {
+      "scene": "wake",
+      "tag": "wake_1",
+      "cue": "serious",
+      "tts": "Tabhi... achanak meri aankh khuli.",
+      "display_words": ["Tabhi...", "achanak", "meri", "aankh", "khuli!"],
+      "rate": "+2%",
+      "pitch": "-2Hz",
+      "pause_after_s": 0.10
+    },
+    {
+      "scene": "wake",
+      "tag": "wake_2",
+      "cue": "sigh",
+      "tts": "Phone uthaya, aur pata chala woh toh sirf sapna tha! Reality mein abhi bhi zero!",
+      "display_words": ["Phone", "uthaya,", "aur", "sirf", "sapna", "tha!", "Reality:", "₹0!"],
+      "rate": "+0%",
+      "pitch": "-5Hz",
+      "pause_after_s": 0.12
+    },
+    {
+      "scene": "jhooth",
+      "tag": "jhooth_1",
+      "cue": "serious",
+      "tts": "Log kehte hain creators ko sab support karte hain? Jhooth!",
+      "display_words": ["Creators", "ko", "sab", "support", "karte", "hain?", "JHOOTH!"],
+      "rate": "+6%",
+      "pitch": "-1Hz",
+      "pause_after_s": 0.12
+    },
+    {
+      "scene": "turn",
+      "tag": "turn_1",
+      "cue": "excited",
+      "tts": "Par main haar nahi maan raha! Target hai assi hazaar, sau din mein!",
+      "display_words": ["Par", "haar", "nahi", "maan", "raha!", "Target:", "₹80,000!"],
+      "rate": "+10%",
+      "pitch": "+5Hz",
+      "pause_after_s": 0.09
+    },
+    {
+      "scene": "qr",
+      "tag": "qr_1",
+      "cue": "calm",
+      "tts": "Koshish achhi lagi toh sirf ek rupaye se support kar do, QR video mein hai!",
+      "display_words": ["Sirf", "₹1", "se", "support", "kar", "do,", "QR", "video", "mein!"],
+      "rate": "+8%",
+      "pitch": "+2Hz",
+      "pause_after_s": 0.09
+    },
+    {
+      "scene": "cta",
+      "tag": "cta_1",
+      "cue": "calm",
+      "tts": "Paise nahi de sakte? Koi baat nahi! Ek like, comment aur share hi bohot hai.",
+      "display_words": ["Paise", "nahi?", "Ek", "like,", "comment,", "share", "hi", "bohot", "hai!"],
+      "rate": "+8%",
+      "pitch": "+2Hz",
+      "pause_after_s": 0.08
+    },
+    {
+      "scene": "cta",
+      "tag": "cta_2",
+      "cue": "excited",
+      "tts": "Milte hain kal Day five pe!",
+      "display_words": ["Milte", "hain", "kal", "DAY", "5", "pe!"],
+      "rate": "+10%",
+      "pitch": "+5Hz",
+      "pause_after_s": 0.0
+    }
+  ]
+}
