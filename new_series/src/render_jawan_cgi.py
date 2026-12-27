@@ -11,7 +11,6 @@ ROOT = "/home/antigravity/reel-bot"
 ART = "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/9c54d6ef-03ec-49b8-ba97-9af12e1bda3a"
 FONTS_DIR = os.path.join(ROOT, "assets/fonts")
 
-# Exact generated 3D CGI keyframes (matches ref_2.mp4 Pixar/Blender Cycles toy-soldier quality!)
 IMG_PATHS = {
     "hook": os.path.join(ART, "jref_01_hook_1798357724250.jpg"),
     "hero": os.path.join(ART, "jref_02_hero_1798357723804.jpg"),
@@ -77,7 +76,7 @@ def draw_text(d, x, y, txt: str, size: int, fill=WHITE, kind="archivo", anchor="
     d.text((x, y), txt, font=f, fill=fill, anchor=anchor, stroke_width=stroke_w, stroke_fill=stroke_fill)
 
 
-# Crisp vector icons matching ref_2.mp4 HUD
+# ---------------- Crisp HUD Vector Icons ----------------
 def draw_soldier_icon(d, cx, cy, sc=1.0, fill=GREEN_LIGHT):
     s = sc
     d.ellipse((cx - 10 * s, cy - 22 * s, cx + 10 * s, cy - 6 * s), fill=fill, outline=INK, width=2)
@@ -109,8 +108,7 @@ def draw_heli_icon(d, cx, cy, sc=1.0, fill=GREEN_LIGHT, rotor_phase=0.0):
 
 def load_cover(path: str) -> Image.Image:
     im = Image.open(path).convert("RGB")
-    # Upscale slightly beyond 1080x1920 so smooth Ken Burns zooming/panning never crops edges or loses sharpness!
-    tw, th = int(W * 1.24), int(H * 1.24)
+    tw, th = int(W * 1.28), int(H * 1.28)
     scale = max(tw / im.width, th / im.height)
     nw, nh = int(round(im.width * scale)), int(round(im.height * scale))
     im = im.resize((nw, nh), Image.LANCZOS)
@@ -120,9 +118,7 @@ def load_cover(path: str) -> Image.Image:
 
 def ken_burns(src: Image.Image, zoom: float = 1.0, pan_x: float = 0.0, pan_y: float = 0.0) -> Image.Image:
     sw, sh = src.size
-    cw = W / max(1.0, zoom) * (sw / (W * 1.24)) * 1.24
-    # Simpler exact crop inside src keeping 9:16 aspect
-    cw = min(sw, max(W * 0.65, sw / max(1.0, zoom)))
+    cw = min(sw, max(W * 0.62, sw / max(1.0, zoom)))
     ch = cw * (H / W)
     if ch > sh:
         ch = sh
@@ -134,21 +130,66 @@ def ken_burns(src: Image.Image, zoom: float = 1.0, pan_x: float = 0.0, pan_y: fl
     return src.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((W, H), Image.BILINEAR)
 
 
-def draw_scoreboard_hud(d, day, total_days, zombies, soldiers, tanks, helis, t=0.0):
+# ---------------- Heavy Animated VFX Helpers ----------------
+def draw_flare(d, cx, cy, r, col=(255, 110, 35)):
+    for rm, am in [(2.2, 42), (1.4, 82), (0.8, 145), (0.35, 225)]:
+        rr = r * rm
+        d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), fill=(*col, am))
+    # Cross anamorphic lens streak
+    d.line([(cx - r * 3.1, cy), (cx + r * 3.1, cy)], fill=(255, 230, 175, 110), width=max(2, int(r * 0.14)))
+    d.line([(cx, cy - r * 1.4), (cx, cy + r * 1.4)], fill=(255, 230, 175, 85), width=max(2, int(r * 0.10)))
+
+
+def draw_sparkle(d, cx, cy, r, col=WHITE):
+    if r <= 2:
+        return
+    d.line([(cx - r, cy), (cx + r, cy)], fill=col, width=max(2, int(r * 0.22)))
+    d.line([(cx, cy - r), (cx, cy + r)], fill=col, width=max(2, int(r * 0.22)))
+    d.ellipse((cx - r * 0.35, cy - r * 0.35, cx + r * 0.35, cy + r * 0.35), fill=col)
+
+
+def draw_shockwave(d, cx, cy, p: float, max_rx=260, col=(255, 210, 140), width=10):
+    if p <= 0 or p >= 1.0:
+        return
+    al = int(205 * (1.0 - p))
+    rx = max_rx * ease_out_cubic(p, 1.0)
+    ry = rx * 0.32
+    d.ellipse((cx - rx, cy - ry, cx + rx, cy + ry), outline=(*col, al), width=max(2, int(width * (1.0 - p * 0.65))))
+
+
+def draw_dust_clouds(d, cx, cy, p: float, max_r=140):
+    if p <= 0 or p >= 1.0:
+        return
+    al = int(170 * (1.0 - p))
+    for ox, oy, rm in [(-95, 10, 0.72), (95, 10, 0.72), (-40, -24, 0.85), (40, -24, 0.85), (0, 18, 0.92)]:
+        rr = max_r * rm * (0.28 + 0.72 * p)
+        d.ellipse((cx + ox * p - rr, cy + oy * p - rr * 0.52, cx + ox * p + rr, cy + oy * p + rr * 0.52),
+                  fill=(228, 206, 178, al))
+
+
+def draw_fog_ribbons(d, t: float, base_y=1020, al=36, col=(245, 198, 148)):
+    for i in range(4):
+        fy = base_y + i * 95
+        dx = math.sin(t * (0.65 + i * 0.14) + i * 1.9) * 140
+        d.ellipse((-240 + dx, fy - 65, W + 240 + dx, fy + 65), fill=(*col, al))
+
+
+def draw_scoreboard_hud(d, day, total_days, zombies, soldiers, tanks, helis, t=0.0, pulse_s=0.0):
     bx0, by0, bx1, by1 = 62, 128, 1018, 274
-    d.rounded_rectangle((bx0, by0, bx1, by1), radius=28, fill=(14, 20, 30, 224), outline=(226, 232, 240, 145), width=3)
+    d.rounded_rectangle((bx0, by0, bx1, by1), radius=28, fill=(14, 20, 30, 226), outline=(226, 232, 240, 145), width=3)
     d.line([(432, by0 + 26), (432, by1 - 24)], fill=(203, 213, 225, 115), width=3)
     d.rounded_rectangle((416, by0 - 30, 664, by0 + 22), radius=26, fill=RED, outline=WHITE, width=4)
     draw_text(d, 540, by0 - 4, f"DAY {day} / {total_days}", 29, WHITE)
     draw_text(d, 246, by0 + 48, "ZOMBIES", 24, (226, 232, 240), kind="jakarta")
     draw_text(d, 246, by0 + 98, "1,00,000" if zombies == 100000 else f"{zombies:,}", 52, YELLOW, stroke_w=4)
     draw_text(d, 725, by0 + 48, "YOUR ARMY", 24, (226, 232, 240), kind="jakarta")
+    fsz_n = int(44 + 14 * pulse_s)
     draw_soldier_icon(d, 514, by0 + 98, sc=1.18, fill=GREEN_LIGHT)
-    draw_text(d, 560, by0 + 98, str(soldiers), 44, ORANGE_RED if soldiers == 0 else WHITE, anchor="lm", stroke_w=3)
+    draw_text(d, 560, by0 + 98, str(soldiers), fsz_n, ORANGE_RED if soldiers == 0 else (YELLOW if pulse_s > 0.1 else WHITE), anchor="lm", stroke_w=3)
     draw_tank_icon(d, 668, by0 + 98, sc=1.08, fill=GREEN_LIGHT)
-    draw_text(d, 728, by0 + 98, str(tanks), 44, ORANGE_RED if tanks == 0 else WHITE, anchor="lm", stroke_w=3)
-    draw_heli_icon(d, 850, by0 + 98, sc=1.06, fill=GREEN_LIGHT, rotor_phase=t * 18.0)
-    draw_text(d, 912, by0 + 98, str(helis), 44, ORANGE_RED if helis == 0 else WHITE, anchor="lm", stroke_w=3)
+    draw_text(d, 728, by0 + 98, str(tanks), fsz_n, ORANGE_RED if tanks == 0 else (YELLOW if pulse_s > 0.1 else WHITE), anchor="lm", stroke_w=3)
+    draw_heli_icon(d, 850, by0 + 98, sc=1.06, fill=GREEN_LIGHT, rotor_phase=t * 20.0)
+    draw_text(d, 912, by0 + 98, str(helis), fsz_n, ORANGE_RED if helis == 0 else (YELLOW if pulse_s > 0.1 else WHITE), anchor="lm", stroke_w=3)
 
 
 def draw_pop_captions(d, words_timed: list, t: float):
@@ -186,7 +227,7 @@ def draw_pop_captions(d, words_timed: list, t: float):
         x += ww + space_w
 
 
-def render_cgi(script_path: str, timings_path: str, out_mp4: str):
+def render_cgi_vfx(script_path: str, timings_path: str, out_mp4: str):
     with open(script_path, "r", encoding="utf-8") as f:
         script = json.load(f)
     with open(timings_path, "r", encoding="utf-8") as f:
@@ -199,14 +240,15 @@ def render_cgi(script_path: str, timings_path: str, out_mp4: str):
     day, total_days = script["day"], script["total_days"]
 
     rng = random.Random(2026)
-    embers = [(rng.uniform(30, W - 30), rng.uniform(0, H), rng.uniform(3, 8), rng.uniform(35, 95), rng.uniform(0, 6.28)) for _ in range(30)]
+    embers = [(rng.uniform(20, W - 20), rng.uniform(0, H), rng.uniform(3, 9), rng.uniform(45, 130), rng.uniform(0, 6.28)) for _ in range(44)]
+    tracers = [(rng.uniform(120, 960), rng.uniform(1280, 1680), rng.uniform(420, 880), rng.uniform(0.0, 1.0)) for _ in range(10)]
 
     cmd = [
         "ffmpeg", "-y", "-v", "error",
         "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
         "-i", "-",
         "-i", timings["audio_path"],
-        "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-ar", "44100", "-ac", "2", "-b:a", "256k", "-shortest",
         "-movflags", "+faststart",
         out_mp4
@@ -227,71 +269,156 @@ def render_cgi(script_path: str, timings_path: str, out_mp4: str):
             sd = max(0.1, sm["end"] - sm["start"])
             p = st / sd
 
-            # Smooth cinematic Ken Burns motion for EVERY cut!
+            # Dynamic Ken Burns Camera Motion + Shakes
             if sid == "hook":
-                frame = ken_burns(imgs["hook"], zoom=1.02 + 0.10 * p, pan_y=-0.08 * p)
+                frame = ken_burns(imgs["hook"], zoom=1.02 + 0.14 * p, pan_y=-0.06 * p)
             elif sid == "bridge":
-                frame = ken_burns(imgs["stakes"], zoom=1.05 + 0.08 * p, pan_x=math.sin(p * 1.4) * 0.22)
+                frame = ken_burns(imgs["stakes"], zoom=1.06 + 0.10 * p, pan_x=math.sin(p * 1.6) * 0.28)
             elif sid == "hero":
                 if st < sd * 0.48:
                     q = st / max(0.1, sd * 0.48)
-                    frame = ken_burns(imgs["hero"], zoom=1.04 + 0.12 * q, pan_y=-0.10 * q)
+                    frame = ken_burns(imgs["hero"], zoom=1.04 + 0.16 * q, pan_y=-0.10 * q)
                 else:
                     q = (st - sd * 0.48) / max(0.1, sd * 0.52)
-                    frame = ken_burns(imgs["ammo"], zoom=1.04 + 0.13 * q, pan_x=-0.12 + 0.24 * q)
+                    frame = ken_burns(imgs["ammo"], zoom=1.05 + 0.16 * q, pan_x=-0.16 + 0.32 * q)
             elif sid == "boss_reveal":
-                # Smooth zoom tightly onto DELHI / JAIPUR / PUNE chest signs + impact shake!
                 q = ease_out_cubic(st, sd)
-                sh = math.sin(t * 50) * 0.08 if (1.95 <= st <= 2.15 or 2.65 <= st <= 2.85 or 3.35 <= st <= 3.55) else 0
-                frame = ken_burns(imgs["boss"], zoom=1.02 + 0.24 * q, pan_x=sh, pan_y=0.05 * q)
+                sh = math.sin(t * 58) * 0.12 if (1.95 <= st <= 2.22 or 2.65 <= st <= 2.92 or 3.35 <= st <= 3.62) else 0
+                frame = ken_burns(imgs["boss"], zoom=1.02 + 0.26 * q, pan_x=sh, pan_y=0.06 * q)
             elif sid == "stakes":
-                frame = ken_burns(imgs["stakes"], zoom=1.02 + 0.11 * p, pan_y=-0.16 * p)
+                frame = ken_burns(imgs["stakes"], zoom=1.02 + 0.14 * p, pan_y=-0.18 * p)
             elif sid == "laugh_lead":
-                frame = ken_burns(imgs["boss"], zoom=1.18 + 0.08 * p, pan_y=-0.38)
+                frame = ken_burns(imgs["boss"], zoom=1.18 + 0.10 * p, pan_y=-0.38)
             elif sid == "laugh":
-                # Handheld shake + slow push into flaring glowing red skull eyes!
-                shx = math.sin(t * 62) * 0.10
-                shy = math.cos(t * 48) * 0.08
-                frame = ken_burns(imgs["laugh"], zoom=1.04 + 0.16 * p, pan_x=shx, pan_y=-0.05 + shy)
+                shx = math.sin(t * 68) * 0.15
+                shy = math.cos(t * 52) * 0.11
+                frame = ken_burns(imgs["laugh"], zoom=1.05 + 0.20 * p, pan_x=shx, pan_y=-0.04 + shy)
             elif sid == "twist":
-                frame = ken_burns(imgs["twist"], zoom=1.02 + 0.14 * ease_out_cubic(st, sd), pan_y=-0.06)
+                frame = ken_burns(imgs["twist"], zoom=1.02 + 0.18 * ease_out_cubic(st, sd), pan_y=-0.06)
             elif sid in ("spawn_like", "spawn_follow", "spawn_share", "spawn_comment"):
-                shx = math.sin(t * 54) * 0.09 * max(0.0, 1.0 - max(0.0, st - 0.42) / 0.35) if sid == "spawn_share" else 0.0
+                shx = math.sin(t * 58) * 0.14 * max(0.0, 1.0 - max(0.0, st - 0.38) / 0.42) if sid == "spawn_share" else 0.0
                 if sid == "spawn_like":
-                    frame = ken_burns(imgs["army"], zoom=1.22, pan_x=-0.28, pan_y=0.55)
+                    frame = ken_burns(imgs["army"], zoom=1.24 + 0.04 * p, pan_x=-0.28, pan_y=0.55)
                 elif sid == "spawn_follow":
-                    frame = ken_burns(imgs["army"], zoom=1.14 + 0.04 * p, pan_x=-0.22, pan_y=0.35)
+                    frame = ken_burns(imgs["army"], zoom=1.14 + 0.06 * p, pan_x=-0.20, pan_y=0.35)
                 elif sid == "spawn_share":
-                    frame = ken_burns(imgs["army"], zoom=1.18 + 0.05 * p, pan_x=0.32 + shx, pan_y=0.28)
+                    frame = ken_burns(imgs["army"], zoom=1.18 + 0.06 * p, pan_x=0.30 + shx, pan_y=0.28)
                 else:
-                    frame = ken_burns(imgs["army"], zoom=1.02 + 0.06 * p, pan_x=-0.05, pan_y=-0.12)
+                    frame = ken_burns(imgs["army"], zoom=1.02 + 0.08 * p, pan_x=-0.05, pan_y=-0.10)
             elif sid == "montage":
-                shx = math.sin(t * 36) * 0.04
-                frame = ken_burns(imgs["montage"], zoom=1.04 + 0.12 * p, pan_x=shx, pan_y=-0.05 * p)
+                shx = math.sin(t * 48) * 0.08
+                shy = math.cos(t * 40) * 0.05
+                frame = ken_burns(imgs["montage"], zoom=1.05 + 0.14 * p, pan_x=shx, pan_y=-0.04 * p + shy)
             else:
-                frame = ken_burns(imgs["cta"], zoom=1.02 + 0.08 * p, pan_y=-0.04 * p)
+                frame = ken_burns(imgs["cta"], zoom=1.02 + 0.10 * p, pan_y=-0.04 * p)
 
-            # Subtle warm contrast lift on fiery battle/laugh cuts
+            # Subtle warm contrast lift on high-energy action scenes
             if sid in ("laugh", "montage"):
-                frame = ImageEnhance.Contrast(frame).enhance(1.08)
+                frame = ImageEnhance.Contrast(frame).enhance(1.10)
 
             d = ImageDraw.Draw(frame, "RGBA")
 
-            # Subtle drifting golden embers across sky & battlefield
-            ec = (255, 118, 48, 155) if sid in ("laugh", "montage", "boss_reveal") else (255, 224, 130, 130)
+            # === SCENE-SPECIFIC ANIMATED VFX LAYERS ===
+            if sid == "hook":
+                draw_fog_ribbons(d, t, base_y=980, al=24)
+                # Subtle golden sunset sun-ray sheen sweeping across sky
+                rx = 180 + (p * 740)
+                d.polygon([(rx, 0), (rx + 180, 0), (rx - 220, 1200), (rx - 400, 1200)], fill=(255, 224, 150, 20))
+
+            elif sid == "bridge":
+                draw_fog_ribbons(d, t, base_y=1020, al=34)
+                # Animated flickering amber hazard beacon pulses across bridge cars!
+                hz = 0.5 + 0.5 * math.sin(t * 10.0)
+                for hx, hy in [(520, 1185), (760, 1245), (900, 1380)]:
+                    d.ellipse((hx - 28 * hz, hy - 28 * hz, hx + 28 * hz, hy + 28 * hz), fill=(255, 190, 40, int(110 * hz)))
+
+            elif sid == "hero" and st >= sd * 0.48:
+                # Real animated golden glint sweep gliding diagonally across the 30 brass bullets!
+                q = ((st - sd * 0.48) * 1.4) % 1.0
+                gx = 120 + q * 840
+                gy = 780 + math.sin(q * math.pi) * 60
+                draw_sparkle(d, gx, gy, 38 * math.sin(q * math.pi), (255, 248, 200, 230))
+                draw_sparkle(d, gx - 110, gy + 115, 28 * math.sin(q * math.pi), (255, 228, 150, 205))
+                draw_sparkle(d, gx + 125, gy + 85, 24 * math.sin(q * math.pi), (255, 248, 210, 195))
+
+            elif sid == "boss_reveal":
+                draw_fog_ribbons(d, t, base_y=1200, al=32, col=(255, 120, 70))
+                # Animated fiery slash shockwave bursts on DELHI / JAIPUR / PUNE thuds!
+                for th_t, sy in [(1.95, 760), (2.65, 910), (3.35, 1060)]:
+                    dp = (st - th_t) / 0.45
+                    if 0 < dp < 1.0:
+                        draw_shockwave(d, 540, sy, dp, max_rx=380, col=(255, 80, 40), width=14)
+                        d.line([(160, sy + 50), (920, sy - 50)], fill=(255, 220, 160, int(210 * (1.0 - dp))), width=8)
+
+            elif sid == "laugh":
+                # Flaring glowing fiery red-orange eye lens flares pulsing wildly!
+                ep = 0.72 + 0.35 * math.sin(t * 16.0)
+                draw_flare(d, 445, 795, 58 * ep, col=(255, 82, 24))
+                draw_flare(d, 805, 820, 54 * ep, col=(255, 82, 24))
+
+            elif sid == "twist":
+                # Radiant golden heroic aura rays blooming behind Jawan Veer's confident smile!
+                if st > sd * 0.25:
+                    ap = min(1.0, (st - sd * 0.25) / 0.45)
+                    for k in range(10):
+                        ang = math.radians(k * 36 + t * 22)
+                        x1 = 540 + math.cos(ang) * 900
+                        y1 = 860 + math.sin(ang) * 900
+                        d.line([(540, 860), (x1, y1)], fill=(255, 226, 120, int(36 * ap)), width=22)
+
+            elif sid == "spawn_like":
+                draw_dust_clouds(d, 260, 1490, (st - 0.28) / 0.65, max_r=160)
+                draw_shockwave(d, 260, 1510, (st - 0.28) / 0.65, max_rx=260, col=(255, 190, 90), width=10)
+            elif sid == "spawn_follow":
+                draw_dust_clouds(d, 320, 1420, (st - 0.32) / 0.70, max_r=210)
+                draw_shockwave(d, 320, 1450, (st - 0.32) / 0.70, max_rx=340, col=SAFFRON, width=10)
+            elif sid == "spawn_share":
+                draw_dust_clouds(d, 740, 1280, (st - 0.35) / 0.75, max_r=260)
+                draw_shockwave(d, 740, 1320, (st - 0.35) / 0.75, max_rx=420, col=YELLOW, width=14)
+            elif sid == "spawn_comment":
+                # Sweeping animated helicopter searchlight cone + spinning rotor shimmer!
+                sweep = math.sin(t * 2.8) * 210
+                d.polygon([(310, 480), (220 + sweep, 1420), (540 + sweep, 1420)], fill=(255, 248, 200, 38))
+                rw = 210 * (0.55 + 0.45 * abs(math.cos(t * 32.0)))
+                d.ellipse((285 - rw, 305 - 24, 285 + rw, 305 + 24), outline=(255, 255, 255, 95), width=4)
+
+            elif sid == "montage":
+                # Explosive tracer bullets, muzzle flashes & expanding shockwaves!
+                for tx0, ty0, tlen, tph in tracers:
+                    tp = ((t * 3.4 + tph) % 1.0)
+                    yy = ty0 - tp * tlen
+                    xx = tx0 + math.sin(tph * 12) * tp * 140
+                    d.line([(xx, yy), (xx + math.sin(tph * 12) * 26, yy - 68)], fill=(255, 232, 120, 225), width=6)
+                # Pulsing fiery explosions!
+                ep = (t * 2.2) % 1.0
+                draw_shockwave(d, 690, 960, ep, max_rx=260, col=(255, 130, 40), width=12)
+                draw_flare(d, 490, 1210, 36 + 22 * math.sin(t * 28.0), col=(255, 160, 45))
+                if int(t * 10) % 3 == 0:
+                    d.rectangle((0, 0, W, H), fill=(255, 80, 20, 26))
+
+            elif sid == "cta":
+                # Animated cyan holographic scanline + pulsing concentric base rings!
+                sy = 980 + ((t * 180) % 580)
+                d.line([(595, sy), (945, sy)], fill=(140, 245, 255, 190), width=6)
+                d.line([(595, sy + 10), (945, sy + 10)], fill=(56, 224, 255, 80), width=12)
+                draw_shockwave(d, 770, 1555, (t * 0.9) % 1.0, max_rx=200, col=CYAN_HOLO, width=6)
+                draw_shockwave(d, 770, 1555, (t * 0.9 + 0.5) % 1.0, max_rx=200, col=CYAN_HOLO, width=5)
+
+            # Universal drifting glowing embers / sparks!
+            ec = (255, 118, 48, 175) if sid in ("laugh", "montage", "boss_reveal") else (255, 228, 138, 145)
             for ex0, ey0, er, esp, eph in embers:
                 yy = (ey0 - t * esp) % H
-                xx = ex0 + math.sin(t * 1.8 + eph) * 28
+                xx = ex0 + math.sin(t * 2.1 + eph) * 34
                 d.ellipse((xx - er, yy - er, xx + er, yy + er), fill=ec)
 
             # Crisp 0.14s transition flash on major cuts
             if sid in ("boss_reveal", "laugh", "twist", "montage") and st < 0.14:
-                fa = int(145 * (1.0 - st / 0.14))
-                fl = Image.new("RGBA", (W, H), (255, 240, 210, fa))
+                fa = int(155 * (1.0 - st / 0.14))
+                fl = Image.new("RGBA", (W, H), (255, 242, 210, fa))
                 frame.paste(fl, (0, 0), fl)
                 d = ImageDraw.Draw(frame, "RGBA")
 
-            # Overlays & Live Scoreboard HUD
+            # === HUD & TITLES ===
             if sid == "hook":
                 d.rounded_rectangle((74, 158, 286, 224), radius=33, fill=RED, outline=WHITE, width=5)
                 draw_text(d, 180, 191, f"DAY {day}", 38, WHITE)
@@ -311,7 +438,8 @@ def render_cgi(script_path: str, timings_path: str, out_mp4: str):
                                           (855, 980, 1.32, 114), (245, 1290, 1.85, 120), (835, 1340, 2.25, 108)]:
                     psc = ease_out_back(st - delay, 0.22)
                     if psc > 0.05:
-                        draw_text(d, hx, hy, "HA!", int(sz * min(1.08, psc)), ORANGE_RED, stroke_w=11, shadow=True)
+                        wy = math.sin(t * 24 + delay * 10) * 6
+                        draw_text(d, hx, hy + wy, "HA!", int(sz * min(1.08, psc)), ORANGE_RED, stroke_w=11, shadow=True)
             elif sid == "twist":
                 draw_scoreboard_hud(d, day, total_days, 100000, 0, 0, 0, t=t)
                 if st > sd * 0.30:
@@ -322,13 +450,14 @@ def render_cgi(script_path: str, timings_path: str, out_mp4: str):
                 n_s = 2 if (sid == "spawn_like" and st > 0.35) else (0 if sid == "spawn_like" else (12 if (sid != "spawn_follow" or st > 0.42) else 2))
                 n_t = 1 if (sid == "spawn_comment" or (sid == "spawn_share" and st > 0.40)) else 0
                 n_h = 1 if (sid == "spawn_comment" and st > 0.32) else 0
+                pulse = max(0.0, 1.0 - abs(st - 0.40) / 0.28)
                 lbl, col = {
                     "spawn_like": ("LIKE = +2 JAWAN", RED),
                     "spawn_follow": ("FOLLOW = +10 JAWAN", SAFFRON),
                     "spawn_share": ("SHARE = +1 TANK", YELLOW),
                     "spawn_comment": ("COMMENT = +1 HELICOPTER", CYAN_HOLO),
                 }[sid]
-                draw_scoreboard_hud(d, day, total_days, 100000, n_s, n_t, n_h, t=t)
+                draw_scoreboard_hud(d, day, total_days, 100000, n_s, n_t, n_h, t=t, pulse_s=pulse)
                 rsc = ease_out_back(st, 0.24)
                 bw, bh = int(760 * min(1.04, rsc)), int(92 * min(1.04, rsc))
                 d.rounded_rectangle((540 - bw // 2, 415 - bh // 2, 540 + bw // 2, 415 + bh // 2),
@@ -348,8 +477,7 @@ def render_cgi(script_path: str, timings_path: str, out_mp4: str):
             elif sid == "cta":
                 draw_scoreboard_hud(d, day, total_days, 100000, 0, 0, 0, t=t)
                 draw_text(d, 540, 392, "COMMENT: \"JAI HIND\"", 54, YELLOW, stroke_w=9, shadow=True)
-                # Bobbing glowing yellow "?" right above the cyan holographic soldier!
-                draw_text(d, 785, 865 + math.sin(t * 4.8) * 14, "?", 136, YELLOW, stroke_w=12, shadow=True)
+                draw_text(d, 785, 865 + math.sin(t * 4.8) * 16, "?", 136, YELLOW, stroke_w=12, shadow=True)
             else:
                 draw_scoreboard_hud(d, day, total_days, 100000, 0, 0, 0, t=t)
 
@@ -361,17 +489,17 @@ def render_cgi(script_path: str, timings_path: str, out_mp4: str):
             draw_pop_captions(d, sm.get("words", []), t)
             proc.stdin.write(frame.tobytes())
             if fi % 180 == 0:
-                print(f"CGI Rendered {fi}/{n_frames} frames ({t:.1f}s/{duration:.1f}s)...", flush=True)
+                print(f"VFX CGI Rendered {fi}/{n_frames} frames ({t:.1f}s/{duration:.1f}s)...", flush=True)
     finally:
         proc.stdin.close()
         ret = proc.wait()
     if ret != 0:
         raise RuntimeError(f"ffmpeg exited with {ret}")
-    print(f"DONE CGI! Saved {out_mp4}")
+    print(f"DONE VFX CGI! Saved {out_mp4}")
 
 
 if __name__ == "__main__":
     sp = sys.argv[1] if len(sys.argv) > 1 else "/home/antigravity/reel-bot/new_series/src/script_day1_v2.json"
     tp = sys.argv[2] if len(sys.argv) > 2 else "/home/antigravity/reel-bot/new_series/output/timings_jawan_day1_v2.json"
     op = sys.argv[3] if len(sys.argv) > 3 else "/home/antigravity/reel-bot/new_series/output/reel_jawan_day1.mp4"
-    render_cgi(sp, tp, op)
+    render_cgi_vfx(sp, tp, op)
