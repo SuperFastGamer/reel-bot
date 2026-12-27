@@ -1,0 +1,6 @@
+.env
+.env.*
+__pycache__/
+*.pyc
+output/_beat_cache/
+output/_tmp_*
