@@ -55,6 +55,7 @@ def render_day3(script_path: str, timings_path: str, out_mp4: str):
     duration = timings["duration"]
     amps = timings["amplitude"]
     scenes_meta = timings["scenes"]
+    beat_starts = timings.get("beat_starts", {})
     turn_t = next((sm["start"] for sm in scenes_meta if sm["id"] == "turn"), duration * 0.3)
 
     pc_raw = Image.open(os.path.join(ROOT, "assets/pc_setup.png")).convert("RGBA")
@@ -112,15 +113,18 @@ def render_day3(script_path: str, timings_path: str, out_mp4: str):
                 rr.draw_sunburst(d, 540, 760, (28, 16, 26), (54, 24, 38), 22, t * 8.0)
                 rr.draw_top_ui(img, d, day, total_days, fund, goal, show_progress_pill=True, pc_thumb=pc_thumb)
 
+                hb_t = beat_starts.get("hook_b", 2.3)
+                shake_x = int(math.sin(t * 58) * 6) if 0 <= (t - hb_t) < 0.45 else 0
                 rr.draw_sticker(img, 285, 530 + math.sin(t * 3.4) * 6, "121 LIKES", rr.RED, rr.WHITE,
                                 angle=-5, icon="heart", font_sz=38, scale=rr.ease_out_back(st, 0.30))
                 rr.draw_sticker(img, 795, 530 + math.cos(t * 3.4) * 6, "21 COMMENTS", rr.HOODIE, rr.WHITE,
                                 angle=5, icon="star", font_sz=34, scale=rr.ease_out_back(st - 0.18, 0.30))
-                rr.draw_sticker(img, 540, 695 + math.sin(t * 4.0) * 6, "PAR AAJ BHI: ₹0", rr.YELLOW, rr.INK,
-                                angle=-2, font_sz=40, scale=rr.ease_out_back(st - 0.45, 0.32))
+                rr.draw_sticker(img, 540 + shake_x, 695 + math.sin(t * 4.0) * 6, "PAR AAJ BHI: ₹0", rr.YELLOW, rr.INK,
+                                angle=-2, font_sz=40, scale=rr.ease_out_back(t - hb_t + 0.12, 0.30))
 
                 bounce = abs(math.sin(t * 3.0)) * 7
-                rr.draw_mascot_v2(d, 540, 1520, scale=1.04, pose="point", mouth_open=mouth,
+                mascot_pose = "sad" if t >= hb_t + 0.2 else "point"
+                rr.draw_mascot_v2(d, 540, 1520, scale=1.04, pose=mascot_pose, mouth_open=mouth,
                                   blink=blink, blush=False, bounce=bounce, t=t, head_nod=nod)
 
             elif sid == "struggle":
@@ -131,13 +135,15 @@ def render_day3(script_path: str, timings_path: str, out_mp4: str):
                 for rx0, ry0, rspd, rlen in rain:
                     yy = (ry0 + t * rspd) % (H + 100) - 50
                     xx = (rx0 - t * 140) % W
-                    d.line([(xx, yy), (xx - 16, yy + rlen)], fill=(196, 224, 255, 165), width=3)
+                    d.line([(xx, yy), (xx - 16, yy + rlen)], fill=(196, 224, 255, 175), width=3)
+                # Subtle emotional rain mood darkening
+                d.rectangle((0, 0, W, H), fill=(12, 18, 34, 48))
                 rr.draw_cloud(d, 540 + math.sin(t * 1.4) * 28, 175, sc=1.35)
                 draw_hate_card(d, 540, 495 + math.sin(t * 2.5) * 6, scale=rr.ease_out_back(st - 0.08, 0.34))
                 # Shaking ₹0 jar cleanly right of mascot
-                rr.draw_pc_jar(d, 855, 1460, fund=0, shake_x=math.sin(t * 30) * 5)
+                rr.draw_pc_jar(d, 855, 1460, fund=0, shake_x=math.sin(t * 30) * 6)
                 rr.draw_mascot_v2(d, 380, 1495, scale=1.02, pose="sad", mouth_open=mouth,
-                                  blink=blink, blush=False, tear_phase=(t * 1.2) % 1.0, bounce=abs(math.sin(t * 2.5)) * 5,
+                                  blink=blink, blush=False, tear_phase=(t * 1.4) % 1.0, bounce=abs(math.sin(t * 2.2)) * 4,
                                   t=t, head_nod=nod)
 
             elif sid == "turn":
@@ -162,13 +168,16 @@ def render_day3(script_path: str, timings_path: str, out_mp4: str):
                 rr.draw_smart_text(d, 540, 130, "2-3 ASLI LOG", 82, rr.WHITE, primary="archivo", stroke_w=10, shadow=True)
                 rr.draw_smart_text(d, 540, 224, "SAATH KHADE HAIN!", 72, rr.GREEN, primary="archivo", stroke_w=10, shadow=True)
 
-                # 3 Real Supporter Shoutout Cards popping sequentially (cleanly above Mascot & PC desk!)
+                # 3 Real Supporter Shoutout Cards synced to EXACT voice beat timestamps!
+                sup1_t = beat_starts.get("sup1", sm["start"] + 0.5)
+                sup2_t = beat_starts.get("sup2", sm["start"] + sd * 0.36)
+                sup3_t = beat_starts.get("sup3", sm["start"] + sd * 0.64)
                 draw_supporter_card(d, 540, 380, "@varshneydrishya52", "\"Support tere saath hai!\"", rr.GREEN,
-                                    scale=rr.ease_out_back(st - 0.5, 0.34))
+                                    scale=rr.ease_out_back(t - sup1_t + 0.06, 0.32))
                 draw_supporter_card(d, 540, 520, "@harjot10795", "\"Google balance se ₹20!\"", rr.YELLOW,
-                                    scale=rr.ease_out_back(st - sd * 0.36, 0.34))
+                                    scale=rr.ease_out_back(t - sup2_t + 0.06, 0.32))
                 draw_supporter_card(d, 540, 660, "@khurshidisam", "\"Comments mein lad pada!\"", rr.CYAN,
-                                    scale=rr.ease_out_back(st - sd * 0.64, 0.34))
+                                    scale=rr.ease_out_back(t - sup3_t + 0.06, 0.32))
 
                 # Grounded flat wooden desk + PC setup on right
                 dx0, dy0, dx1, dy1 = 640, 1145, 1045, 1180
