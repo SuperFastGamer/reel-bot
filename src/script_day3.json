@@ -1,0 +1,35 @@
+{
+  "id": "day3",
+  "day": 3,
+  "label": "DAY 3/100",
+  "total_days": 100,
+  "fund_raised": 0,
+  "fund_goal": 80000,
+  "likes_prev": 121,
+  "comments_prev": 21,
+  "supporters_top1": "OPEN SPOT",
+  "caption": "Day 3/100 — 121 likes, 21 comments... par ₹0. 💔\n\nSach bataun? Zyada tar log sirf \"online bhikhari\" aur gaaliyan likh rahe hain.\n\nPar 2-3 asli log mere saath khade hain! ❤️\n- @varshneydrishya52: \"Paise nahi, par mera support tere saath hai!\"\n- @harjot10795: \"Google balance se ₹20 de sakta hoon!\"\n- @umairpieces: Dil se full support!\n- Aur @khurshidisam comment mein mere liye lad pada! 🔥\n\nAaj bhi ₹0 / ₹80,000 hai — isliye TOP 1 SUPPORTER ki seat abhi bhi KHALI hai! 🏆\nSupport (₹1 bhi dil se): UPI: hasanskali09@axl\n\nAise hi roz shaam 6 baje real updates laata rehta hoon — milte hain kal Day 4 pe! 🙌\n\n#GamingPCIn100Days #Day3 #NeverGiveUp #GamingPCBuild #ZeroToHero #IndianGamer #HinglishReels #SupportSmallCreators #RealOnes #ReelsIndia",
+  "full_tts": "एक सौ इक्कीस लाइक्स... इक्कीस कमेंट्स... पर आज भी ज़ीरो रुपये। सच बताऊँ तो ज़्यादातर लोग सिर्फ़ ऑनलाइन भिखारी और गालियाँ लिख रहे हैं। पर भाई... सिर्फ़ दो से तीन असली लोग मेरे साथ खड़े हैं! एक ने कहा — पैसे नहीं, पर सपोर्ट तेरे साथ है। एक बोला — बीस रुपये दे सकता हूँ! और एक भाई मेरे लिए कमेंट्स में लड़ पड़ा। इसीलिए आज भी टॉप वन सपोर्टर की सीट खाली है — जो दिल से एक रुपया भी देगा, सीधा मेरे बायो में! ऐसे ही रोज़ शाम छह बजे रियल अपडेट्स मैं लाता रहता हूँ... मिलते हैं कल डे फ़ोर पे!",
+  "scenes": [
+    {
+      "id": "hook",
+      "display_words": ["121", "likes...", "21", "comments...", "par", "aaj", "bhi", "₹0!"]
+    },
+    {
+      "id": "struggle",
+      "display_words": ["Sach", "bataun", "toh", "zyada", "log", "sirf", "\"online", "bhikhari\"", "aur", "gaaliyan", "likh", "rahe", "hain."]
+    },
+    {
+      "id": "turn",
+      "display_words": ["Par", "bhai...", "sirf", "2-3", "asli", "log", "mere", "saath", "khade", "hain!", "Ek", "ne", "kaha", "paise", "nahi,", "par", "support", "saath", "hai.", "Ek", "bola", "₹20", "de", "sakta", "hoon!", "Aur", "ek", "bhai", "comments", "mein", "lad", "pada!"]
+    },
+    {
+      "id": "top1",
+      "display_words": ["Isiliye", "aaj", "bhi", "TOP", "1", "SUPPORTER", "ki", "seat", "KHALI", "hai", "jo", "dil", "se", "₹1", "bhi", "dega,", "seedha", "mere", "bio", "mein!"]
+    },
+    {
+      "id": "cta",
+      "display_words": ["Aise", "hi", "roz", "shaam", "6", "baje", "real", "updates", "laata", "rehta", "hoon...", "milte", "hain", "kal", "DAY", "4", "pe!"]
+    }
+  ]
+}
