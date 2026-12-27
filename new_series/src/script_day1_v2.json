@@ -1,0 +1,90 @@
+{
+  "series": "1_jawan_vs_100k_zombies_v2",
+  "day": 1,
+  "total_days": 7,
+  "zombies": 100000,
+  "voice": "hi-IN-SwaraNeural",
+  "pitch": "-4Hz",
+  "rate": "+5%",
+  "caption": "DAY 1 / 7 — 1 Jawan vs 1,00,000 Zombies! 🇮🇳🔥\n\nJab poora Mumbai bhaag gaya, Jawan Veer akela Bandra-Worli Sea Link pe ruka raha.\nSirf 1 rifle aur 30 goliyaan... aur saamne General Kaal ki 1,00,000 zombie sena!\n\nPar General Kaal ko nahi pata — Veer ke paas ek SECRET HATHIYAAR hai: TUM! 💪\n\n⚔️ LIVE ARMY RULES:\n❤️ 1 Like = +2 Jawan\n➕ 1 Follow = +10 Jawan\n🔁 1 Share = +1 Tank\n💬 1 Comment = +1 Helicopter\n\n7 din hain. Pehli lehar kal aa rahi hai!\nKya tum Veer ke saath khade hoge? Comment karo: \"JAI HIND\" 🇮🇳\n\n#1JawanVsZombies #Day1 #HindiReels #IndianArmy #ZombieSeries #InteractiveReel #Mumbai #ReelsIndia #Storytelling",
+  "scenes": [
+    {
+      "id": "hook",
+      "tts": "एक जवान... एक लाख ज़ॉम्बी।",
+      "display_words": ["1", "JAWAN...", "1,00,000", "ZOMBIES."],
+      "pause_after": 0.45
+    },
+    {
+      "id": "bridge",
+      "tts": "जब पूरा शहर भाग गया, तब सिर्फ़ एक रुका रहा।",
+      "display_words": ["Jab", "poora", "shehar", "bhaag", "gaya,", "tab", "sirf", "1", "ruka", "raha."],
+      "pause_after": 0.35
+    },
+    {
+      "id": "hero",
+      "tts": "ये है जवान वीर। इसके पास सिर्फ़ एक राइफ़ल और तीस गोलियाँ हैं।",
+      "display_words": ["Ye", "hai", "Jawan", "VEER.", "Iske", "paas", "sirf", "1", "RIFLE", "aur", "30", "GOLIYAAN", "hain."],
+      "pause_after": 0.38
+    },
+    {
+      "id": "boss_reveal",
+      "tts": "और सामने है जनरल काल। दिल्ली, जयपुर, पुणे — सब तबाह कर चुका है।",
+      "display_words": ["Aur", "saamne", "hai", "General", "KAAL.", "DELHI,", "JAIPUR,", "PUNE", "—", "sab", "tabaah", "kar", "chuka", "hai."],
+      "pause_after": 0.34
+    },
+    {
+      "id": "stakes",
+      "tts": "अगर ये पुल पार हुआ, तो अगला नंबर मुंबई का है।",
+      "display_words": ["Agar", "ye", "pul", "paar", "hua,", "toh", "agla", "number", "MUMBAI", "ka", "hai."],
+      "pause_after": 0.36
+    },
+    {
+      "id": "laugh_lead",
+      "tts": "उसने वीर को देखा... और ज़ोर से हँस पड़ा।",
+      "display_words": ["Usne", "Veer", "ko", "dekha...", "aur", "zor", "se", "hans", "pada!"],
+      "pause_after": 0.08
+    },
+    {
+      "id": "twist",
+      "tts": "पर उसे नहीं पता... वीर के पास एक सीक्रेट हथियार है। तुम।",
+      "display_words": ["Par", "use", "nahi", "pata...", "Veer", "ke", "paas", "1", "SECRET", "hathiyaar", "hai.", "TUM!"],
+      "pause_after": 0.35
+    },
+    {
+      "id": "spawn_like",
+      "tts": "एक लाइक से दो जवान।",
+      "display_words": ["1", "LIKE", "se", "+2", "JAWAN!"],
+      "pause_after": 0.55
+    },
+    {
+      "id": "spawn_follow",
+      "tts": "फॉलो से दस जवान।",
+      "display_words": ["FOLLOW", "se", "+10", "JAWAN!"],
+      "pause_after": 0.65
+    },
+    {
+      "id": "spawn_share",
+      "tts": "शेयर से एक टैंक।",
+      "display_words": ["SHARE", "se", "+1", "TANK!"],
+      "pause_after": 0.65
+    },
+    {
+      "id": "spawn_comment",
+      "tts": "और कमेंट से एक हेलीकॉप्टर।",
+      "display_words": ["Aur", "COMMENT", "se", "+1", "HELICOPTER!"],
+      "pause_after": 0.72
+    },
+    {
+      "id": "montage",
+      "tts": "सात दिन हैं। कल पहली लहर आ रही है!",
+      "display_words": ["7", "DIN", "hain.", "Kal", "pehli", "lehar", "aa", "rahi", "hai!"],
+      "pause_after": 0.55
+    },
+    {
+      "id": "cta",
+      "tts": "अभी वीर अकेला है। क्या तुम उसके साथ खड़े होगे? कमेंट में लिखो — जय हिन्द!",
+      "display_words": ["Abhi", "Veer", "akela", "hai.", "Kya", "tum", "saath", "khade", "hoge?", "Comment:", "JAI", "HIND!"],
+      "pause_after": 0.85
+    }
+  ]
+}
