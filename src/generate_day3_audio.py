@@ -17,33 +17,33 @@ VOICE = "hi-IN-MadhurNeural"
 # with natural human pitch, pace, volume, and breath pauses per emotion!
 EMOTIONAL_BEATS = [
     # (scene_id, tag, tts_text, display_words, rate, pitch, volume_gain, pause_after_s)
-    ("hook", "hook_a", "एक सौ इक्कीस लाइक्स... इक्कीस कमेंट्स...", ["121", "likes...", "21", "comments..."], "-2%", "+1Hz", 1.00, 0.24),
-    ("hook", "hook_b", "पर आज भी... ज़ीरो रुपये।", ["par", "aaj", "bhi", "₹0!"], "-10%", "-4Hz", 0.94, 0.36),
+    ("hook", "hook_a", "एक सौ इक्कीस लाइक्स, इक्कीस कमेंट्स,", ["121", "likes...", "21", "comments..."], "+6%", "+1Hz", 1.00, 0.07),
+    ("hook", "hook_b", "पर आज भी ज़ीरो रुपये।", ["par", "aaj", "bhi", "₹0!"], "+0%", "-4Hz", 0.96, 0.11),
 
-    ("struggle", "sad", "सच बताऊँ तो... ज़्यादातर लोग सिर्फ़ ऑनलाइन भिखारी... और गालियाँ लिख रहे हैं।",
+    ("struggle", "sad", "सच बताऊँ तो ज़्यादातर लोग सिर्फ़ ऑनलाइन भिखारी और गालियाँ लिख रहे हैं।",
      ["Sach", "bataun", "toh", "zyada", "log", "sirf", "\"online", "bhikhari\"", "aur", "gaaliyan", "likh", "rahe", "hain."],
-     "-12%", "-6Hz", 0.90, 0.44),
+     "-2%", "-5Hz", 0.92, 0.12),
 
-    ("turn", "turn_intro", "पर भाई... सिर्फ़ दो से तीन असली लोग... मेरे साथ खड़े हैं!",
+    ("turn", "turn_intro", "पर भाई, सिर्फ़ दो से तीन असली लोग मेरे साथ खड़े हैं!",
      ["Par", "bhai...", "sirf", "2-3", "asli", "log", "mere", "saath", "khade", "hain!"],
-     "+1%", "+2Hz", 1.04, 0.24),
-    ("turn", "sup1", "एक ने कहा — पैसे नहीं, पर सपोर्ट तेरे साथ है।",
+     "+8%", "+2Hz", 1.04, 0.08),
+    ("turn", "sup1", "एक ने कहा, पैसे नहीं पर सपोर्ट तेरे साथ है।",
      ["Ek", "ne", "kaha", "paise", "nahi,", "par", "support", "saath", "hai."],
-     "-4%", "+1Hz", 1.00, 0.22),
-    ("turn", "sup2", "एक बोला — बीस रुपये दे सकता हूँ!",
+     "+4%", "+1Hz", 1.00, 0.08),
+    ("turn", "sup2", "एक बोला, बीस रुपये दे सकता हूँ!",
      ["Ek", "bola", "₹20", "de", "sakta", "hoon!"],
-     "+7%", "+5Hz", 1.06, 0.20),
-    ("turn", "sup3", "और एक भाई... मेरे लिए कमेंट्स में लड़ पड़ा!",
+     "+10%", "+5Hz", 1.06, 0.08),
+    ("turn", "sup3", "और एक भाई मेरे लिए कमेंट्स में लड़ पड़ा!",
      ["Aur", "ek", "bhai", "comments", "mein", "lad", "pada!"],
-     "+9%", "+6Hz", 1.08, 0.30),
+     "+12%", "+6Hz", 1.08, 0.11),
 
-    ("top1", "top1", "इसीलिए आज भी टॉप वन सपोर्टर की सीट खाली है... जो दिल से एक रुपया भी देगा, सीधा मेरे बायो में!",
+    ("top1", "top1", "इसीलिए आज भी टॉप वन सपोर्टर की सीट खाली है, जो दिल से एक रुपया भी देगा, सीधा मेरे बायो में!",
      ["Isiliye", "aaj", "bhi", "TOP", "1", "SUPPORTER", "ki", "seat", "KHALI", "hai", "jo", "dil", "se", "₹1", "bhi", "dega,", "seedha", "mere", "bio", "mein!"],
-     "+3%", "+2Hz", 1.02, 0.26),
+     "+8%", "+2Hz", 1.02, 0.10),
 
-    ("cta", "cta", "ऐसे ही रोज़ शाम छह बजे रियल अपडेट्स मैं लाता रहता हूँ... मिलते हैं कल डे फ़ोर पे!",
+    ("cta", "cta", "ऐसे ही रोज़ शाम छह बजे रियल अपडेट्स मैं लाता रहता हूँ, मिलते हैं कल डे फ़ोर पे!",
      ["Aise", "hi", "roz", "shaam", "6", "baje", "real", "updates", "laata", "rehta", "hoon...", "milte", "hain", "kal", "DAY", "4", "pe!"],
-     "+6%", "+4Hz", 1.04, 0.0),
+     "+10%", "+4Hz", 1.04, 0.0),
 ]
 
 
@@ -73,12 +73,51 @@ def decode_mono(path: str) -> np.ndarray:
     return np.frombuffer(raw, dtype=np.float32)
 
 
-def trim_silence(x: np.ndarray, thr=0.007, pad_s=0.035):
+def trim_silence(x: np.ndarray, thr=0.009, pad_s=0.025):
     idx = np.where(np.abs(x) > thr)[0]
     if len(idx) == 0:
         return x
     pad = int(SR * pad_s)
     return x[max(0, int(idx[0]) - pad):min(len(x), int(idx[-1]) + pad)]
+
+
+def tighten_pauses(x: np.ndarray, thr=0.014, max_gap_s=0.14, keep_gap_s=0.095) -> np.ndarray:
+    """Clamp ANY internal silence longer than max_gap_s down to keep_gap_s with smooth 8ms crossfade."""
+    win = int(SR * 0.015)
+    if len(x) < win * 4:
+        return x
+    # Compute 15ms window RMS to detect true quiet gaps
+    n_win = len(x) // win
+    rms = np.sqrt(np.mean(x[:n_win * win].reshape(n_win, win) ** 2, axis=1))
+    is_sil = rms < thr
+    max_w = max(1, int(round(max_gap_s / 0.015)))
+    keep_w = max(1, int(round(keep_gap_s / 0.015)))
+
+    out_parts = []
+    i = 0
+    while i < n_win:
+        if not is_sil[i]:
+            j = i
+            while j < n_win and not is_sil[j]:
+                j += 1
+            out_parts.append(x[i * win:j * win])
+            i = j
+        else:
+            j = i
+            while j < n_win and is_sil[j]:
+                j += 1
+            if (j - i) > max_w:
+                h = keep_w // 2
+                s1 = x[i * win:(i + h) * win]
+                s2 = x[(j - (keep_w - h)) * win:j * win]
+                out_parts.append(s1)
+                out_parts.append(s2)
+            else:
+                out_parts.append(x[i * win:j * win])
+            i = j
+    if len(x) > n_win * win:
+        out_parts.append(x[n_win * win:])
+    return np.concatenate(out_parts) if out_parts else x
 
 
 def apply_human_voice_master(in_wav: str, out_wav: str):
@@ -202,7 +241,7 @@ async def main():
         b_mp3 = os.path.join(cache_dir, f"{tag}.mp3")
         await synth_beat(text, rate, pitch, b_mp3)
         await asyncio.sleep(0.35)
-        x = trim_silence(decode_mono(b_mp3))
+        x = tighten_pauses(trim_silence(decode_mono(b_mp3)))
         peak = float(np.max(np.abs(x))) + 1e-6
         x = (x / peak) * (0.86 * gain)
         dur = len(x) / SR
