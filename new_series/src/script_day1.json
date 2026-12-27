@@ -1,0 +1,40 @@
+{
+  "series": "1_jawan_vs_100k_zombies",
+  "day": 1,
+  "total_days": 7,
+  "zombies": 100000,
+  "soldiers": 0,
+  "tanks": 0,
+  "helicopters": 0,
+  "voice": "hi-IN-SwaraNeural",
+  "pitch": "-4Hz",
+  "rate": "+3%",
+  "caption": "DAY 1 / 7 — 1 Jawan vs 1,00,000 Zombies! 🇮🇳🔥\n\nJab poora Mumbai bhaag gaya, Jawan Veer akela Bandra-Worli Sea Link pe khada raha.\nSirf 1 rifle aur 30 goliyaan... aur saamne General Kaal ki 1,00,000 zombie sena!\n\nPar Veer ke paas ek secret hathiyaar hai — TUM! 💪\n\n⚔️ AAPKI SENA KAISE BANEGI:\n❤️ 1 Like = 2 Jawan\n➕ 1 Follow = 10 Jawan\n🔁 1 Share = 1 Tank\n💬 1 Comment = 1 Helicopter\n\nPehli wave kal aa rahi hai. Kaun khada hai Veer ke saath? Comment karo: \"JAI HIND\" 🇮🇳\n\n#1JawanVsZombies #Day1 #HindiReels #IndianArmy #ZombieSeries #InteractiveReel #Mumbai #ReelsIndia #ViralReels #Storytelling",
+  "scenes": [
+    {
+      "id": "hook",
+      "tts": "एक जवान... एक लाख ज़ॉम्बी। जब पूरा शहर भाग गया, तब सिर्फ़ एक इंसान इस पुल पर रुका।",
+      "display_words": ["1", "JAWAN...", "1,00,000", "ZOMBIES.", "Jab", "poora", "shehar", "bhaag", "gaya,", "tab", "sirf", "1", "insaan", "is", "pul", "par", "ruka."]
+    },
+    {
+      "id": "hero",
+      "tts": "ये है जवान वीर। इसके पास है सिर्फ़ एक राइफ़ल और तीस गोलियाँ।",
+      "display_words": ["Ye", "hai", "Jawan", "VEER.", "Iske", "paas", "hai", "sirf", "1", "RIFLE", "aur", "30", "GOLIYAAN."]
+    },
+    {
+      "id": "boss",
+      "tts": "और सामने है जनरल काल। दिल्ली, जयपुर, पुणे — हर शहर वो तबाह कर चुका है। अगर ये पुल टूटा, तो अगला नंबर मुंबई का है। उसने हमारे अकेले जवान को देखा... और ज़ोर से हँस पड़ा।",
+      "display_words": ["Aur", "saamne", "hai", "General", "KAAL.", "Delhi,", "Jaipur,", "Pune", "—", "har", "shehar", "woh", "tabaah", "kar", "chuka", "hai.", "Agar", "ye", "pul", "toota,", "toh", "agla", "number", "MUMBAI", "ka", "hai.", "Usne", "Veer", "ko", "dekha...", "aur", "zor", "se", "hans", "pada!"]
+    },
+    {
+      "id": "rules",
+      "tts": "पर वीर के पास एक सीक्रेट हथियार है। तुम। हर लाइक से दो जवान आएंगे। हर फॉलो से दस जवान। हर शेयर से एक टैंक। और हर कमेंट से एक हेलीकॉप्टर।",
+      "display_words": ["Par", "Veer", "ke", "paas", "1", "SECRET", "hathiyaar", "hai.", "TUM!", "Har", "LIKE", "se", "2", "JAWAN!", "Har", "FOLLOW", "se", "10", "JAWAN!", "Har", "SHARE", "se", "1", "TANK!", "Aur", "har", "COMMENT", "se", "1", "HELICOPTER!"]
+    },
+    {
+      "id": "cta",
+      "tts": "हमारे पास सिर्फ़ सात दिन हैं। अभी वीर बिल्कुल अकेला है, और पहली लहर कल आ रही है। तो कौन खड़ा है वीर के साथ?",
+      "display_words": ["Hamare", "paas", "sirf", "7", "DIN", "hain.", "Abhi", "Veer", "bilkul", "akela", "hai,", "aur", "pehli", "lehar", "kal", "aa", "rahi", "hai.", "Toh", "KAUN", "khada", "hai", "Veer", "ke", "saath?"]
+    }
+  ]
+}
