@@ -4,7 +4,8 @@
 - **Account:** `@zero_to_gamingpc` (second series on same account)
 - **Language:** Pure dramatic **Hindi** storytelling (Devanagari TTS → Roman-Hindi bold stroked pop captions)
 - **Format:** `1080×1920` (9:16), `30 fps`, H.264 (`yuv420p`, CRF 17), AAC stereo `44.1 kHz` (`256k`)
-- **Target Length:** `38–48 seconds` (tight cinematic pacing; every day continues real Day X stats!)
+- **3D Engine (ONLY for Series 2):** Real 3D OpenGL 4.5 CGI (`moderngl` + `pyrr`, toy-style Blinn-Phong + rim lighting, atmospheric sunset fog, drifting 3D embers). *Gaming PC series remains 2D.*
+- **Target Length:** `50–60 seconds` (tight cinematic short-movie pacing; every day continues real Day X stats!)
 
 ## Characters (100% Distinct from Gaming PC Series)
 - **Hero — `Jawan Veer`:** Indian tactical soldier in olive-green uniform, steel combat helmet, tricolor arm patch, backpack, tactical vest, rifle, serious determined face (no hoodie, no headphones).
