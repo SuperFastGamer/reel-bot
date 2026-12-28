@@ -6,7 +6,7 @@ Auto-updated whenever a Reel outperforms previous episodes (likes, comments, sha
 
 ## #1 Top Performer — Savage Reply Reel (`DhcZcGDuVp8`)
 - **Published:** Dec 27, 2026 (1:05 PM IST)
-- **Live Metrics (Dec 27, 2026):** **`126 likes` • `23 comments`** *(highest engagement so far!)*
+- **Live Metrics (Dec 28, 2026):** **`135 likes` • `23 comments`** *(+9 likes since Dec 27 — still #1 performer!)*
 - **Why It Worked:**
   - Instant conflict hook quoting a real comment (`"Online bhikhari ****"`) in the first 2 seconds.
   - Bold comeback energy + real proof (`2 likes → 41 likes, 6 comments`).
