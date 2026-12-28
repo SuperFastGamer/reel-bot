@@ -7,7 +7,7 @@ Goal: Grow followers with strong hooks in the first 3 seconds
 
 # Reel Strategy — @zero_to_gamingpc
 
-Last updated: 2026-12-27 (Day 3 check-in — live metrics logged)
+Last updated: 2026-12-28 (Day 5 check-in — live metrics logged)
 Series: **100 Din, 1 Gaming PC (₹80,000 Goal)**
 Schedule: **Daily at 6:00 PM IST (`Asia/Kolkata`)**
 Language: **Hinglish (Roman captions, natural Hindi voiceover)**
@@ -24,7 +24,8 @@ Instagram Bio (`@zero_to_gamingpc`):
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1/100 | 2026-12-21T13:23Z | https://www.instagram.com/reel/DhNkj2xRdye/ | 54.8s | 2 | 1 (self) | N/A* | Rs 0 / Rs 80,000 |
 | 2/100 | 2026-12-26T13:23Z | https://www.instagram.com/reel/DhacoIgs6op/ | 24.9s | 44 | 7 | N/A* | Rs 0 / Rs 80,000 |
-| Reply (Day 2) | 2026-12-27T07:35Z | https://www.instagram.com/reel/DhcZcGDuVp8/ | 25.4s | 121 | 21 | N/A* | Pending Day 3 check-in |
+| Reply (Day 2) | 2026-12-27T07:35Z | https://www.instagram.com/reel/DhcZcGDuVp8/ | 25.4s | 135 | 23 | N/A* | Rs 0 / Rs 80,000 |
+| 3/100 | 2026-12-27T12:49Z | https://www.instagram.com/reel/Dhc9kBUCqu9/ | 33.6s | 3 | 0 | N/A* | Rs 0 / Rs 80,000 |
 
 *\*Zapier's Instagram for Business token does not include `instagram_manage_insights`; automated tracking covers likes & comments until a Meta Graph API insights token is added.*
 
@@ -64,12 +65,12 @@ Every episode MUST directly continue the previous day's real numbers, emotion, a
   6. **STRICT APPROVAL RULE:** Video banane ya audio generate karne se PEHLE hamesha poori **script + scene breakdown** user ko dikhao. Jab tak user explicitly **"OK"** na bole, bilkul video/audio mat banana!
 
 ## Current Day Inputs
-- **Current Day:** `2` (Scheduled to post `2026-12-26` at `6:00 PM IST`)
-- **Next Episode:** `Day 3/100` (Check in with user first on `2026-12-27`!)
+- **Current Day:** `4` (Scheduled to post `2026-12-28` at `6:00 PM IST`, `trigger_id: 1f269e0b-0b11-5d78-8cae-d36a2bf98ddf`)
+- **Next Episode:** `Day 5/100` (Checking in with user now on `2026-12-28`!)
 - **Total Days:** `100`
 - **Fund Raised (Rs):** `0`
 - **Fund Goal (Rs):** `80000`
 - **Top 1 Supporter:** `Open spot (next supporter!)`
 - **Followers:** `0` (Goal: `1000`)
-- **Voiceover:** Gemini TTS `Puck` (**single continuous call per Reel!**)
+- **Voiceover:** Native Gemini TTS `Puck` (primary, `reel-voice-director` rules) + `edge-tts` fallback
 - **Custom BGM MP3 (optional):** `null` (drop `.mp3` into `references/bgm/` anytime)
