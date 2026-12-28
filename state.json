@@ -1,20 +1,35 @@
 {
-  "day": 2,
-  "next_day": 3,
+  "day": 4,
+  "next_day": 5,
   "total_days": 100,
   "fund_raised": 0,
   "fund_goal": 80000,
   "followers": 0,
   "follower_goal": 1000,
   "upi_id": "hasanskali09@axl",
-  "voice": "gemini-puck-single-call",
+  "voice": "gemini-2.5-flash-preview-tts-puck",
   "custom_bgm": null,
+  "day4_scheduled": {
+    "trigger_id": "1f269e0b-0b11-5d78-8cae-d36a2bf98ddf",
+    "publish_ist": "2026-12-28T18:00:00+05:30",
+    "video_path": "output/reel_day4.mp4"
+  },
   "last_reel": {
+    "id": "18124850495128146",
+    "label": "Day 3/100",
+    "permalink": "https://www.instagram.com/reel/Dhc9kBUCqu9/",
+    "likes": 3,
+    "comments": 0,
+    "views": null,
+    "duration_s": 33.63,
+    "timestamp": "2026-12-27T12:49:11+0000"
+  },
+  "top_reel": {
     "id": "18215441248374609",
     "label": "Savage Reply (Day 2)",
     "permalink": "https://www.instagram.com/reel/DhcZcGDuVp8/",
-    "likes": 121,
-    "comments": 21,
+    "likes": 135,
+    "comments": 23,
     "views": null,
     "duration_s": 25.43,
     "timestamp": "2026-12-27T07:35:31+0000"
