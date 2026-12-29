@@ -8,7 +8,9 @@ Before drafting new scripts (Day 6+), check these competitors' hooks, captions, 
 ## Competitor #1 — `@gt650_chaiye`
 - **Profile URL:** https://www.instagram.com/gt650_chaiye/
 - **Added:** 2026-12-29
-- **Status:** Saved. Profile page returned `HTTP 429` (rate-limited for unauthenticated browser access). Share top Reel links or screenshots/captions from this account so we can extract exact hooks, pacing, and CTAs.
+- **Status:** Saved for later batch analysis. Profile page returned `HTTP 429` (rate-limited for unauthenticated browser access).
+- **Saved Reel Links (to analyze later):**
+  1. https://www.instagram.com/share/GUaQt6WM5 *(queued — will analyze when you say go)*
 
 ---
 
