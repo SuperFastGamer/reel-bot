@@ -1,0 +1,61 @@
+{
+  "id": "day5",
+  "day": 5,
+  "label": "DAY 5/100",
+  "total_days": 100,
+  "fund_raised": 0,
+  "fund_goal": 80000,
+  "supporters_top1": "OPEN SPOT",
+  "caption": "Day 5/100 — Kal raat 2 baje main literally ye series delete karne wala tha. 💔\n\n5 din ho gaye — aur account mein abhi bhi ₹0 / ₹80,000 hai.\n\nPhir subah utha aur purani comments padh li… jo log mujhe 'zero' bol rahe the, unhi ke beech 3 bhai mere saath khade the! ❤️\n\nTab samajh aaya: sapna sasta nahi hai, par rukna usse bhi zyada mehenga hai! 🔥\n\nTOP 1 SUPPORTER ki seat abhi KHALI hai — ₹1 bhi dil se doge toh seedha bio mein! 🏆\nUPI: hasanskali09@axl\n\nSaath ho toh comment karo: \"DAY 5\" 🙌\nMilte hain kal shaam 6 baje, Day 6 pe!\n\n#GamingPCIn100Days #Day5 #NeverGiveUp #GamingPCBuild #ZeroToHero #IndianGamer #HinglishReels #SupportSmallCreators #ReelsIndia #DreamSetup",
+  "beats": [
+    {
+      "scene": "midnight",
+      "tag": "mid_1",
+      "cue": "serious",
+      "tts": "Kal raat do baje, main literally ye series delete karne wala tha.",
+      "display_words": ["Kal", "raat", "2", "baje...", "series", "DELETE", "karne", "wala", "tha."]
+    },
+    {
+      "scene": "zero",
+      "tag": "zero_1",
+      "cue": "sigh",
+      "tts": "Paanch din ho gaye, aur account mein abhi bhi ek rupaya bhi nahi aaya.",
+      "display_words": ["5", "din", "ho", "gaye...", "abhi", "bhi", "₹0", "aaya."]
+    },
+    {
+      "scene": "comments",
+      "tag": "com_1",
+      "cue": "calm",
+      "tts": "Phir subah utha, aur purani comments padh li.",
+      "display_words": ["Phir", "subah", "utha...", "purani", "comments", "padh", "li."]
+    },
+    {
+      "scene": "comments",
+      "tag": "com_2",
+      "cue": "excited",
+      "tts": "Jo log mujhe zero bol rahe the, unhi ke beech teen bhai mere saath khade the!",
+      "display_words": ["Unke", "beech", "3", "bhai", "mere", "SAATH", "khade", "the!"]
+    },
+    {
+      "scene": "turn",
+      "tag": "turn_1",
+      "cue": "chuckle",
+      "tts": "Tab samajh aaya — sapna sasta nahi hai, par rukna usse bhi zyada mehenga hai!",
+      "display_words": ["Sapna", "sasta", "nahi...", "par", "rukna", "zyada", "mehenga", "hai!"]
+    },
+    {
+      "scene": "top1",
+      "tag": "top1_1",
+      "cue": "excited",
+      "tts": "Top One Supporter ki seat abhi khali hai, ek rupaya bhi doge toh seedha bio mein!",
+      "display_words": ["TOP", "1", "SUPPORTER", "khali", "hai!", "₹1", "bhi", "bio", "mein!"]
+    },
+    {
+      "scene": "cta",
+      "tag": "cta_1",
+      "cue": "calm",
+      "tts": "Saath ho toh comment karo, Day Five. Milte hain kal chheh baje!",
+      "display_words": ["Comment", "karo:", "DAY", "5!", "Milte", "hain", "kal", "6", "PM!"]
+    }
+  ]
+}
