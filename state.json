@@ -9,16 +9,20 @@
   "upi_id": "hasanskali09@axl",
   "voice": "gemini-2.5-flash-preview-tts-puck",
   "custom_bgm": null,
-  "day4_scheduled": {
-    "trigger_id": "1f269e0b-0b11-5d78-8cae-d36a2bf98ddf",
-    "publish_ist": "2026-12-28T18:00:00+05:30",
-    "video_path": "output/reel_day4.mp4"
-  },
   "last_reel": {
+    "id": "17981071395175067",
+    "label": "Day 4/100",
+    "permalink": "https://www.instagram.com/reel/Dhfgn9yOTTw/",
+    "likes": 25,
+    "comments": 3,
+    "views": null,
+    "duration_s": 30.4,
+    "timestamp": "2026-12-28T12:35:40+0000"
+  },
+  "day3_reel": {
     "id": "18124850495128146",
-    "label": "Day 3/100",
     "permalink": "https://www.instagram.com/reel/Dhc9kBUCqu9/",
-    "likes": 3,
+    "likes": 4,
     "comments": 0,
     "views": null,
     "duration_s": 33.63,
