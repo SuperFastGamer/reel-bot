@@ -28,6 +28,7 @@ Instagram Bio (`@zero_to_gamingpc`):
 | 3/100 | 2026-12-27T12:49Z | https://www.instagram.com/reel/Dhc9kBUCqu9/ | 33.6s | 4 | 0 | N/A* | Rs 0 / Rs 80,000 |
 | 4/100 | 2026-12-28T12:35Z | https://www.instagram.com/reel/Dhfgn9yOTTw/ | 30.4s | 27 | 6 | N/A* | Rs 0 / Rs 80,000 |
 | 5/100 | 2026-12-29T12:35Z | https://www.instagram.com/reel/DhiFTJ0q3IX/ | 25.9s | 21 | 5 | N/A* | Rs 0 / Rs 80,000 |
+| 6/100 | 2026-12-30T12:10Z | https://www.instagram.com/reel/DhknBTyxk_H/ | 27.0s | 0 | 0 | N/A* | Rs 0 / Rs 80,000 |
 
 *\*Zapier's Instagram for Business token does not include `instagram_manage_insights`; automated tracking covers likes & comments until a Meta Graph API insights token is added.*
 
@@ -68,8 +69,8 @@ Every episode MUST directly continue the previous day's real numbers, emotion, a
   7. **5:15 PM IST AUTO-FALLBACK + ALWAYS POST STORY:** Agar user **5:15 PM IST** tak 4:30 PM check-in ka reply nahi karta (busy hai), toh real stats + `state.json` use karke fresh tight `20–25s` Reel (single-call Gemini `Puck` TTS) auto-build, verify, push, aur **Reel + matching `NEW REEL` Story Share Card** dono `@zero_to_gamingpc` pe publish karo. *(Har Reel upload ke saath hamesha Story bhi lagani hai! Note: IG Graph API clickable Link/Reshare Sticker support nahi karta.)*
 
 ## Current Day Inputs
-- **Current Day:** `5` (Posted `2026-12-29` — `https://www.instagram.com/reel/DhiFTJ0q3IX/`)
-- **Next Episode:** `Day 6/100` (Check-in sent `2026-12-30` at `4:30 PM IST`; auto-fallback at `5:15 PM IST`!)
+- **Current Day:** `6` (Posted `2026-12-30` — `https://www.instagram.com/reel/DhknBTyxk_H/`)
+- **Next Episode:** `Day 7/100` (Check-in `2026-12-31` at `4:30 PM IST`; auto-fallback at `5:15 PM IST`!)
 - **Total Days:** `100`
 - **Fund Raised (Rs):** `0`
 - **Fund Goal (Rs):** `80000`
