@@ -1,0 +1,54 @@
+{
+  "id": "day6",
+  "day": 6,
+  "label": "DAY 6/100",
+  "total_days": 100,
+  "fund_raised": 0,
+  "fund_goal": 80000,
+  "supporters_top1": "OPEN SPOT",
+  "caption": "Day 6/100 — ₹80,000 Gaming PC: TEAM BLACK ⚫ ya TEAM WHITE ⚪? Tum decide karo!\n\nAaj Day 6 hai — fund abhi bhi ₹0 / ₹80,000 hai, par dream build ka look aaj hi final karte hain! 🔥\n\nJo option sabse zyada comments mein aayega, Day 100 pe WAHI setup banega! 💪\n\nTOP 1 SUPPORTER ki seat abhi KHALI hai — ₹1 bhi dil se doge toh seedha bio mein! 🏆\nUPI: hasanskali09@axl\n\nComment mein likho: \"BLACK\" ya \"WHITE\" 👇\nMilte hain kal shaam 6 baje, Day 7 pe!\n\n#GamingPCIn100Days #Day6 #GamingPCBuild #BlackVsWhite #DreamSetup #ZeroToHero #IndianGamer #HinglishReels #SupportSmallCreators #ReelsIndia",
+  "beats": [
+    {
+      "scene": "hook",
+      "tag": "hook_1",
+      "cue": "excited",
+      "tts": "Wait! Assi hazaar wala Gaming PC — black setup banayein, ya white setup?",
+      "display_words": ["Wait!", "₹80,000", "PC:", "BLACK", "ya", "WHITE?"]
+    },
+    {
+      "scene": "status",
+      "tag": "stat_1",
+      "cue": "chuckle",
+      "tts": "Aaj Day six hai, fund abhi bhi zero hai, par plan aaj hi pakka karte hain!",
+      "display_words": ["Day", "6!", "Fund:", "₹0...", "par", "plan", "PAKKA!"]
+    },
+    {
+      "scene": "battle",
+      "tag": "bat_1",
+      "cue": "excited",
+      "tts": "Team Black mein killer RGB glow hai, ya Team White ka clean monster look?",
+      "display_words": ["Team", "BLACK", "RGB...", "ya", "Team", "WHITE", "clean?"]
+    },
+    {
+      "scene": "battle",
+      "tag": "bat_2",
+      "cue": "serious",
+      "tts": "Jo sabse zyada comment mein aayega, wahi PC banega Day hundred pe!",
+      "display_words": ["Jo", "jeetega,", "WAHI", "banega", "Day", "100", "pe!"]
+    },
+    {
+      "scene": "top1",
+      "tag": "top1_1",
+      "cue": "calm",
+      "tts": "Top One Supporter ki seat khali hai — ek rupaya bhi dil se doge, seedha bio mein!",
+      "display_words": ["TOP", "1", "SUPPORTER", "khali!", "₹1", "bhi", "bio", "mein!"]
+    },
+    {
+      "scene": "cta",
+      "tag": "cta_1",
+      "cue": "excited",
+      "tts": "Comment mein batao: black ya white! Milte hain kal chheh baje, Day seven pe!",
+      "display_words": ["Comment:", "BLACK", "ya", "WHITE!", "Day", "7,", "6", "PM!"]
+    }
+  ]
+}
