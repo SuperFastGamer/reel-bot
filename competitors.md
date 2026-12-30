@@ -14,8 +14,12 @@ Before drafting new scripts (Day 6+), check these competitors' hooks, captions, 
 
 ---
 
-## Competitor #2 — *(Pending user link)*
-- **Profile URL:** —
+## Competitor #2 — `@ramu153021`
+- **Profile URL:** https://www.instagram.com/ramu153021/
+- **Added:** 2026-12-30
+- **Status:** Saved for later batch analysis. *(Share 1–2 top Reel links or screenshots/captions from this account so we can analyze exact hooks, pacing, and CTAs — Instagram unauthenticated profile pages return HTTP 429.)*
+- **Saved Reel Links (to analyze later):**
+  - *(pending)*
 
 ## Competitor #3 — *(Pending user link)*
 - **Profile URL:** —
