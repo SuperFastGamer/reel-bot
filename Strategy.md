@@ -67,6 +67,7 @@ Every episode MUST directly continue the previous day's real numbers, emotion, a
   5. **Unique script & constant self-upgrade:** Never repeat yesterday's script structure blindly — analyze every posted Reel's Instagram performance, test sharper 0–3s hooks, and upgrade animation/editing every single episode.
   6. **STRICT APPROVAL RULE:** Video banane ya audio generate karne se PEHLE hamesha poori **script + scene breakdown** user ko dikhao. Jab tak user explicitly **"OK"** na bole, bilkul video/audio mat banana!
   7. **5:15 PM IST AUTO-FALLBACK + ALWAYS POST STORY:** Agar user **5:15 PM IST** tak 4:30 PM check-in ka reply nahi karta (busy hai), toh real stats + `state.json` use karke fresh tight `20–25s` Reel (single-call Gemini `Puck` TTS) auto-build, verify, push, aur **Reel + matching `NEW REEL` Story Share Card** dono `@zero_to_gamingpc` pe publish karo. *(Har Reel upload ke saath hamesha Story bhi lagani hai! Note: IG Graph API clickable Link/Reshare Sticker support nahi karta.)*
+  8. **ACTIVE MISTAKES QUEUE (`mistakes.md`):** Har nayi video banane se pehle `mistakes.md` read karo aur saare open mistakes fix karo. Visual/audio verification ke baad fix ho chuki mistake ko `mistakes.md` se remove kar do.
 
 ## Current Day Inputs
 - **Current Day:** `6` (Posted `2026-12-30` — `https://www.instagram.com/reel/DhknBTyxk_H/`)
