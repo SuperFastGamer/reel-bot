@@ -21,8 +21,13 @@ Before drafting new scripts (Day 6+), check these competitors' hooks, captions, 
 - **Saved Reel Links (to analyze later):**
   - *(pending)*
 
-## Competitor #3 — *(Pending user link)*
-- **Profile URL:** —
+## Competitor #3 — `@tiktokstory421` *(⭐ TOP PRIORITY — Scripting)*
+- **Profile URL:** https://www.instagram.com/tiktokstory421/
+- **Added:** 2026-12-30
+- **Focus:** **SCRIPTING (Main thing to learn!)** — hooks, emotional pacing, storytelling structure, and CTAs.
+- **Status:** Saved for batch analysis. *(Share 2–3 best Reel links or screenshots/captions from this account so we can study their exact scripting formula — unauthenticated IG profile pages return HTTP 429.)*
+- **Saved Reel Links (to analyze later):**
+  - *(pending)*
 
 ## Competitor #4 — *(Pending user link)*
 - **Profile URL:** —
