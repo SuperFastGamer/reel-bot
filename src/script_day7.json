@@ -1,0 +1,47 @@
+{
+  "id": "day7",
+  "day": 7,
+  "label": "DAY 7/100",
+  "total_days": 100,
+  "fund_raised": 0,
+  "fund_goal": 80000,
+  "supporters_top1": "OPEN SPOT",
+  "caption": "Day 7/100 — 2026 khatam hone mein bas kuch ghante bache hain… aur PC fund abhi bhi ₹0 / ₹80,000 hai! 😅\n\nPar aaj ek bada WIN hai — tum logon ne decide kar diya:\n🏆 WINNER: TEAM BLACK Gaming PC! (Shoutout @patel_om_369 & @sadyx_saad ❤️)\n\nThank you @im_rafi777 QR error batane ke liye! 🙏 Naya QR jald aayega — tab tak direct UPI use kar sakte ho:\nUPI: hasanskali09@axl\n\n2027 mein yeh ₹80,000 Gaming PC pakka banega! 💪\nTOP 1 SUPPORTER ki seat abhi KHALI hai — ₹1 bhi dil se doge toh seedha bio mein! 🏆\n\nHappy New Year sabko! Comment mein likho: \"2027\" 🎆\nMilte hain kal shaam 6 baje, Day 8 pe!\n\n#GamingPCIn100Days #Day7 #HappyNewYear2027 #GamingPCBuild #TeamBlack #ZeroToHero #IndianGamer #HinglishReels #SupportSmallCreators #ReelsIndia",
+  "beats": [
+    {
+      "scene": "nye",
+      "tag": "nye_1",
+      "cue": "serious",
+      "tts": "Do hazaar chhabbees khatam hone mein bas kuch ghante bache hain, aur PC fund abhi bhi zero!",
+      "display_words": ["2026", "khatam...", "par", "PC", "fund", "abhi", "bhi", "₹0!"]
+    },
+    {
+      "scene": "winner",
+      "tag": "win_1",
+      "cue": "excited",
+      "tts": "Par aaj bada win hai — tumne final kar diya: Team Black Gaming PC!",
+      "display_words": ["WINNER:", "TEAM", "BLACK", "Gaming", "PC!"]
+    },
+    {
+      "scene": "qrfix",
+      "tag": "fix_1",
+      "cue": "calm",
+      "tts": "Aur ek bhai ne bataya QR error aa raha tha, thank you! Direct UPI screen pe hai.",
+      "display_words": ["QR", "fix", "ho", "raha!", "Direct", "UPI", "screen", "pe!"]
+    },
+    {
+      "scene": "turn",
+      "tag": "turn_1",
+      "cue": "excited",
+      "tts": "Do hazaar sattaees mein yeh assi hazaar wala PC pakka banega!",
+      "display_words": ["2027", "mein", "₹80,000", "PC", "PAKKA", "banega!"]
+    },
+    {
+      "scene": "cta",
+      "tag": "cta_1",
+      "cue": "excited",
+      "tts": "Top One Supporter khali hai! Comment mein likho: two zero two seven! Happy New Year!",
+      "display_words": ["TOP", "1", "khali!", "Comment:", "2027!", "Happy", "New", "Year!"]
+    }
+  ]
+}
