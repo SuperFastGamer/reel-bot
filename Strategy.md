@@ -7,7 +7,7 @@ Goal: Grow followers with strong hooks in the first 3 seconds
 
 # Reel Strategy — @zero_to_gamingpc
 
-Last updated: 2026-12-30 (Day 6 check-in — live Day 5 metrics logged)
+Last updated: 2026-12-31 (Day 7 check-in — live Day 6 metrics & QR bug logged)
 Series: **100 Din, 1 Gaming PC (₹80,000 Goal)**
 Schedule: **Daily at 6:00 PM IST (`Asia/Kolkata`)**
 Language: **Hinglish (Roman captions, natural Hindi voiceover)**
@@ -27,8 +27,8 @@ Instagram Bio (`@zero_to_gamingpc`):
 | Reply (Day 2) | 2026-12-27T07:35Z | https://www.instagram.com/reel/DhcZcGDuVp8/ | 25.4s | 137 | 34 | N/A* | Rs 0 / Rs 80,000 |
 | 3/100 | 2026-12-27T12:49Z | https://www.instagram.com/reel/Dhc9kBUCqu9/ | 33.6s | 4 | 0 | N/A* | Rs 0 / Rs 80,000 |
 | 4/100 | 2026-12-28T12:35Z | https://www.instagram.com/reel/Dhfgn9yOTTw/ | 30.4s | 27 | 6 | N/A* | Rs 0 / Rs 80,000 |
-| 5/100 | 2026-12-29T12:35Z | https://www.instagram.com/reel/DhiFTJ0q3IX/ | 25.9s | 21 | 5 | N/A* | Rs 0 / Rs 80,000 |
-| 6/100 | 2026-12-30T12:10Z | https://www.instagram.com/reel/DhknBTyxk_H/ | 27.0s | 0 | 0 | N/A* | Rs 0 / Rs 80,000 |
+| 5/100 | 2026-12-29T12:35Z | https://www.instagram.com/reel/DhiFTJ0q3IX/ | 25.9s | 22 | 7 | N/A* | Rs 0 / Rs 80,000 |
+| 6/100 | 2026-12-30T12:10Z | https://www.instagram.com/reel/DhknBTyxk_H/ | 27.0s | 18 | 4 | N/A* | Rs 0 / Rs 80,000 |
 
 *\*Zapier's Instagram for Business token does not include `instagram_manage_insights`; automated tracking covers likes & comments until a Meta Graph API insights token is added.*
 
