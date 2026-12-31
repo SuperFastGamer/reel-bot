@@ -29,6 +29,7 @@ Instagram Bio (`@zero_to_gamingpc`):
 | 4/100 | 2026-12-28T12:35Z | https://www.instagram.com/reel/Dhfgn9yOTTw/ | 30.4s | 27 | 6 | N/A* | Rs 0 / Rs 80,000 |
 | 5/100 | 2026-12-29T12:35Z | https://www.instagram.com/reel/DhiFTJ0q3IX/ | 25.9s | 22 | 7 | N/A* | Rs 0 / Rs 80,000 |
 | 6/100 | 2026-12-30T12:10Z | https://www.instagram.com/reel/DhknBTyxk_H/ | 27.0s | 18 | 4 | N/A* | Rs 0 / Rs 80,000 |
+| 7/100 | 2026-12-31T12:11Z | https://www.instagram.com/reel/DhnL6KwhaPt/ | 21.3s | 0 | 0 | N/A* | Rs 0 / Rs 80,000 |
 
 *\*Zapier's Instagram for Business token does not include `instagram_manage_insights`; automated tracking covers likes & comments until a Meta Graph API insights token is added.*
 
@@ -70,8 +71,8 @@ Every episode MUST directly continue the previous day's real numbers, emotion, a
   8. **ACTIVE MISTAKES QUEUE (`mistakes.md`):** Har nayi video banane se pehle `mistakes.md` read karo aur saare open mistakes fix karo. Visual/audio verification ke baad fix ho chuki mistake ko `mistakes.md` se remove kar do.
 
 ## Current Day Inputs
-- **Current Day:** `6` (Posted `2026-12-30` — `https://www.instagram.com/reel/DhknBTyxk_H/`)
-- **Next Episode:** `Day 7/100` (Check-in `2026-12-31` at `4:30 PM IST`; auto-fallback at `5:15 PM IST`!)
+- **Current Day:** `7` (Posted `2026-12-31` — `https://www.instagram.com/reel/DhnL6KwhaPt/`)
+- **Next Episode:** `Day 8/100` (Check-in `2027-01-01` at `4:30 PM IST`; auto-fallback at `5:15 PM IST`!)
 - **Total Days:** `100`
 - **Fund Raised (Rs):** `0`
 - **Fund Goal (Rs):** `80000`
