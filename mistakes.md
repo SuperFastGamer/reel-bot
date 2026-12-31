@@ -8,4 +8,4 @@
 ---
 
 ## Open Mistakes
-*(Abhi koi open mistake nahi hai — jab bhi user koi galti batayega, yahan add hogi!)*
+- **[CRITICAL — 2026-12-31 / Day 6 Comment]** **PhonePe QR Code issue (`assets/upi_qr.png`):** `@im_rafi777` commented on Day 6 (*"Bhai apna QR Code Thik karo issues bata rha hai thabi ko paisa bhej nahi rha mai bhi nahi bhej para hu"*). Likely caused by tight cropping cutting off the white quiet-zone border around the QR matrix, or an outdated PhonePe QR. **Fix needed:** Replace with a fresh verified QR (keeping a clean white quiet-zone margin around all 4 sides, NO real name) OR guide users clearly to `UPI: hasanskali09@axl` until verified!
