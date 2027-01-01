@@ -1,0 +1,47 @@
+{
+  "id": "day8",
+  "day": 8,
+  "label": "DAY 8/100",
+  "total_days": 100,
+  "fund_raised": 0,
+  "fund_goal": 80000,
+  "supporters_top1": "OPEN SPOT",
+  "caption": "Day 8/100 — Sabne bola tha haters se ladke kuch nahi milega… par maine ek alag trick try ki! ❤️\n\nKal ek bhai ne comment mein likha: \"Jaake kamao, bheek kyun maang rahe ho?\"\nMaine gussa nahi kiya — bas ek polite reply likha.\nAgle hi minute uska reply aaya: \"❤️❤️❤️\"! 🔥\n\n2027 ka pehla din hai — PC fund abhi ₹0 / ₹80,000 hai, par TEAM BLACK lock hai aur mindset ab LEVEL 2 pe hai! 💪\n\nKal Day 9 pe pehla Gaming PC part reveal karunga! 🚀\nReady ho? Comment mein likho: \"LEVEL UP\" 👇\nTOP 1 SUPPORTER ki seat abhi KHALI hai — UPI: hasanskali09@axl\n\n#GamingPCIn100Days #Day8 #LevelUp #TeamBlack #NeverGiveUp #GamingPCBuild #ZeroToHero #IndianGamer #HinglishReels #SupportSmallCreators #ReelsIndia",
+  "beats": [
+    {
+      "scene": "hook",
+      "tag": "hook_1",
+      "cue": "serious",
+      "tts": "Sabne bola tha, haters se ladke kuch nahi milega! Par maine ek alag trick try ki.",
+      "display_words": ["Sabne", "bola:", "haters", "se", "kuch", "nahi", "milega!", "Maine", "trick", "badli!"]
+    },
+    {
+      "scene": "sting",
+      "tag": "sting_1",
+      "cue": "sigh",
+      "tts": "Kal ek bhai ne likha: jaake kamao, yahan bheek kyun maang rahe ho?",
+      "display_words": ["Ek", "comment:", "\"Jaake", "kamao,", "bheek", "kyun", "maang", "rahe", "ho?\""]
+    },
+    {
+      "scene": "turn",
+      "tag": "turn_1",
+      "cue": "calm",
+      "tts": "Maine gussa nahi kiya. Bas ek polite reply likha — aur agle hi pal, usne teen hearts bhej diye!",
+      "display_words": ["Polite", "reply", "likha...", "agle", "pal", "3", "HEARTS", "aaye!"]
+    },
+    {
+      "scene": "levelup",
+      "tag": "lvl_1",
+      "cue": "excited",
+      "tts": "Aaj Day eight hai! Fund bhale zero ho, par Team Black lock hai — aur mindset ab Level Two pe hai!",
+      "display_words": ["DAY", "8!", "TEAM", "BLACK", "LOCKED!", "MINDSET:", "LEVEL", "2!"]
+    },
+    {
+      "scene": "cta",
+      "tag": "cta_1",
+      "cue": "excited",
+      "tts": "Kal Day nine pe pehla PC part reveal karunga! Ready ho? Comment mein likho: LEVEL UP!",
+      "display_words": ["Kal", "Day", "9:", "PC", "PART", "REVEAL!", "Comment:", "LEVEL", "UP!"]
+    }
+  ]
+}
