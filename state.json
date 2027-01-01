@@ -1,6 +1,6 @@
 {
-  "day": 7,
-  "next_day": 8,
+  "day": 8,
+  "next_day": 9,
   "total_days": 100,
   "fund_raised": 0,
   "fund_goal": 80000,
@@ -10,10 +10,19 @@
   "voice": "gemini-2.5-flash-preview-tts-puck",
   "custom_bgm": null,
   "last_reel": {
-    "id": "18117022811182133",
-    "label": "Day 7/100",
-    "permalink": "https://www.instagram.com/reel/DhnL6KwhaPt/",
+    "id": "17963159565277385",
+    "label": "Day 8/100",
+    "permalink": "https://www.instagram.com/reel/DhpvFzSCqEQ/",
     "likes": 0,
+    "comments": 0,
+    "views": null,
+    "duration_s": 22.97,
+    "timestamp": "2027-01-01T11:52:30+0000"
+  },
+  "day7_reel": {
+    "id": "18117022811182133",
+    "permalink": "https://www.instagram.com/reel/DhnL6KwhaPt/",
+    "likes": 1,
     "comments": 0,
     "views": null,
     "duration_s": 21.3,
