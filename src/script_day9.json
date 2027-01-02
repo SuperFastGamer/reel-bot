@@ -1,0 +1,47 @@
+{
+  "id": "day9",
+  "day": 9,
+  "label": "DAY 9/100",
+  "total_days": 100,
+  "fund_raised": 5,
+  "fund_goal": 80000,
+  "supporters_top1": "@ckdehariii",
+  "caption": "Day 9/100 — Aaj pehli baar ₹0 ka record toot gaya!! 🎉🔥\n\n8 din tak sabne bola tha: \"Kuch nahi hoga, band kar de.\"\nPar aaj account mein REAL ₹5 / ₹80,000 aa gaye! ❤️\n\n👑 TOP 1 SUPPORTER: @ckdehariii (₹3)\n🥈 #2 SUPPORTER: @im_rafi777 (₹2) *(shoutout im_rafi77!)*\n\nAur ab 2 LIVE ₹100 CHALLENGES chal rahe hain:\n1️⃣ @harpreet693395 — 200 share / 50 comment pe ₹100!\n2️⃣ @garib_ka_phone.1 — 50 followers pe ₹100!\n\nTEAM BLACK ka Pehla PC Part target: 1TB SSD (~₹5,000)! 💪\nKal Day 10 pe ₹100 challenge update milega!\nSupport (₹1 bhi dil se): UPI: hasanskali09@axl\nComment mein likho: \"FIRST 5\" 🔥\n\n#GamingPCIn100Days #Day9 #FirstDonation #TeamBlack #GamingPCBuild #ZeroToHero #IndianGamer #HinglishReels #SupportSmallCreators #ReelsIndia",
+  "beats": [
+    {
+      "scene": "hook",
+      "tag": "hook_1",
+      "cue": "excited",
+      "tts": "Aath din tak sab hass rahe the... par aaj pehli baar, zero ka record toot gaya!",
+      "display_words": ["8", "din", "baad...", "₹0", "ka", "RECORD", "TOOT", "GAYA!"]
+    },
+    {
+      "scene": "top1",
+      "tag": "top1_1",
+      "cue": "excited",
+      "tts": "Account mein poore paanch rupaye aa gaye! Top One Supporter hain ckdehariii teen rupaye ke saath, aur rafi bhai do rupaye! Dil se thank you!",
+      "display_words": ["₹5", "MIL", "GAYE!", "TOP", "1:", "@ckdehariii", "₹3!", "@im_rafi77", "₹2!"]
+    },
+    {
+      "scene": "challenges",
+      "tag": "ch_1",
+      "cue": "calm",
+      "tts": "Aur do bhaiyon ne sau rupaye ka challenge diya hai! Doso share aur pachaas followers — karwa sakte ho?",
+      "display_words": ["2", "₹100", "CHALLENGES!", "200", "SHARE", "•", "50", "FOLLOWERS!"]
+    },
+    {
+      "scene": "part",
+      "tag": "part_1",
+      "cue": "excited",
+      "tts": "Team Black ka pehla part unlock target hai: one terabyte SSD, paanch hazaar rupaye!",
+      "display_words": ["TEAM", "BLACK", "PART", "1:", "1TB", "SSD", "₹5,000!"]
+    },
+    {
+      "scene": "cta",
+      "tag": "cta_1",
+      "cue": "excited",
+      "tts": "Comment mein likho: FIRST FIVE! Kal Day ten pe milte hain, challenge update ke saath!",
+      "display_words": ["Comment:", "FIRST", "5!", "Kal", "Day", "10", "Update!"]
+    }
+  ]
+}
