@@ -1,6 +1,6 @@
 {
-  "day": 8,
-  "next_day": 9,
+  "day": 9,
+  "next_day": 10,
   "total_days": 100,
   "fund_raised": 5,
   "fund_goal": 80000,
@@ -15,14 +15,23 @@
   "followers": 0,
   "follower_goal": 1000,
   "upi_id": "hasanskali09@axl",
-  "voice": "gemini-2.5-flash-preview-tts-puck",
+  "voice": "gemini-2.5-flash-preview-tts-puck-regular",
   "custom_bgm": null,
   "last_reel": {
-    "id": "17963159565277385",
-    "label": "Day 8/100",
-    "permalink": "https://www.instagram.com/reel/DhpvFzSCqEQ/",
+    "id": "18126052276994830",
+    "label": "Day 9/100",
+    "permalink": "https://www.instagram.com/reel/DhsUfZSB6Z0/",
     "likes": 0,
     "comments": 0,
+    "views": null,
+    "duration_s": 25.01,
+    "timestamp": "2027-01-02T11:59:14+0000"
+  },
+  "day8_reel": {
+    "id": "17963159565277385",
+    "permalink": "https://www.instagram.com/reel/DhpvFzSCqEQ/",
+    "likes": 18,
+    "comments": 8,
     "views": null,
     "duration_s": 22.97,
     "timestamp": "2027-01-01T11:52:30+0000"
