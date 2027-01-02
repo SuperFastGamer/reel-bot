@@ -2,8 +2,16 @@
   "day": 8,
   "next_day": 9,
   "total_days": 100,
-  "fund_raised": 0,
+  "fund_raised": 5,
   "fund_goal": 80000,
+  "top1_supporter": {
+    "handle": "@ckdehariii",
+    "amount": 3
+  },
+  "supporters": [
+    { "handle": "@ckdehariii", "amount": 3, "date": "2027-01-01" },
+    { "handle": "@im_rafi777", "amount": 2, "date": "2027-01-01" }
+  ],
   "followers": 0,
   "follower_goal": 1000,
   "upi_id": "hasanskali09@axl",
